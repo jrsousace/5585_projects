@@ -9,7 +9,7 @@ test('only an unexpired pro subscription enables cloud storage', () => {
     assinatura_expira_em: new Date(Date.now() + 60_000)
   });
   assert.equal(subscription.active, true);
-  assert.deepEqual(subscription.modules, ['budget', 'investments']);
+  assert.deepEqual(subscription.modules, ['budget', 'investments', 'kitchen']);
 });
 
 test('expired, missing-expiry, and free subscriptions do not enable cloud storage', () => {

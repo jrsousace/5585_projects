@@ -25,6 +25,9 @@
     .organization-header { justify-content: space-between; align-items: flex-start; }
     .organization-header h2 { margin: 0; }
     .subscription-form { margin: 16px 0; }
+    .organization-access { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+    .organization-access a { display: inline-flex; align-items: center; padding: 8px 11px; border: 1px solid #52647b; border-radius: 8px; color: inherit; text-decoration: none; }
+    .organization-access a:hover { border-color: #61d6c5; }
     .users { display: grid; gap: 8px; }
     .user-row { justify-content: space-between; padding: 10px 0; border-top: 1px solid #314156; }
     .user-info { min-width: 240px; }
@@ -122,6 +125,16 @@
         `${org.assinatura_plano} · ${org.assinatura_status}${org.assinatura_expira_em ? ` · até ${new Date(org.assinatura_expira_em).toLocaleString('pt-BR')}` : ''}`
       );
       card.appendChild(heading);
+
+      const accessLinks = document.createElement('div');
+      accessLinks.className = 'organization-access';
+      for (const [label, path] of [['Abrir Financeiro', '/financas'], ['Abrir Kitchen', '/kitchen']]) {
+        const link = document.createElement('a');
+        link.href = `${path}?masterOrganizationId=${encodeURIComponent(org.id_organizacao)}`;
+        link.textContent = label;
+        accessLinks.appendChild(link);
+      }
+      card.appendChild(accessLinks);
 
       const form = document.createElement('form');
       form.className = 'subscription-form';

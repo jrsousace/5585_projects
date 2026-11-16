@@ -1,4 +1,4 @@
-const permissionModules = ['budget', 'investments'];
+const permissionModules = ['budget', 'investments', 'kitchen'];
 const permissionActions = ['read', 'write', 'export'];
 const accessLevels = ['manager', 'user', 'reader'];
 
@@ -55,6 +55,8 @@ function normalizePermissions(value) {
 function requirePermission(moduleName, action) {
   return (req, res, next) => {
     const user = req.user;
+    if (user.accessRole === 'master') return next();
+
     const subscriptionCurrent = hasCurrentSubscription(user);
     const allowedReadOnly = user.plan === 'pro' &&
       req.method === 'GET' &&
@@ -81,13 +83,15 @@ function requirePermission(moduleName, action) {
 }
 
 function requireOrganizationOwner(req, res, next) {
-  if (req.user.organizationRole !== 'owner') {
+  if (req.user.accessRole !== 'master' && req.user.organizationRole !== 'owner') {
     return res.status(403).json({ message: 'Apenas o titular da organização pode gerenciar os membros.' });
   }
   return next();
 }
 
 function requireOrganizationManager(req, res, next) {
+  if (req.user.accessRole === 'master') return next();
+
   const owner = req.user.organizationRole === 'owner';
   const paidManager = req.user.accessLevel === 'manager' && hasCurrentSubscription(req.user);
   if (!owner && !paidManager) {

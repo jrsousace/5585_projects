@@ -1,8 +1,9 @@
-const CACHE_NAME = '5585-projects-v7';
+const CACHE_NAME = '5585-projects-v10';
 const ASSETS_TO_CACHE = [
   '/',
   '/admin',
   '/financas',
+  '/kitchen',
   '/login',
   '/account-security',
   '/aceitar-convite',
@@ -60,11 +61,18 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   // Estratégia Network First para a API, e Cache First para arquivos estáticos
-  if (event.request.url.includes('/api/')) {
+  const requestUrl = new URL(event.request.url);
+  if (!['http:', 'https:'].includes(requestUrl.protocol) ||
+      requestUrl.origin !== self.location.origin) {
+    return;
+  }
+
+  if (requestUrl.pathname.startsWith('/api/')) {
     event.respondWith(
       fetch(event.request).catch(() => {
         // Fallback para API offline (poderia ser uma resposta genérica JSON de erro)
         return new Response(JSON.stringify({ message: "Sem conexão com a internet" }), {
+          status: 503,
           headers: { 'Content-Type': 'application/json' }
         });
       })
@@ -72,6 +80,8 @@ self.addEventListener('fetch', (event) => {
   } else if (['token', 'verify', 'reset'].some((parameter) =>
     new URL(event.request.url).searchParams.has(parameter))) {
     event.respondWith(fetch(event.request));
+  } else if (event.request.method !== 'GET') {
+    return;
   } else {
     event.respondWith(
       caches.match(event.request)
@@ -86,10 +96,12 @@ self.addEventListener('fetch', (event) => {
                 return response;
               }
               var responseToCache = response.clone();
-              caches.open(CACHE_NAME)
+              const cacheWrite = caches.open(CACHE_NAME)
                 .then(function(cache) {
-                  cache.put(event.request, responseToCache);
-                });
+                  return cache.put(event.request, responseToCache);
+                })
+                .catch((error) => console.warn('Não foi possível guardar a resposta em cache.', error));
+              event.waitUntil(cacheWrite);
               return response;
             }
           );

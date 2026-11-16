@@ -15,6 +15,7 @@ const appState = {
   },
 
   dataMode() {
+    if (this.user?.accessRole === 'master') return 'cloud';
     if (this.user?.subscription?.plan !== 'pro') return 'local';
     const expiresAt = this.user.subscription.expiresAt;
     return this.user.subscription.active === true &&
@@ -25,6 +26,7 @@ const appState = {
   },
 
   canWriteData(moduleName) {
+    if (this.user?.accessRole === 'master') return true;
     if (this.dataMode() === 'readonly') return false;
     if (this.user?.organizationRole === 'owner' || this.user?.accessLevel === 'manager') return true;
     if (this.user?.accessLevel === 'reader') return false;
@@ -36,7 +38,8 @@ const appState = {
 
     const response = await fetch(`${CONFIG.API_BASE_URL}/auth/session`, {
       credentials: 'same-origin',
-      cache: 'no-store'
+      cache: 'no-store',
+      headers: masterOrganizationHeaders(this.user)
     });
     if (response.status === 401 || response.status === 403) {
       this.clear();
@@ -54,6 +57,7 @@ const appState = {
 
   hasModuleAccess(moduleName) {
     if (!this.user) return false;
+    if (this.user.accessRole === 'master') return true;
     const permissionModule = moduleName === 'premium' ? 'budget' : moduleName;
     return this.user.organizationRole === 'owner' ||
       this.user.accessLevel === 'manager' ||
@@ -211,8 +215,7 @@ const appState = {
       cache: 'no-store',
       keepalive: true
     }).catch((error) => console.error('Nao foi possivel encerrar o cookie da sessao:', error));
-    localStorage.removeItem('sessionExpiresAt');
-    localStorage.removeItem('userData');
+    clearStoredSession();
   },
 
   // Helper central para requisições autenticadas (Fase 3)
@@ -239,7 +242,8 @@ const appState = {
       cache: 'no-store',
       headers: {
         ...defaultHeaders,
-        ...options.headers
+        ...options.headers,
+        ...masterOrganizationHeaders(this.user)
       }
     });
 

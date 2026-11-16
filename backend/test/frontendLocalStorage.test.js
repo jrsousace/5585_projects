@@ -16,26 +16,36 @@ function createStore(user) {
     ['userData', JSON.stringify(user)]
   ]);
   let fetchCalls = 0;
+  let lastFetchOptions = null;
   const context = {
     CONFIG: { API_BASE_URL: 'https://api.example.test/api', USE_MOCKS: false },
     getActiveSession: () => ({
       expiresAt: Date.parse(values.get('sessionExpiresAt')),
       user
     }),
+    masterOrganizationHeaders: (candidate) => candidate?.accessRole === 'master'
+      ? { 'X-Master-Organization-Id': 'target-organization-id' }
+      : {},
     localStorage: {
       getItem: (key) => values.has(key) ? values.get(key) : null,
       setItem: (key, value) => values.set(key, value),
       removeItem: (key) => values.delete(key)
     },
-    fetch: async () => {
+    fetch: async (url, options) => {
       fetchCalls += 1;
-      throw new Error('Unexpected cloud request');
+      lastFetchOptions = options;
+      return { ok: true, status: 200, json: async () => ({ saved: true }) };
     },
     crypto: webcrypto
   };
   vm.runInNewContext(storeSource, context);
   context.appStateUnderTest.init();
-  return { appState: context.appStateUnderTest, values, getFetchCalls: () => fetchCalls };
+  return {
+    appState: context.appStateUnderTest,
+    values,
+    getFetchCalls: () => fetchCalls,
+    getLastFetchOptions: () => lastFetchOptions
+  };
 }
 
 test('free account transaction data stays in organization-scoped local storage', async () => {
@@ -79,4 +89,30 @@ test('expired pro account cannot write cloud data', async () => {
     /somente para leitura/
   );
   assert.equal(getFetchCalls(), 0);
+});
+
+test('master accounts bypass plan and module limits and send the selected organization', async () => {
+  const { appState, getFetchCalls, getLastFetchOptions } = createStore({
+    id: 'master-user-id',
+    organizationId: 'master-organization-id',
+    accessRole: 'master',
+    organizationRole: 'member',
+    accessLevel: 'reader',
+    permissions: {},
+    subscription: { plan: 'basic', active: false, modules: [] }
+  });
+
+  assert.equal(appState.dataMode(), 'cloud');
+  assert.equal(appState.hasModuleAccess('investments'), true);
+  assert.equal(appState.canWriteData('kitchen'), true);
+  await appState.fetchAuth('/budget/transactions', {
+    method: 'POST',
+    body: JSON.stringify({ descricao: 'Operação master' })
+  });
+
+  assert.equal(getFetchCalls(), 1);
+  assert.equal(
+    getLastFetchOptions().headers['X-Master-Organization-Id'],
+    'target-organization-id'
+  );
 });

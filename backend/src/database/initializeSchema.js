@@ -29,9 +29,14 @@ async function initializeSchema() {
     }
 
     const schema = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8');
+    const kitchenInventory = fs.readFileSync(
+      path.join(__dirname, 'kitchen-inventory-migration.sql'),
+      'utf8'
+    );
     await client.query('BEGIN');
     transactionStarted = true;
     await client.query(schema);
+    await client.query(kitchenInventory);
     await client.query('COMMIT');
     transactionStarted = false;
 

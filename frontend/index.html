@@ -180,6 +180,12 @@
           <p>Organize transações, orçamento, metas e investimentos da sua vida financeira.</p>
           <a class="product-action" id="finance-link" href="/login">Entre para acessar o Financeiro <span aria-hidden="true">→</span></a>
         </article>
+        <article class="product-card enabled" data-business-types="docerias">
+          <div class="product-top"><span class="product-icon" aria-hidden="true">🍰</span><span class="status" id="kitchen-status">Protótipo</span></div>
+          <h3>Kitchen</h3>
+          <p>Produção, estoque, encomendas e clientes para pequenos negócios de delivery.</p>
+          <a class="product-action" id="kitchen-link" href="/login">Entre para acessar o Kitchen <span aria-hidden="true">→</span></a>
+        </article>
         <article class="product-card" data-business-types="clinicas,docerias,hotelaria,oficinas">
           <div class="product-top"><span class="product-icon" aria-hidden="true">📦</span><span class="status">Em breve</span></div>
           <h3>Estoque</h3>
@@ -239,6 +245,7 @@
     const adminLink = document.getElementById('admin-link');
     const financeLink = document.getElementById('finance-link');
     const financeStatus = document.getElementById('finance-status');
+    const kitchenLink = document.getElementById('kitchen-link');
     const businessTypeButtons = document.querySelectorAll('[data-business-type]');
     const productCards = document.querySelectorAll('.product-card[data-business-types]');
 
@@ -272,11 +279,15 @@
         financeLink.href = 'financas';
         financeLink.innerHTML = 'Abrir Financeiro <span aria-hidden="true">→</span>';
         financeStatus.textContent = 'Disponível para sua conta';
+        kitchenLink.href = '/kitchen';
+        kitchenLink.innerHTML = 'Abrir Kitchen <span aria-hidden="true">→</span>';
       } else {
         accountName.textContent = '';
         financeLink.href = '/login';
         financeLink.innerHTML = 'Entre para acessar o Financeiro <span aria-hidden="true">→</span>';
         financeStatus.textContent = 'Cadastro gratuito';
+        kitchenLink.href = '/login';
+        kitchenLink.innerHTML = 'Entre para acessar o Kitchen <span aria-hidden="true">→</span>';
       }
     }
 

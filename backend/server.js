@@ -21,7 +21,7 @@ app.use(cors({
     callback(null, !origin || allowedOrigins.has(origin));
   },
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Master-Organization-Id'],
   credentials: true,
   optionsSuccessStatus: 204,
   maxAge: 600
@@ -40,6 +40,7 @@ app.use('/api/organization', require('./src/routes/organizationRoutes'));
 app.use('/api/budget', budgetRoutes);
 app.use('/api/auxiliary', require('./src/routes/auxiliaryRoutes'));
 app.use('/api/investments', require('./src/routes/investmentsRoutes'));
+app.use('/api/kitchen', require('./src/routes/kitchenRoutes'));
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`Servidor rodando na porta ${PORT}`);

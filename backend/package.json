@@ -13,6 +13,7 @@
     "migrate:registration-profile": "node src/database/migrateRegistrationProfile.js",
     "migrate:subscription": "node src/database/migrateSubscription.js",
     "migrate:account-security": "node src/database/migrateAccountSecurity.js",
+    "migrate:kitchen-inventory": "node src/database/migrateKitchenInventory.js",
     "promote:master": "node src/database/promoteMasterAccount.js",
     "test": "node --test"
   },

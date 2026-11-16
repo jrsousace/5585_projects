@@ -160,7 +160,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       localStorage.setItem('userData', JSON.stringify(response.user));
       localStorage.setItem('sessionExpiresAt', response.expiresAt);
-      window.location.href = '/';
+      const returnPath = new URLSearchParams(window.location.search).get('next');
+      window.location.replace(['/kitchen', '/financas'].includes(returnPath) ? returnPath : '/');
     } catch (error) {
       loginError.textContent = error instanceof TypeError
         ? 'Não foi possível conectar ao servidor. Tente novamente.'

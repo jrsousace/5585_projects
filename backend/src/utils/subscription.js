@@ -14,7 +14,7 @@ function buildSubscription(organization) {
     status: status === 'active' && !active ? 'expired' : status,
     active,
     expiresAt,
-    modules: plan === 'pro' ? ['budget', 'investments'] : []
+    modules: plan === 'pro' ? ['budget', 'investments', 'kitchen'] : []
   };
 }
 

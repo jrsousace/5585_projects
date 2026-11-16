@@ -1,6 +1,7 @@
 const jwt = require('jsonwebtoken');
 const db = require('../config/db');
 const { readSessionCookie } = require('../utils/sessionCookie');
+const organizationIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 const authMiddleware = async (req, res, next) => {
   const token = readSessionCookie(req);
@@ -55,16 +56,65 @@ const authMiddleware = async (req, res, next) => {
       return res.status(403).json({ message: 'Sessão encerrada. Entre novamente.' });
     }
 
+    const isMaster = rows[0].access_role === 'master';
+    const requestedOrganizationId = req.headers['x-master-organization-id'];
+    if (requestedOrganizationId !== undefined && !isMaster) {
+      return res.status(403).json({ message: 'Apenas a conta master pode selecionar outra organização.' });
+    }
+
+    let activeOrganization = {
+      id_organizacao: rows[0].id_organizacao,
+      nome: null,
+      assinatura_plano: rows[0].assinatura_plano,
+      assinatura_status: rows[0].assinatura_status,
+      assinatura_expira_em: rows[0].assinatura_expira_em
+    };
+    if (requestedOrganizationId !== undefined) {
+      if (typeof requestedOrganizationId !== 'string' ||
+          !organizationIdPattern.test(requestedOrganizationId)) {
+        return res.status(400).json({ message: 'Identificador de organização master inválido.' });
+      }
+
+      const { rows: organizations } = await db.query(
+        `SELECT id_organizacao, nome, assinatura_plano, assinatura_status, assinatura_expira_em
+         FROM Organizacoes
+         WHERE id_organizacao = $1`,
+        [requestedOrganizationId]
+      );
+      if (organizations.length === 0) {
+        return res.status(404).json({ message: 'Organização não encontrada.' });
+      }
+      activeOrganization = organizations[0];
+    }
+
+    if (isMaster && requestedOrganizationId &&
+        requestedOrganizationId.toLowerCase() !== rows[0].id_organizacao.toLowerCase()) {
+      await db.query(
+        `INSERT INTO Auditoria_Organizacao
+           (organization_id, actor_user_id, action, target_type, target_id, new_state)
+         VALUES ($1, $2, 'master.cross_tenant.access', 'organization', $1,
+                 jsonb_build_object('method', $3::text, 'path', $4::text))`,
+        [activeOrganization.id_organizacao, decoded.userId, req.method, req.path]
+      );
+    }
+
     req.user = {
       ...decoded,
       accessRole: rows[0].access_role,
-      organizationId: rows[0].id_organizacao,
-      organizationRole: rows[0].organization_role,
-      accessLevel: rows[0].access_level,
-      permissions: rows[0].permissions,
-      plan: rows[0].assinatura_plano,
-      subscriptionStatus: rows[0].assinatura_status,
-      subscriptionExpiresAt: rows[0].assinatura_expira_em
+      organizationId: activeOrganization.id_organizacao,
+      organizationName: activeOrganization.nome,
+      organizationRole: isMaster ? 'owner' : rows[0].organization_role,
+      accessLevel: isMaster ? 'manager' : rows[0].access_level,
+      permissions: isMaster
+        ? {
+            budget: { read: true, write: true, export: true },
+            investments: { read: true, write: true, export: true },
+            kitchen: { read: true, write: true, export: true }
+          }
+        : rows[0].permissions,
+      plan: activeOrganization.assinatura_plano,
+      subscriptionStatus: activeOrganization.assinatura_status,
+      subscriptionExpiresAt: activeOrganization.assinatura_expira_em
     };
     return next();
   } catch (error) {

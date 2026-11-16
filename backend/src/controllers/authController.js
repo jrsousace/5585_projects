@@ -432,14 +432,15 @@ exports.login = async (req, res) => {
 exports.getSession = async (req, res) => {
   try {
     const { rows } = await db.query(
-      `SELECT u.id_usuario, u.nome, u.email, u.access_role, u.organization_role,
-              u.access_level, u.permissions, o.id_organizacao, o.assinatura_plano,
+      `SELECT u.id_usuario, u.nome, u.email, u.access_role,
+              o.id_organizacao, o.nome AS organization_name, o.assinatura_plano,
               o.assinatura_status, o.assinatura_expira_em
        FROM Usuarios u
-       JOIN Organizacoes o ON o.id_organizacao = u.id_organizacao
+       JOIN Organizacoes o ON o.id_organizacao = $2
        WHERE u.id_usuario = $1 AND u.status_conta = 'ativo' AND u.deleted_at IS NULL
+         AND (u.id_organizacao = o.id_organizacao OR u.access_role = 'master')
        LIMIT 1`,
-      [req.user.userId]
+      [req.user.userId, req.user.organizationId]
     );
     if (rows.length === 0) {
       return res.status(403).json({ message: 'Conta inativa ou não encontrada.' });
@@ -451,10 +452,11 @@ exports.getSession = async (req, res) => {
       name: user.nome,
       email: user.email,
       accessRole: user.access_role,
-      organizationRole: user.organization_role,
-      accessLevel: user.access_level,
-      permissions: user.permissions,
+      organizationRole: req.user.organizationRole,
+      accessLevel: req.user.accessLevel,
+      permissions: req.user.permissions,
       organizationId: user.id_organizacao,
+      organizationName: user.organization_name,
       subscription: buildSubscription(user)
     });
   } catch (error) {

@@ -23,6 +23,16 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // 2. Preencher dados do usuário
   document.getElementById('user-name').textContent = appState.user.name || appState.user.email;
+  const masterNotice = document.getElementById('master-access-notice');
+  if (appState.user.accessRole === 'master') {
+    masterNotice.hidden = false;
+    masterNotice.textContent =
+      `Acesso master à organização ${appState.user.organizationName || appState.user.organizationId}. `;
+    const switchOrganization = document.createElement('a');
+    switchOrganization.href = '/admin';
+    switchOrganization.textContent = 'Selecionar outra organização';
+    masterNotice.appendChild(switchOrganization);
+  }
   const notice = document.getElementById('subscription-notice');
   if (appState.dataMode() === 'readonly' && appState.user.subscription.plan === 'pro') {
     notice.hidden = false;
