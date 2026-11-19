@@ -1,5 +1,23 @@
 // auth.js - Gerencia a autenticação na página de login
 
+function getLoginDestination(requestedPath) {
+  if (typeof resolvePostLoginPath === 'function') {
+    return resolvePostLoginPath(requestedPath);
+  }
+
+  const destination = new URL(requestedPath || '/', window.location.origin);
+  if (destination.origin !== window.location.origin ||
+      !['/admin', '/kitchen', '/financas'].includes(destination.pathname)) {
+    return '/';
+  }
+  const organizationId = destination.searchParams.get('masterOrganizationId');
+  if (organizationId &&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(organizationId)) {
+    return `${destination.pathname}?masterOrganizationId=${encodeURIComponent(organizationId)}`;
+  }
+  return destination.pathname;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const loginForm = document.getElementById('login-form');
   const registerForm = document.getElementById('register-form');
@@ -148,6 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         const apiResponse = await fetch(`${CONFIG.API_BASE_URL}/auth/login`, {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password })
         });
@@ -160,8 +179,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       localStorage.setItem('userData', JSON.stringify(response.user));
       localStorage.setItem('sessionExpiresAt', response.expiresAt);
-      const returnPath = new URLSearchParams(window.location.search).get('next');
-      window.location.replace(['/kitchen', '/financas'].includes(returnPath) ? returnPath : '/');
+      const requestedPath = new URLSearchParams(window.location.search).get('next');
+      window.location.replace(getLoginDestination(requestedPath));
     } catch (error) {
       loginError.textContent = error instanceof TypeError
         ? 'Não foi possível conectar ao servidor. Tente novamente.'

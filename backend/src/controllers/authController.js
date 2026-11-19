@@ -452,6 +452,7 @@ exports.getSession = async (req, res) => {
       name: user.nome,
       email: user.email,
       accessRole: user.access_role,
+      expiresAt: req.user.exp ? new Date(req.user.exp * 1000).toISOString() : null,
       organizationRole: req.user.organizationRole,
       accessLevel: req.user.accessLevel,
       permissions: req.user.permissions,

@@ -1,4 +1,4 @@
-const cookieName = '5585_session';
+const cookieName = '__session';
 const sessionDurationMs = 8 * 60 * 60 * 1000;
 
 function sessionCookieOptions() {

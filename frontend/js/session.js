@@ -40,6 +40,41 @@ function masterOrganizationHeaders(user) {
   return organizationId ? { 'X-Master-Organization-Id': organizationId } : {};
 }
 
+function loginUrlForCurrentPage() {
+  const allowedPaths = new Set(['/admin', '/financas', '/kitchen']);
+  const currentUrl = new URL(window.location.href);
+  if (!allowedPaths.has(currentUrl.pathname)) return '/login';
+
+  const destination = new URLSearchParams({ next: currentUrl.pathname });
+  const organizationId = currentUrl.searchParams.get('masterOrganizationId');
+  if (organizationId && ORGANIZATION_ID_PATTERN.test(organizationId)) {
+    destination.set('next', `${currentUrl.pathname}?masterOrganizationId=${organizationId}`);
+  }
+  return `/login?${destination.toString()}`;
+}
+
+function resolvePostLoginPath(requestedPath) {
+  let destination;
+  try {
+    destination = new URL(requestedPath || '/', window.location.origin);
+  } catch {
+    return '/';
+  }
+
+  const allowedPaths = new Set(['/admin', '/financas', '/kitchen']);
+  if (destination.origin !== window.location.origin ||
+      !allowedPaths.has(destination.pathname)) {
+    return '/';
+  }
+
+  const masterOrganizationId = destination.searchParams.get('masterOrganizationId');
+  if (!masterOrganizationId || !ORGANIZATION_ID_PATTERN.test(masterOrganizationId)) {
+    return destination.pathname;
+  }
+  const query = new URLSearchParams({ masterOrganizationId });
+  return `${destination.pathname}?${query.toString()}`;
+}
+
 function clearStoredSession() {
   localStorage.removeItem('sessionExpiresAt');
   localStorage.removeItem('userData');

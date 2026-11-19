@@ -3,158 +3,287 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#183c32">
+  <meta name="theme-color" content="#4A2C1A" id="meta-theme-color">
   <meta name="description" content="Protótipo de gestão para pequenos negócios de produção e delivery.">
   <title>Kitchen · 5585 Projects</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
   <style>
-    :root {
+    :root,
+    [data-theme="light"] {
       color-scheme: light;
-      --ink: #20352f;
-      --muted: #71817a;
-      --paper: #f5f7f3;
-      --surface: #fff;
-      --line: #e4e9e2;
-      --green: #1d614b;
-      --green-dark: #183c32;
-      --green-soft: #eaf4ed;
-      --orange: #e5a450;
-      --red: #b94a45;
-      --shadow: 0 12px 32px rgba(27, 55, 42, .08);
+      --butter: #F6E2A1;
+      --peach: #F5C3A6;
+      --vanilla: #FAF3E3;
+      --caramel: #C89B7B;
+
+      --ink: #382214;
+      --muted: #6E4F3A;
+      --label-ink: #543824;
+      --paper: #FAF3E3;
+      --page-bg:
+        radial-gradient(ellipse at 12% 0%, rgba(246, 226, 161, 0.55), transparent 44rem),
+        radial-gradient(ellipse at 88% 0%, rgba(245, 195, 166, 0.42), transparent 42rem),
+        #FAF3E3;
+      --surface: #FFFDF8;
+      --surface-elevated: #FFF9EE;
+      --surface-muted: #F4E7CE;
+      --subpanel-bg: rgba(246, 226, 161, 0.24);
+      --input-bg: #FFFDF9;
+      --input-readonly: #F3E8D2;
+      --line: #E4CFB1;
+      --input-border: #D7BC96;
+      --table-line: #EFE2CA;
+
+      --accent: #7D4925;
+      --accent-hover: #61371A;
+      --accent-ink: #FAF3E3;
+      --accent-soft: rgba(246, 226, 161, 0.55);
+      --accent-border: #C89B7B;
+
+      --topbar-bg: linear-gradient(135deg, #4A2C1A 0%, #5E3A24 100%);
+      --topbar-border: rgba(246, 226, 161, 0.18);
+      --topbar-text: #FAF3E3;
+      --topbar-muted: #E8D2B5;
+      --brand-mark-bg: linear-gradient(135deg, #F6E2A1 0%, #F5C3A6 100%);
+      --brand-mark-ink: #382214;
+
+      --focus-ring: rgba(200, 155, 123, 0.35);
+      --red: #A8382B;
+      --red-soft: #FCE5DF;
+      --red-border: #EAB9AE;
+
+      --tag-bg: #F2E3C6;
+      --tag-ink: #543824;
+      --tag-green-bg: #F6E2A1;
+      --tag-green-ink: #4A3012;
+      --tag-orange-bg: #F5C3A6;
+      --tag-orange-ink: #572710;
+
+      --note-bg: linear-gradient(135deg, rgba(246, 226, 161, 0.48), rgba(245, 195, 166, 0.34));
+      --note-border: #C89B7B;
+      --note-ink: #4A2C1A;
+      --note-strong: #382214;
+
+      --calc-bg: linear-gradient(135deg, #4A2C1A 0%, #633D26 100%);
+      --calc-text: #FAF3E3;
+      --calc-muted: #F6E2A1;
+
+      --shadow: 0 12px 32px rgba(74, 44, 26, 0.10);
+      --card-shadow: 0 4px 16px rgba(74, 44, 26, 0.05);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --butter: #F6E2A1;
+      --peach: #F5C3A6;
+      --vanilla: #FAF3E3;
+      --caramel: #C89B7B;
+
+      --ink: #FAF3E3;
+      --muted: #D5BCA3;
+      --label-ink: #EBD8C0;
+      --paper: #1C140F;
+      --page-bg:
+        radial-gradient(ellipse at 14% 0%, rgba(200, 155, 123, 0.16), transparent 44rem),
+        radial-gradient(ellipse at 86% 0%, rgba(246, 226, 161, 0.09), transparent 40rem),
+        #1C140F;
+      --surface: #271C15;
+      --surface-elevated: #31231A;
+      --surface-muted: #211711;
+      --subpanel-bg: rgba(200, 155, 123, 0.11);
+      --input-bg: #1A120D;
+      --input-readonly: #231912;
+      --line: #443124;
+      --input-border: #59402F;
+      --table-line: #38281D;
+
+      --accent: #F6E2A1;
+      --accent-hover: #F5C3A6;
+      --accent-ink: #27180E;
+      --accent-soft: rgba(246, 226, 161, 0.15);
+      --accent-border: #C89B7B;
+
+      --topbar-bg: linear-gradient(135deg, #221710 0%, #2E2017 100%);
+      --topbar-border: rgba(200, 155, 123, 0.24);
+      --topbar-text: #FAF3E3;
+      --topbar-muted: #D5BCA3;
+      --brand-mark-bg: linear-gradient(135deg, #F6E2A1 0%, #F5C3A6 100%);
+      --brand-mark-ink: #27180E;
+
+      --focus-ring: rgba(246, 226, 161, 0.28);
+      --red: #FFB4A8;
+      --red-soft: rgba(185, 74, 69, 0.24);
+      --red-border: rgba(245, 158, 146, 0.40);
+
+      --tag-bg: #38281D;
+      --tag-ink: #FAF3E3;
+      --tag-green-bg: rgba(246, 226, 161, 0.20);
+      --tag-green-ink: #F6E2A1;
+      --tag-orange-bg: rgba(245, 195, 166, 0.22);
+      --tag-orange-ink: #F5C3A6;
+
+      --note-bg: linear-gradient(135deg, rgba(246, 226, 161, 0.13), rgba(245, 195, 166, 0.10));
+      --note-border: #C89B7B;
+      --note-ink: #FAF3E3;
+      --note-strong: #F6E2A1;
+
+      --calc-bg: linear-gradient(135deg, #332319 0%, #463022 100%);
+      --calc-text: #FAF3E3;
+      --calc-muted: #F6E2A1;
+
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
     }
 
     * { box-sizing: border-box; }
-    body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink); font: 400 15px/1.5 "DM Sans", sans-serif; }
+    body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--page-bg); color: var(--ink); font: 400 15px/1.55 "DM Sans", sans-serif; transition: background-color .2s ease, color .2s ease; }
     button, input, select, textarea { font: inherit; }
     button, a { -webkit-tap-highlight-color: transparent; }
     a { color: inherit; }
     [hidden] { display: none !important; }
-    .topbar { position: sticky; z-index: 20; top: 0; display: flex; align-items: center; gap: 24px; min-height: 72px; padding: 0 clamp(16px, 3vw, 42px); background: var(--green-dark); color: #f7fbf6; box-shadow: 0 4px 18px rgba(17, 44, 34, .18); }
+    .topbar { position: sticky; z-index: 20; top: 0; display: flex; align-items: center; gap: 20px; min-height: 72px; padding: 0 clamp(16px, 2.5vw, 40px); background: var(--topbar-bg); border-bottom: 1px solid var(--topbar-border); color: var(--topbar-text); box-shadow: 0 4px 18px rgba(38, 22, 12, .18); }
     .brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; white-space: nowrap; }
-    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: #d3efce; color: #183c32; font-size: 21px; }
+    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: var(--brand-mark-bg); color: var(--brand-mark-ink); font-size: 21px; font-weight: 700; box-shadow: 0 2px 8px rgba(0, 0, 0, .15); }
     .brand-copy { line-height: 1.08; }
-    .brand-copy strong { display: block; font: 700 17px/1 "Space Grotesk", sans-serif; letter-spacing: -.04em; }
-    .brand-copy small { color: #bdd2c5; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .brand-copy strong { display: block; font: 700 17px/1 "Space Grotesk", sans-serif; letter-spacing: -.04em; color: var(--topbar-text); }
+    .brand-copy small { color: var(--butter); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
     .module-nav { display: flex; align-self: stretch; align-items: center; gap: 4px; min-width: 0; }
     .module-menu { position: relative; }
-    .module-toggle { display: inline-flex; align-items: center; gap: 7px; height: 42px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: #e4eee7; font-weight: 600; cursor: pointer; white-space: nowrap; }
-    .module-toggle:hover, .module-toggle[aria-expanded="true"] { background: rgba(255,255,255,.12); color: #fff; }
-    .module-toggle .chevron { color: #a9c5b4; font-size: 11px; }
-    .dropdown { position: absolute; top: calc(100% + 13px); left: 0; width: 238px; padding: 8px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow); }
-    .dropdown button { display: flex; width: 100%; align-items: center; gap: 10px; padding: 11px 12px; border: 0; border-radius: 9px; background: transparent; color: var(--ink); text-align: left; cursor: pointer; }
-    .dropdown button:hover, .dropdown button[aria-current="page"] { background: var(--green-soft); color: var(--green); }
-    .topbar-end { display: flex; align-items: center; justify-content: flex-end; gap: 13px; margin-left: auto; min-width: 0; }
-    .user-name { overflow: hidden; max-width: 170px; color: #c9d9cf; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
-    .shelf-link { padding: 9px 13px; border: 1px solid rgba(255,255,255,.25); border-radius: 10px; color: #f7fbf6; font-size: 13px; text-decoration: none; white-space: nowrap; }
-    .shelf-link:hover { background: rgba(255,255,255,.1); }
+    .module-toggle { display: inline-flex; align-items: center; gap: 7px; height: 42px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--topbar-text); font-weight: 600; cursor: pointer; white-space: nowrap; transition: background .15s ease, color .15s ease; }
+    .module-toggle:hover, .module-toggle[aria-expanded="true"] { background: rgba(246, 226, 161, .16); color: var(--butter); }
+    .module-toggle .chevron { color: var(--peach); font-size: 11px; }
+    .dropdown { position: absolute; top: calc(100% + 10px); left: 0; width: 248px; padding: 8px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow); z-index: 30; }
+    .dropdown button { display: flex; width: 100%; align-items: center; gap: 10px; padding: 11px 12px; border: 0; border-radius: 9px; background: transparent; color: var(--ink); font-weight: 500; text-align: left; cursor: pointer; }
+    .dropdown button:hover, .dropdown button[aria-current="page"] { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+    .topbar-end { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-left: auto; min-width: 0; }
+    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid rgba(246, 226, 161, .28); border-radius: 10px; background: rgba(255, 255, 255, .06); color: var(--butter); font-size: 16px; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+    .theme-toggle:hover { background: rgba(246, 226, 161, .16); border-color: var(--butter); }
+    .user-name { overflow: hidden; max-width: 180px; color: var(--topbar-muted); font-size: 13px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+    .shelf-link { padding: 9px 13px; border: 1px solid rgba(246, 226, 161, .32); border-radius: 10px; color: var(--topbar-text); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .15s ease, border-color .15s ease; }
+    .shelf-link:hover { background: rgba(246, 226, 161, .14); border-color: var(--butter); }
     .mobile-nav-label { display: none; }
-    .page { width: min(1320px, calc(100% - 48px)); margin: 0 auto; padding: 32px 0 64px; }
+    .page { width: min(1760px, calc(100% - clamp(24px, 4vw, 64px))); margin: 0 auto; padding: clamp(22px, 2.5vw, 34px) 0 64px; }
     .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px; margin: 4px 0 22px; }
-    .eyebrow { margin: 0 0 7px; color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow { margin: 0 0 7px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
     h1, h2, h3, p { margin-top: 0; }
-    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; letter-spacing: -.035em; }
-    h1 { margin-bottom: 6px; font-size: clamp(27px, 4vw, 37px); line-height: 1.12; }
-    h2 { margin-bottom: 6px; font-size: 21px; }
+    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; letter-spacing: -.035em; color: var(--ink); }
+    h1 { margin-bottom: 6px; font-size: clamp(26px, 3.2vw, 36px); line-height: 1.12; }
+    h2 { margin-bottom: 6px; font-size: 20px; }
     h3 { margin-bottom: 7px; font-size: 16px; }
     .subheading { margin: 0; color: var(--muted); }
-    .date-chip { padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--muted); font-size: 13px; white-space: nowrap; }
-    .prototype-note { display: flex; align-items: flex-start; gap: 11px; margin: 0 0 22px; padding: 13px 15px; border: 1px solid #e8d9ad; border-radius: 12px; background: #fff9e8; color: #6d5824; font-size: 13px; }
-    .prototype-note strong { color: #5b4819; }
-    .notice { margin: 0 0 18px; padding: 12px 15px; border-radius: 11px; background: var(--green-soft); color: var(--green); }
-    .notice.error { background: #fff0ef; color: var(--red); }
-    .grid { display: grid; gap: 16px; }
+    .date-chip { padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: var(--card-shadow); }
+    .prototype-note { display: flex; align-items: flex-start; gap: 11px; margin: 0 0 22px; padding: 13px 16px; border: 1px solid var(--note-border); border-radius: 12px; background: var(--note-bg); color: var(--note-ink); font-size: 13px; }
+    .prototype-note strong { color: var(--note-strong); }
+    .notice { margin: 0 0 18px; padding: 12px 15px; border: 1px solid var(--accent-border); border-radius: 11px; background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+    .notice.error { border-color: var(--red-border); background: var(--red-soft); color: var(--red); }
+    .grid { display: grid; gap: 18px; }
     .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 18px; }
-    .metric, .panel { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 4px 14px rgba(27,55,42,.035); }
-    .metric { padding: 18px 19px; }
-    .metric-label { margin-bottom: 10px; color: var(--muted); font-size: 12px; font-weight: 600; }
-    .metric-value { margin: 0; font: 700 27px/1 "Space Grotesk", sans-serif; letter-spacing: -.04em; }
-    .metric-foot { margin: 9px 0 0; color: var(--muted); font-size: 11px; }
-    .dashboard-grid { grid-template-columns: minmax(0, 1.6fr) minmax(280px, .9fr); }
-    .panel { padding: 20px; }
+    .metric, .panel { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--card-shadow); }
+    .metric { padding: 18px 20px; background: linear-gradient(180deg, var(--surface) 0%, var(--surface-elevated) 100%); }
+    .metric-label { margin-bottom: 10px; color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .metric-value { margin: 0; font: 700 28px/1 "Space Grotesk", sans-serif; letter-spacing: -.04em; color: var(--ink); }
+    .metric-foot { margin: 9px 0 0; color: var(--muted); font-size: 12px; }
+    .dashboard-grid { grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); }
+    .panel { padding: clamp(16px, 2vw, 24px); }
     .panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-    .panel-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+    .panel-heading p { margin: 0; color: var(--muted); font-size: 13px; }
     .stack { display: grid; gap: 12px; }
-    .row-card { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .row-card { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-elevated); }
     .row-main { min-width: 0; }
-    .row-title { display: block; overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .row-title { display: block; overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
     .row-meta { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
-    .tag { display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 999px; background: #edf2ef; color: #576c60; font-size: 11px; font-weight: 700; white-space: nowrap; }
-    .tag.green { background: #e5f3e8; color: #24633d; }
-    .tag.orange { background: #fff2dd; color: #845814; }
-    .tag.red { background: #ffebea; color: #a83e38; }
-    .empty { padding: 24px 12px; color: var(--muted); text-align: center; }
-    .section-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .tag { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: var(--tag-bg); color: var(--tag-ink); font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .tag.green { background: var(--tag-green-bg); color: var(--tag-green-ink); }
+    .tag.orange { background: var(--tag-orange-bg); color: var(--tag-orange-ink); }
+    .tag.red { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
+    .empty { padding: 26px 12px; color: var(--muted); text-align: center; }
+    .section-grid { grid-template-columns: minmax(360px, 1.05fr) minmax(420px, 1.25fr); align-items: start; }
     .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .field { display: grid; gap: 6px; min-width: 0; }
     .field.full { grid-column: 1 / -1; }
-    .field label { color: #53665c; font-size: 12px; font-weight: 700; }
-    input, select, textarea { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid #dce4dc; border-radius: 9px; outline: none; background: #fff; color: var(--ink); }
+    .field label { color: var(--label-ink); font-size: 12px; font-weight: 700; }
+    input, select, textarea { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid var(--input-border); border-radius: 9px; outline: none; background: var(--input-bg); color: var(--ink); transition: border-color .15s ease, box-shadow .15s ease; }
+    input::placeholder, textarea::placeholder { color: var(--muted); opacity: .72; }
+    input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; min-height: 16px; padding: 0; margin: 0; accent-color: var(--accent); flex-shrink: 0; }
+    input[readonly] { background: var(--input-readonly); color: var(--muted); cursor: not-allowed; }
     textarea { min-height: 82px; resize: vertical; }
-    input:focus, select:focus, textarea:focus { border-color: #69a984; box-shadow: 0 0 0 3px rgba(105,169,132,.15); }
+    input:focus, select:focus, textarea:focus { border-color: var(--caramel); box-shadow: 0 0 0 3px var(--focus-ring); }
     input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--red); }
-    .btn { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--green); border-radius: 9px; background: var(--green); color: #fff; font-weight: 700; cursor: pointer; }
-    .btn:hover { background: #164b39; }
-    .btn.secondary { border-color: var(--line); background: #fff; color: var(--ink); }
-    .btn.secondary:hover { background: #f5f8f4; }
-    .btn.danger { border-color: #efd0ce; background: #fff; color: var(--red); }
-    .btn.small { min-height: 33px; padding: 6px 10px; font-size: 12px; }
+    .subpanel { grid-column: 1 / -1; margin: 4px 0; padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--subpanel-bg); }
+    .subpanel-title { margin: 0 0 4px; color: var(--ink); font: 700 14px/1.3 "Space Grotesk", sans-serif; }
+    .subpanel-subtitle { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
+    .allergy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin-top: 4px; }
+    .check-pill { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--input-border); border-radius: 9px; background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 600; cursor: pointer; user-select: none; transition: border-color .15s ease, background .15s ease; }
+    .check-pill:hover { border-color: var(--caramel); background: var(--accent-soft); }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 4px; }
+    .btn { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 8px; padding: 9px 16px; border: 1px solid var(--accent); border-radius: 9px; background: var(--accent); color: var(--accent-ink); font-weight: 700; cursor: pointer; transition: background .15s ease, border-color .15s ease, transform .1s ease; }
+    .btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn.secondary { border-color: var(--input-border); background: var(--surface-elevated); color: var(--ink); }
+    .btn.secondary:hover { background: var(--accent-soft); border-color: var(--caramel); }
+    .btn.danger { border-color: var(--red-border); background: var(--red-soft); color: var(--red); }
+    .btn.small { min-height: 34px; padding: 6px 11px; font-size: 12px; }
     .form-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
-    .table-wrap { overflow-x: auto; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; text-align: left; }
-    th, td { padding: 12px 10px; border-bottom: 1px solid #edf0ec; vertical-align: middle; }
-    th { color: var(--muted); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
-    td { font-size: 13px; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid var(--table-line); vertical-align: middle; }
+    th { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    td { font-size: 13px; color: var(--ink); }
     td strong { font-weight: 700; }
     .recipe-lines { display: grid; gap: 8px; margin: 10px 0; }
     .recipe-line { display: grid; grid-template-columns: minmax(0, 1fr) 110px auto; align-items: center; gap: 8px; }
-    .recipe-line button { min-width: 32px; min-height: 34px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--red); cursor: pointer; }
+    .recipe-line button { min-width: 34px; min-height: 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--red); cursor: pointer; }
     .inline-hint { color: var(--muted); font-size: 11px; }
-    .orders-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
-    .kanban-column { min-height: 190px; padding: 13px; border-radius: 14px; background: #edf1ec; }
-    .kanban-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; font-size: 13px; font-weight: 700; }
-    .kanban-column .row-card { margin-bottom: 9px; }
+    .orders-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
+    .kanban-column { min-height: 190px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-muted); }
+    .kanban-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; font-size: 13px; font-weight: 700; color: var(--ink); }
+    .kanban-column .row-card { margin-bottom: 9px; background: var(--surface); }
     .tabs-help { margin: 0; color: var(--muted); font-size: 12px; }
-    .calc-result { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding: 16px; border-radius: 12px; background: var(--green-dark); color: #fff; }
-    .calc-result span { color: #c6dbcd; font-size: 13px; }
+    .calc-result { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding: 16px; border-radius: 12px; background: var(--calc-bg); color: var(--calc-text); }
+    .calc-result span { color: var(--calc-muted); font-size: 13px; }
     .calc-result strong { font: 700 26px/1 "Space Grotesk", sans-serif; }
-    .segmented { display: flex; gap: 5px; padding: 4px; border-radius: 10px; background: #eef2ed; }
+    .segmented { display: flex; gap: 5px; padding: 4px; border-radius: 10px; background: var(--surface-muted); }
     .segmented button { flex: 1; padding: 8px 7px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); cursor: pointer; }
-    .segmented button.active { background: #fff; color: var(--green); box-shadow: 0 1px 5px rgba(0,0,0,.08); }
-    .footer-note { margin: 24px 0 0; color: #8a9890; font-size: 11px; text-align: center; }
-    @media (max-width: 1080px) {
-      .topbar { flex-wrap: wrap; gap: 8px 16px; padding: 10px 18px; }
-      .module-nav { order: 3; width: 100%; min-height: 43px; overflow-x: auto; }
+    .segmented button.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 5px rgba(0,0,0,.08); }
+    .footer-note { margin: 28px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
+    @media (max-width: 1220px) {
+      .orders-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .section-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 1040px) {
+      .topbar { flex-wrap: wrap; gap: 8px 14px; padding: 10px 18px; }
+      .module-nav { order: 3; width: 100%; min-height: 43px; overflow-x: auto; padding-bottom: 2px; }
       .module-toggle { padding: 0 10px; }
       .dropdown { top: calc(100% + 5px); }
-      .page { width: min(100% - 32px, 1320px); }
+      .page { width: calc(100% - 32px); }
+      .section-grid, .dashboard-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 760px) {
       .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .dashboard-grid, .section-grid { grid-template-columns: 1fr; }
-      .orders-grid { grid-template-columns: 1fr; }
-      .page { padding-top: 22px; }
-      .user-name { max-width: 115px; }
+      .page { padding-top: 20px; width: calc(100% - 24px); }
+      .user-name { max-width: 120px; }
     }
-    @media (max-width: 480px) {
-      .topbar { gap: 8px; }
+    @media (max-width: 560px) {
+      .topbar { gap: 8px; padding: 10px 12px; }
       .brand-mark { width: 34px; height: 34px; }
       .brand-copy strong { font-size: 15px; }
       .brand-copy small { font-size: 9px; }
       .topbar-end { gap: 8px; }
-      .user-name { max-width: 78px; font-size: 11px; }
-      .shelf-link { padding: 8px 9px; font-size: 11px; }
+      .theme-toggle { width: 34px; height: 34px; font-size: 14px; }
+      .user-name { max-width: 84px; font-size: 11px; }
+      .shelf-link { padding: 7px 9px; font-size: 11px; }
       .module-toggle { height: 38px; font-size: 12px; }
-      .module-nav { gap: 0; }
-      .page { width: min(100% - 24px, 1320px); }
-      .page-heading { align-items: flex-start; flex-direction: column; }
+      .module-nav { gap: 2px; }
+      .page { width: calc(100% - 20px); }
+      .page-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
       .date-chip { align-self: flex-start; }
-      .metric { padding: 14px; }
-      .metric-value { font-size: 23px; }
+      .metrics, .orders-grid, .form-grid { grid-template-columns: 1fr; }
+      .metric { padding: 15px; }
+      .metric-value { font-size: 24px; }
       .panel { padding: 15px; }
-      .form-grid { grid-template-columns: 1fr; }
       .field.full { grid-column: auto; }
-      .recipe-line { grid-template-columns: minmax(0, 1fr) 78px auto; }
+      .allergy-grid { grid-template-columns: 1fr 1fr; }
+      .recipe-line { grid-template-columns: minmax(0, 1fr) 82px auto; }
     }
   </style>
 </head>
@@ -168,7 +297,9 @@
       <div class="module-menu">
         <button class="module-toggle" type="button" aria-expanded="false" aria-controls="menu-cadastros">Cadastros <span class="chevron">▾</span></button>
         <div class="dropdown" id="menu-cadastros" hidden>
-          <button type="button" data-page="people">👥 Pessoas</button>
+          <button type="button" data-page="users">👤 Usuários</button>
+          <button type="button" data-page="clients">👥 Clientes</button>
+          <button type="button" data-page="suppliers">🏭 Fornecedores</button>
           <button type="button" data-page="products">📦 Produtos e insumos</button>
           <button type="button" data-page="settings">⚙️ Fiscal e recebimentos</button>
         </div>
@@ -206,6 +337,9 @@
       </div>
     </nav>
     <div class="topbar-end">
+      <button type="button" class="theme-toggle" id="btn-theme-toggle" title="Alternar tema claro/escuro" aria-label="Alternar tema claro ou escuro">
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+      </button>
       <span class="user-name" id="user-name">Conta</span>
       <a class="shelf-link" href="/">Prateleira ↗</a>
     </div>
@@ -226,8 +360,31 @@
     (() => {
       'use strict';
 
+      const themeToggleBtn = document.getElementById('btn-theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const metaThemeColor = document.getElementById('meta-theme-color');
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        if (themeIcon) themeIcon.textContent = isDark ? '☀️' : '🌙';
+        if (themeToggleBtn) {
+          themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+          themeToggleBtn.title = isDark ? 'Ativar tema claro (Creme baunilha)' : 'Ativar tema escuro (Cacau torrado)';
+        }
+        if (metaThemeColor) metaThemeColor.setAttribute('content', isDark ? '#221710' : '#4A2C1A');
+      }
+      const initialTheme = localStorage.getItem('theme') ||
+        (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      applyTheme(initialTheme);
+      themeToggleBtn?.addEventListener('click', () => {
+        const nextTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', nextTheme);
+        applyTheme(nextTheme);
+      });
+
       const workspace = document.getElementById('workspace');
       const notice = document.getElementById('notice');
+      const demoMode = new URLSearchParams(window.location.search).get('demo') === '1';
       const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
       const today = new Date();
       const makeId = () => globalThis.crypto?.randomUUID?.() || `demo-${Date.now()}-${Math.random().toString(16).slice(2)}`;
@@ -250,12 +407,78 @@
         adjustment_out: 'Ajuste de saída', production_out: 'Consumo na produção',
         production_in: 'Produção concluída', loss: 'Perda', sale: 'Venda no PDV'
       };
+      const COMMON_ALLERGIES = [
+        'Glúten',
+        'Lactose / Leite',
+        'Ovos',
+        'Amendoim',
+        'Castanhas / Nozes',
+        'Soja',
+        'Frutas vermelhas / Morango',
+        'Corantes',
+        'Açúcar (Restrição / Diabetes)'
+      ];
+      const accessLevelLabels = {
+        manager: 'Gestor (administra usuários e operação)',
+        user: 'Usuário (consulta e registra operações)',
+        reader: 'Leitor (somente consulta)'
+      };
       const dataKeyFor = (user) => `5585:kitchen:prototype:${encodeURIComponent(user.organizationId || user.id || user.email)}`;
 
       function initialData(includeDemos = true) {
         return {
+          users: includeDemos ? [
+            {
+              id: 'demo-user-kitchen',
+              name: 'Operador de Cozinha (Exemplo)',
+              email: 'cozinha.exemplo@invalid.local',
+              phone: '(11) 90000-0000',
+              jobTitle: 'Confeitaria / Produção',
+              accessLevel: 'user',
+              status: 'Ativo',
+              linkedOwner: 'Titular da conta'
+            }
+          ] : [],
           people: includeDemos ? [
-            { id: 'demo-client', name: 'Cliente demonstração', role: 'Cliente', type: 'pj', company: 'Buffet Exemplo', email: 'cliente.exemplo@invalid.local', phone: '', birthday: '', allergies: '', creditLimit: 0, invoiceDays: 0, city: 'São Paulo' }
+            {
+              id: 'demo-client',
+              name: 'Cliente demonstração',
+              role: 'Cliente',
+              type: 'pj',
+              company: 'Buffet Exemplo Ltda',
+              tradeName: 'Buffet Exemplo',
+              cnpj: '11.222.333/0001-81',
+              email: 'cliente.exemplo@invalid.local',
+              phone: '(11) 98888-0000',
+              birthday: '',
+              allergies: 'Glúten, Castanhas / Nozes',
+              creditLimit: 2500,
+              invoiceDays: 0,
+              city: 'São Paulo',
+              representative: {
+                name: 'Mariana Souza (Representante)',
+                cpf: '000.000.000-00',
+                role: 'Compras / Eventos',
+                phone: '(11) 97777-0000',
+                email: 'mariana.rep@invalid.local',
+                birthday: ''
+              }
+            },
+            {
+              id: 'demo-supplier',
+              name: 'Distribuidora Cacau & Cia',
+              role: 'Fornecedor',
+              type: 'pj',
+              company: 'Cacau & Cia Alimentos Ltda',
+              cnpj: '11.222.333/0001-81',
+              category: 'Chocolates e cacau',
+              repName: 'Carlos Mendes',
+              email: 'pedidos.cacau@invalid.local',
+              phone: '(11) 96666-0000',
+              leadTimeDays: 2,
+              paymentTerms: 'À vista / PIX',
+              city: 'São Paulo'
+            }
           ] : [],
           products: includeDemos ? [
             { id: 'ingredient-milk', name: 'Leite condensado', kind: 'ingredient', stock: 4740, unit: 'g', purchaseUnit: 'caixa', conversion: 4740, purchasePrice: 42 },
@@ -423,30 +646,194 @@
           </div>`;
       }
 
-      function renderPeople() {
-        const peopleRows = state.people.map((person) => `<tr><td><strong>${escapeHtml(person.name)}</strong><br><span class="row-meta">${escapeHtml(person.company || person.type.toUpperCase())}</span></td><td>${escapeHtml(person.role)}</td><td>${escapeHtml(person.city || '—')}</td><td>${person.allergies ? `<span class="tag red">${escapeHtml(person.allergies)}</span>` : '<span class="tag">Não informado</span>'}</td><td>${person.role === 'Cliente' ? money(person.creditLimit) : '—'}</td></tr>`);
-        return `${pageHeading('Cadastros · Fundação', 'Pessoas', 'Cadastre clientes e fornecedores para organizar pedidos, relacionamento e condições comerciais.')}
+      function renderAllergyTags(allergies) {
+        if (!allergies) return '<span class="tag">Não informado</span>';
+        const list = String(allergies).split(',').map((item) => item.trim()).filter(Boolean);
+        if (!list.length) return '<span class="tag">Não informado</span>';
+        return `<div class="tag-list">${list.map((item) => `<span class="tag red">⚠ ${escapeHtml(item)}</span>`).join('')}</div>`;
+      }
+
+      function renderUsers() {
+        const titularName = user?.name || user?.email || 'Titular da conta';
+        const titularEmail = user?.email || 'titular@conta.local';
+        const orgLabel = user?.organizationName || user?.organizationId || 'Conta da prateleira';
+        const usersList = Array.isArray(state.users) ? state.users : [];
+        const titularRow = `<tr>
+          <td><strong>${escapeHtml(titularName)}</strong><br><span class="row-meta">${escapeHtml(titularEmail)}</span></td>
+          <td><span class="tag green">Titular da conta</span><br><span class="row-meta">Prateleira: ${escapeHtml(orgLabel)}</span></td>
+          <td>Gestão total (Prateleira + Kitchen)</td>
+          <td><span class="tag green">Ativo</span></td>
+          <td>Titular</td>
+        </tr>`;
+        const memberRows = usersList.map((member) => {
+          const isActive = member.status !== 'Inativo';
+          return `<tr>
+            <td><strong>${escapeHtml(member.name)}</strong><br><span class="row-meta">${escapeHtml(member.email)}${member.phone ? ` · ${escapeHtml(member.phone)}` : ''}</span></td>
+            <td>${escapeHtml(member.jobTitle || 'Operação Kitchen')}<br><span class="row-meta">Vinculado a: ${escapeHtml(member.linkedOwner || titularName)}</span></td>
+            <td>
+              <select aria-label="Nível de acesso de ${escapeHtml(member.name)}" data-user-access="${escapeHtml(member.id)}">
+                ${selectOptions([
+                  ['user', 'Usuário (consultar e alterar)'],
+                  ['reader', 'Leitor (somente consulta)'],
+                  ['manager', 'Gestor (administrar usuários e dados)']
+                ], member.accessLevel || 'user')}
+              </select>
+            </td>
+            <td><span class="tag ${isActive ? 'green' : 'red'}">${escapeHtml(member.status || 'Ativo')}</span>${member.invitationUrl ? `<br><a href="${escapeHtml(member.invitationUrl)}" target="_blank" rel="noopener noreferrer" class="row-meta" style="text-decoration:underline">Link de convite ↗</a>` : ''}</td>
+            <td><button type="button" class="btn small secondary" data-action="toggle-user-status" data-id="${escapeHtml(member.id)}">${isActive ? 'Desativar' : 'Reativar'}</button></td>
+          </tr>`;
+        });
+        return `${pageHeading('Cadastros · Acesso ao sistema', 'Usuários da conta', 'Cadastre pessoas que podem acessar o sistema adquirido na prateleira, vinculadas ao titular da conta.', `Titular: ${titularName}`)}
           <div class="grid section-grid">
-            ${panel('Nova pessoa', 'Dados são apenas demonstrativos neste protótipo.', `<form id="person-form"><div class="form-grid">
-              ${field('Perfil', 'person-role', `<select name="role" id="person-role">${selectOptions([['Cliente','Cliente'],['Fornecedor','Fornecedor']],'Cliente')}</select>`)}
-              ${field('Tipo de pessoa', 'person-type', `<select name="type" id="person-type">${selectOptions([['pf','Pessoa Física'],['pj','Pessoa Jurídica']],'pf')}</select>`)}
-              <div id="person-pf" class="field full">${field('CPF de demonstração', 'cpf', '<input id="cpf" name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required><span class="inline-hint" id="cpf-hint">Validação de dígitos acontece ao sair do campo.</span>')}</div>
-              <div id="person-pj" class="field full" hidden>${field('CNPJ de demonstração', 'cnpj', '<input id="cnpj" name="cnpj" maxlength="18" placeholder="00.000.000/0000-00"><span class="inline-hint" id="cnpj-hint">Validação de dígitos acontece ao sair do campo.</span>')}</div>
-              ${field('Nome / contato', 'person-name', '<input id="person-name" name="name" required maxlength="100" placeholder="Nome fictício">')}
-              ${field('Razão social / empresa', 'company', '<input name="company" maxlength="100" placeholder="Opcional">')}
-              ${field('E-mail fictício', 'person-email', '<input name="email" type="email" maxlength="100" placeholder="exemplo@invalid.local">')}
-              ${field('Telefone fictício', 'phone', '<input name="phone" type="tel" placeholder="Somente demonstração">')}
-              ${field('Aniversário', 'birthday', '<input name="birthday" type="date">')}
-              ${field('CEP', 'cep', '<input name="cep" id="cep" inputmode="numeric" maxlength="9" placeholder="00000-000">')}
-              ${field('Cidade', 'city', '<input name="city" id="city" maxlength="60" placeholder="Ex.: São Paulo">')}
-              ${field('Endereço', 'address', '<input name="address" id="address" maxlength="120" placeholder="Logradouro fictício">')}
-              ${field('Limite de crédito (B2B)', 'credit-limit', '<input name="creditLimit" type="number" min="0" step="0.01" value="0">')}
-              ${field('Prazo de faturamento (dias)', 'invoice-days', '<input name="invoiceDays" type="number" min="0" max="120" value="0">')}
-              ${field('Alergias / observações', 'allergies', '<input name="allergies" maxlength="100" placeholder="Não use dados reais de saúde">', true)}
-            </div><div class="form-actions"><button class="btn" type="submit">Adicionar pessoa</button></div></form>`)}
-            ${panel('Pessoas cadastradas', 'Alergias aparecem como alerta de segurança nos pedidos.', table(['Pessoa','Perfil','Cidade','Alergias','Crédito'], peopleRows, 'Cadastre a primeira pessoa fictícia.'))}
+            ${panel('Novo usuário vinculado ao titular', `O acesso fica vinculado ao titular (${titularName}) e à organização ${orgLabel}.`, `<form id="user-form"><div class="form-grid">
+              ${field('Titular responsável (Prateleira)', 'user-owner', `<input id="user-owner" name="linkedOwner" value="${escapeHtml(titularName)} (${escapeHtml(orgLabel)})" readonly>`, true)}
+              ${field('Nome completo do usuário', 'user-full-name', '<input id="user-full-name" name="name" required maxlength="100" placeholder="Nome completo">')}
+              ${field('CPF do usuário', 'user-cpf', '<input id="user-cpf" name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required><span class="inline-hint" id="user-cpf-hint">Validação de dígitos ao sair do campo.</span>')}
+              ${field('E-mail de acesso ao sistema', 'user-email', '<input id="user-email" name="email" type="email" required maxlength="120" placeholder="usuario@empresa.com.br">')}
+              ${field('Telefone / WhatsApp', 'user-phone', '<input id="user-phone" name="phone" type="tel" maxlength="20" placeholder="(11) 90000-0000">')}
+              ${field('Função na operação', 'user-job', `<select id="user-job" name="jobTitle">${selectOptions([
+                ['Confeitaria / Produção', 'Confeitaria / Produção'],
+                ['Atendimento / Comercial', 'Atendimento / Comercial'],
+                ['Estoque e Compras', 'Estoque e Compras'],
+                ['Expedição / Delivery', 'Expedição / Delivery'],
+                ['Financeiro / Administrativo', 'Financeiro / Administrativo'],
+                ['Gerência Geral', 'Gerência Geral']
+              ], 'Confeitaria / Produção')}</select>`)}
+              ${field('Nível de acesso ao sistema', 'user-access-level', `<select id="user-access-level" name="accessLevel">${selectOptions([
+                ['user', 'Usuário — consultar e registrar operações'],
+                ['reader', 'Leitor — somente consulta'],
+                ['manager', 'Gestor — administrar usuários e operação']
+              ], 'user')}</select>`)}
+            </div><p class="inline-hint" style="margin-top:8px">Usuários cadastrados acessam o módulo adquirido pelo titular conforme o nível de permissão definido.</p><div class="form-actions"><button class="btn" type="submit">Vincular usuário à conta</button></div></form>`)}
+            ${panel('Usuários vinculados à conta', 'Gerencie quem possui permissão para acessar o sistema adquirido pelo titular.', table(['Usuário','Função / Vínculo','Nível de acesso','Status','Ação'], [titularRow, ...memberRows], 'Nenhum usuário vinculado.'))}
           </div>`;
       }
+
+      function renderClients() {
+        const clients = state.people.filter((person) => person.role === 'Cliente');
+        const clientRows = clients.map((client) => {
+          const isPj = client.type === 'pj';
+          const rep = client.representative;
+          const docInfo = isPj
+            ? `CNPJ: ${client.cnpj || '—'}${client.company ? ` · ${client.company}` : ''}`
+            : `CPF: ${client.cpf || '—'}`;
+          const repHtml = isPj && rep?.name
+            ? `<span class="tag">PJ</span><br><span class="row-meta"><strong>Rep.:</strong> ${escapeHtml(rep.name)}${rep.role ? ` (${escapeHtml(rep.role)})` : ''}${rep.cpf ? ` · CPF ${escapeHtml(rep.cpf)}` : ''}${rep.phone ? ` · ${escapeHtml(rep.phone)}` : ''}</span>`
+            : `<span class="tag">${isPj ? 'PJ' : 'PF'}</span>`;
+          const defaultLimit = Number.isFinite(Number(client.creditLimit)) && Number(client.creditLimit) > 0
+            ? Number(client.creditLimit)
+            : (isPj ? 2500 : 1000);
+          const days = Number(client.invoiceDays) || 0;
+          return `<tr>
+            <td><strong>${escapeHtml(client.name)}</strong><br><span class="row-meta">${escapeHtml(docInfo)}</span></td>
+            <td>${repHtml}</td>
+            <td>${escapeHtml(client.city || '—')}<br><span class="row-meta">${escapeHtml(client.phone || client.email || '')}</span></td>
+            <td>${renderAllergyTags(client.allergies)}</td>
+            <td><strong>${money(defaultLimit)}</strong><br><span class="row-meta">${days === 0 ? 'À vista (0 dias)' : `${days} dias`}</span></td>
+          </tr>`;
+        });
+        const allergyCheckboxes = COMMON_ALLERGIES.map((allergy) => `
+          <label class="check-pill">
+            <input type="checkbox" name="allergyPreset" value="${escapeHtml(allergy)}">
+            <span>${escapeHtml(allergy)}</span>
+          </label>
+        `).join('');
+        return `${pageHeading('Cadastros · Comercial', 'Clientes', 'Cadastre clientes PF (limite padrão R$ 1.000,00 à vista) e PJ com representante legal (limite padrão R$ 2.500,00 à vista).')}
+          <div class="grid section-grid">
+            ${panel('Novo cliente', 'Vendas operam sempre à vista (0 dias); prazos específicos poderão ser liberados futuramente por venda.', `<form id="client-form"><div class="form-grid">
+              ${field('Tipo de cliente', 'client-type', `<select name="type" id="client-type">${selectOptions([['pf','Pessoa Física (PF)'],['pj','Pessoa Jurídica (PJ)']],'pf')}</select>`)}
+              ${field('Nome do cliente / Nome fantasia', 'client-name', '<input id="client-name" name="name" required maxlength="100" placeholder="Nome completo ou Nome Fantasia">')}
+              <div id="client-pf" class="field full"><div class="form-grid">
+                ${field('CPF do cliente', 'cpf', '<input id="cpf" name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required><span class="inline-hint" id="cpf-hint">Validação de dígitos acontece ao sair do campo.</span>')}
+                ${field('Data de nascimento / aniversário', 'client-birthday', '<input id="client-birthday" name="birthday" type="date">')}
+              </div></div>
+              <div id="client-pj" class="field full" hidden><div class="form-grid">
+                ${field('CNPJ da empresa', 'cnpj', '<input id="cnpj" name="cnpj" maxlength="18" placeholder="00.000.000/0000-00"><span class="inline-hint" id="cnpj-hint">Validação de dígitos acontece ao sair do campo.</span>')}
+                ${field('Razão social', 'client-company', '<input id="client-company" name="company" maxlength="120" placeholder="Razão social da empresa">')}
+              </div></div>
+              ${field('E-mail do cliente', 'client-email', '<input id="client-email" name="email" type="email" maxlength="100" placeholder="cliente@exemplo.com">')}
+              ${field('Telefone / WhatsApp', 'client-phone', '<input id="client-phone" name="phone" type="tel" maxlength="20" placeholder="(11) 90000-0000">')}
+              ${field('CEP', 'cep', '<input name="cep" id="cep" inputmode="numeric" maxlength="9" placeholder="00000-000">')}
+              ${field('Cidade', 'city', '<input name="city" id="city" maxlength="60" placeholder="Ex.: São Paulo">')}
+              ${field('Endereço completo', 'address', '<input name="address" id="address" maxlength="120" placeholder="Rua, número, bairro, complemento">', true)}
+
+              <div id="client-pj-rep" class="subpanel" hidden>
+                <h3 class="subpanel-title">Representante da empresa (Pessoa Jurídica)</h3>
+                <p class="subpanel-subtitle">Dados obrigatórios do representante responsável pelos pedidos e relacionamento da empresa.</p>
+                <div class="form-grid">
+                  ${field('Nome completo do representante', 'rep-name', '<input id="rep-name" name="repName" maxlength="100" placeholder="Nome do representante legal ou comprador">')}
+                  ${field('CPF do representante', 'rep-cpf', '<input id="rep-cpf" name="repCpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"><span class="inline-hint" id="rep-cpf-hint">Validação de dígitos ao sair do campo.</span>')}
+                  ${field('Cargo / função na empresa', 'rep-role', '<input id="rep-role" name="repRole" maxlength="60" placeholder="Ex.: Sócio, Comprador, Eventos">')}
+                  ${field('Celular / WhatsApp do representante', 'rep-phone', '<input id="rep-phone" name="repPhone" type="tel" maxlength="20" placeholder="(11) 90000-0000">')}
+                  ${field('E-mail do representante', 'rep-email', '<input id="rep-email" name="repEmail" type="email" maxlength="100" placeholder="representante@empresa.com">')}
+                  ${field('Aniversário do representante', 'rep-birthday', '<input id="rep-birthday" name="repBirthday" type="date">')}
+                </div>
+              </div>
+
+              ${field('Limite padrão (R$)', 'credit-limit', '<input id="credit-limit" name="creditLimit" type="number" min="0" step="0.01" value="1000.00" readonly><span class="inline-hint" id="credit-limit-hint">Padrão PF: R$ 1.000,00 · Padrão PJ: R$ 2.500,00.</span>')}
+              ${field('Prazo padrão (dias)', 'invoice-days', '<input id="invoice-days" name="invoiceDays" type="number" min="0" max="0" value="0" readonly><span class="inline-hint">Sempre à vista (0 dias). Prazos futuros apenas em vendas específicas.</span>')}
+
+              <div class="subpanel">
+                <h3 class="subpanel-title">Alergias e restrições alimentares</h3>
+                <p class="subpanel-subtitle">Marque os alérgenos conhecidos na lista pré-estabelecida e informe outros separados por vírgula.</p>
+                <div class="allergy-grid">${allergyCheckboxes}</div>
+                <div style="margin-top:10px">
+                  ${field('Outros alérgenos / restrições (separados por vírgula)', 'allergies-other', '<input id="allergies-other" name="allergiesOther" maxlength="160" placeholder="Ex.: gergelim, canela, mel, coco">', true)}
+                </div>
+              </div>
+            </div><div class="form-actions"><button class="btn" type="submit">Salvar cliente</button></div></form>`)}
+            ${panel('Clientes cadastrados', 'Alergias aparecem como alerta de segurança nos pedidos e no PDV.', table(['Cliente','Tipo / Representante','Cidade / Contato','Alergias','Limite / Prazo'], clientRows, 'Cadastre o primeiro cliente.'))}
+          </div>`;
+      }
+
+      function renderSuppliers() {
+        const suppliers = state.people.filter((person) => person.role === 'Fornecedor');
+        const supplierRows = suppliers.map((supplier) => {
+          const doc = supplier.type === 'pf' ? `CPF: ${supplier.cpf || '—'}` : `CNPJ: ${supplier.cnpj || '—'}`;
+          return `<tr>
+            <td><strong>${escapeHtml(supplier.name)}</strong><br><span class="row-meta">${escapeHtml(supplier.company ? `${supplier.company} · ${doc}` : doc)}</span></td>
+            <td><span class="tag">${escapeHtml(supplier.category || 'Insumos gerais')}</span></td>
+            <td>${escapeHtml(supplier.repName || '—')}<br><span class="row-meta">${escapeHtml(supplier.phone || supplier.email || '')}</span></td>
+            <td>Entrega: ${number(supplier.leadTimeDays || 0, 0)} dia(s)<br><span class="row-meta">${escapeHtml(supplier.paymentTerms || 'À vista')}</span></td>
+            <td>${escapeHtml(supplier.city || '—')}</td>
+          </tr>`;
+        });
+        return `${pageHeading('Cadastros · Suprimentos', 'Fornecedores', 'Cadastre fornecedores de matéria-prima, embalagens e serviços da operação.')}
+          <div class="grid section-grid">
+            ${panel('Novo fornecedor', 'Mantenha contatos, categorias de insumos e prazos de entrega organizados.', `<form id="supplier-form"><div class="form-grid">
+              ${field('Tipo de pessoa', 'supplier-type', `<select name="type" id="supplier-type">${selectOptions([['pj','Pessoa Jurídica (PJ)'],['pf','Pessoa Física / Produtor (PF)']],'pj')}</select>`)}
+              ${field('Categoria de fornecimento', 'supplier-category', `<select name="category" id="supplier-category">${selectOptions([
+                ['Laticínios e secos','Laticínios e secos'],
+                ['Chocolates e cacau','Chocolates e cacau'],
+                ['Embalagens e descartáveis','Embalagens e descartáveis'],
+                ['Frutas e perecíveis','Frutas e perecíveis'],
+                ['Confeitos e decoração','Confeitos e decoração'],
+                ['Equipamentos e utensílios','Equipamentos e utensílios'],
+                ['Serviços e logística','Serviços e logística']
+              ],'Laticínios e secos')}</select>`)}
+              <div id="supplier-pj" class="field full">${field('CNPJ do fornecedor', 'supplier-cnpj', '<input id="supplier-cnpj" name="cnpj" maxlength="18" placeholder="00.000.000/0000-00" required><span class="inline-hint" id="supplier-cnpj-hint">Validação de dígitos ao sair do campo.</span>')}</div>
+              <div id="supplier-pf" class="field full" hidden>${field('CPF do fornecedor', 'supplier-cpf', '<input id="supplier-cpf" name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"><span class="inline-hint" id="supplier-cpf-hint">Validação de dígitos ao sair do campo.</span>')}</div>
+              ${field('Nome fantasia / fornecedor', 'supplier-name', '<input id="supplier-name" name="name" required maxlength="100" placeholder="Ex.: Distribuidora Doce Lar">')}
+              ${field('Razão social', 'supplier-company', '<input id="supplier-company" name="company" maxlength="120" placeholder="Razão social">')}
+              ${field('Representante / vendedor', 'supplier-rep', '<input id="supplier-rep" name="repName" maxlength="100" placeholder="Nome do contato comercial">')}
+              ${field('Telefone / WhatsApp comercial', 'supplier-phone', '<input id="supplier-phone" name="phone" type="tel" maxlength="20" placeholder="(11) 90000-0000">')}
+              ${field('E-mail para pedidos', 'supplier-email', '<input id="supplier-email" name="email" type="email" maxlength="100" placeholder="pedidos@fornecedor.com">')}
+              ${field('Prazo médio de entrega (dias)', 'supplier-lead-time', '<input id="supplier-lead-time" name="leadTimeDays" type="number" min="0" max="90" value="2">')}
+              ${field('Condição de pagamento', 'supplier-payment-terms', `<select id="supplier-payment-terms" name="paymentTerms">${selectOptions([
+                ['À vista / PIX','À vista / PIX'],
+                ['Boleto 7 dias','Boleto 7 dias'],
+                ['Boleto 14 dias','Boleto 14 dias'],
+                ['Boleto 28 dias','Boleto 28 dias'],
+                ['Cartão de crédito','Cartão de crédito']
+              ],'À vista / PIX')}</select>`)}
+              ${field('CEP', 'supplier-cep', '<input name="cep" id="supplier-cep" inputmode="numeric" maxlength="9" placeholder="00000-000">')}
+              ${field('Cidade', 'supplier-city', '<input name="city" id="supplier-city" maxlength="60" placeholder="Ex.: São Paulo">')}
+              ${field('Endereço', 'supplier-address', '<input name="address" id="supplier-address" maxlength="120" placeholder="Logradouro, número, bairro">', true)}
+            </div><div class="form-actions"><button class="btn" type="submit">Salvar fornecedor</button></div></form>`)}
+            ${panel('Fornecedores cadastrados', 'Parceiros homologados para compra de insumos e embalagens.', table(['Fornecedor','Categoria','Contato comercial','Entrega / Pagamento','Cidade'], supplierRows, 'Cadastre o primeiro fornecedor.'))}
+          </div>`;
+      }
+      const renderPeople = renderClients;
 
       function renderProducts() {
         const rows = state.products.map((product) => `<tr><td><strong>${escapeHtml(product.name)}</strong><br><span class="row-meta">${escapeHtml(product.kind === 'finished' ? 'Produto acabado' : 'Matéria-prima / embalagem')}</span></td><td>${number(product.stock)} ${escapeHtml(product.unit)}</td><td>${escapeHtml(product.purchaseUnit)} → ${number(product.conversion)} ${escapeHtml(product.unit)}</td><td>${money(product.purchasePrice)}</td><td><span class="tag ${product.stock <= 100 ? 'red' : 'green'}">${product.stock <= 100 ? 'Repor' : 'Disponível'}</span></td></tr>`);
@@ -720,10 +1107,24 @@
       }
 
       const renderers = {
-        dashboard: renderDashboard, people: renderPeople, products: renderProducts, settings: renderSettings,
-        recipes: renderRecipes, production: renderProduction, losses: renderLosses, pos: renderPos,
-        orders: renderOrders, quotes: renderQuotes, pricing: renderPricing, payables: renderPayables,
-        reports: renderReports, crm: renderCrm, partnerships: renderPartnerships
+        dashboard: renderDashboard,
+        users: renderUsers,
+        clients: renderClients,
+        suppliers: renderSuppliers,
+        people: renderClients,
+        products: renderProducts,
+        settings: renderSettings,
+        recipes: renderRecipes,
+        production: renderProduction,
+        losses: renderLosses,
+        pos: renderPos,
+        orders: renderOrders,
+        quotes: renderQuotes,
+        pricing: renderPricing,
+        payables: renderPayables,
+        reports: renderReports,
+        crm: renderCrm,
+        partnerships: renderPartnerships
       };
       let state;
       let storageKey;
@@ -783,25 +1184,62 @@
       }
 
       async function handleFocusOut(target) {
-        if (target.id === 'cpf') {
+        const cpfHints = {
+          'cpf': 'cpf-hint',
+          'rep-cpf': 'rep-cpf-hint',
+          'user-cpf': 'user-cpf-hint',
+          'supplier-cpf': 'supplier-cpf-hint'
+        };
+        const cnpjHints = {
+          'cnpj': 'cnpj-hint',
+          'supplier-cnpj': 'supplier-cnpj-hint'
+        };
+        if (cpfHints[target.id]) {
           const valid = !target.value || validateCpf(target.value);
           target.setAttribute('aria-invalid', String(!valid));
-          document.getElementById('cpf-hint').textContent = valid ? 'CPF válido para demonstração; não informe dados reais.' : 'CPF inválido: confira os dígitos.';
-        } else if (target.id === 'cnpj') {
+          const hint = document.getElementById(cpfHints[target.id]);
+          if (hint) hint.textContent = valid ? 'CPF válido.' : 'CPF inválido: confira os dígitos.';
+        } else if (cnpjHints[target.id]) {
           const valid = !target.value || validateCnpj(target.value);
           target.setAttribute('aria-invalid', String(!valid));
-          document.getElementById('cnpj-hint').textContent = valid ? 'CNPJ válido para demonstração; não informe dados reais.' : 'CNPJ inválido: confira os dígitos.';
-        } else if (target.id === 'cep') {
+          const hint = document.getElementById(cnpjHints[target.id]);
+          if (hint) hint.textContent = valid ? 'CNPJ válido.' : 'CNPJ inválido: confira os dígitos.';
+        } else if (target.id === 'cep' || target.id === 'supplier-cep') {
           const postalCode = target.value.replace(/\D/g, '');
           if (postalCode.length !== 8) return;
           const response = await fetch(`https://viacep.com.br/ws/${postalCode}/json/`, { cache: 'no-store' });
           if (!response.ok) throw new Error('Serviço de CEP indisponível.');
           const result = await response.json();
           if (result.erro) throw new Error('CEP não encontrado.');
-          document.getElementById('city').value = result.localidade || '';
-          document.getElementById('address').value = [result.logradouro, result.bairro].filter(Boolean).join(', ');
-          showNotice('Endereço preenchido pelo ViaCEP. Não salve dados reais neste protótipo.', false);
+          const cityId = target.id === 'supplier-cep' ? 'supplier-city' : 'city';
+          const addressId = target.id === 'supplier-cep' ? 'supplier-address' : 'address';
+          const cityEl = document.getElementById(cityId);
+          const addressEl = document.getElementById(addressId);
+          if (cityEl) cityEl.value = result.localidade || '';
+          if (addressEl) addressEl.value = [result.logradouro, result.bairro].filter(Boolean).join(', ');
+          showNotice('Endereço preenchido pelo ViaCEP.', false);
         }
+      }
+
+      function collectClientAllergies(form) {
+        const checked = [...form.querySelectorAll('input[name="allergyPreset"]:checked')]
+          .map((input) => input.value.trim())
+          .filter(Boolean);
+        const otherRaw = form.querySelector('[name="allergiesOther"]')?.value || '';
+        const others = otherRaw
+          .split(',')
+          .map((item) => item.trim())
+          .filter(Boolean);
+        const seen = new Set();
+        const combined = [];
+        for (const item of [...checked, ...others]) {
+          const key = item.toLowerCase();
+          if (!seen.has(key)) {
+            seen.add(key);
+            combined.push(item);
+          }
+        }
+        return combined.join(', ');
       }
 
       function recordLocalMovement(product, delta, type, reason, purchaseQuantity = null) {
@@ -964,18 +1402,110 @@
           }
           return;
         }
-        if (form.id === 'person-form') {
+        if (form.id === 'user-form') {
+          if (!validateCpf(value('cpf'))) throw new Error('Informe um CPF válido para o usuário.');
+          if (!value('name') || !value('email')) throw new Error('Informe o nome completo e o e-mail de acesso do usuário.');
+          const titularName = user?.name || user?.email || 'Titular da conta';
+          const newUser = {
+            id: makeId(),
+            name: value('name'),
+            cpf: value('cpf'),
+            email: value('email').toLowerCase(),
+            phone: value('phone'),
+            jobTitle: value('jobTitle') || 'Confeitaria / Produção',
+            accessLevel: value('accessLevel') || 'user',
+            status: 'Ativo',
+            linkedOwner: titularName,
+            organizationId: user?.organizationId || user?.id || 'local'
+          };
+          if (!demoMode && (user?.accessRole === 'master' || user?.organizationRole === 'owner' ||
+              (user?.accessLevel === 'manager' && user?.subscription?.active === true))) {
+            try {
+              const inviteResponse = await apiRequest('/api/organization/invitations', {
+                method: 'POST',
+                body: JSON.stringify({
+                  nome: newUser.name,
+                  email: newUser.email,
+                  accessLevel: newUser.accessLevel
+                })
+              });
+              if (inviteResponse?.invitationUrl) {
+                newUser.invitationUrl = inviteResponse.invitationUrl;
+                newUser.status = 'Convite ativo';
+              }
+            } catch (inviteError) {
+              console.warn('Convite na nuvem não gerado, mantendo vínculo local:', inviteError.message);
+            }
+          }
+          if (!Array.isArray(state.users)) state.users = [];
+          state.users.push(newUser);
+          activePage = 'users';
+        } else if (form.id === 'client-form' || form.id === 'person-form') {
           const type = value('type');
-          if (type === 'pf' && !validateCpf(value('cpf'))) throw new Error('Informe um CPF válido para demonstração.');
-          if (type === 'pj' && value('cnpj') && !validateCnpj(value('cnpj'))) throw new Error('O CNPJ informado é inválido.');
-          if (type === 'pj' && !value('cnpj')) throw new Error('Informe um CNPJ de demonstração.');
+          if (type === 'pf' && !validateCpf(value('cpf'))) throw new Error('Informe um CPF válido para o cliente.');
+          if (type === 'pj') {
+            if (!value('cnpj') || !validateCnpj(value('cnpj'))) throw new Error('Informe um CNPJ válido para a empresa.');
+            if (!value('company')) throw new Error('Informe a razão social da empresa.');
+            if (!value('repName')) throw new Error('Informe o nome completo do representante da empresa.');
+            if (!value('repCpf') || !validateCpf(value('repCpf'))) throw new Error('Informe um CPF válido para o representante da empresa.');
+            if (!value('repPhone')) throw new Error('Informe o telefone ou WhatsApp do representante da empresa.');
+          }
+          const defaultCreditLimit = type === 'pj' ? 2500 : 1000;
+          const allergies = form.id === 'client-form' ? collectClientAllergies(form) : value('allergies');
           state.people.push({
-            id: makeId(), name: value('name'), role: value('role'), type, company: value('company'),
-            email: value('email'), phone: value('phone'), birthday: value('birthday'), allergies: value('allergies'),
-            creditLimit: Number(value('creditLimit')) || 0, invoiceDays: Number(value('invoiceDays')) || 0,
-            city: value('city'), address: value('address')
+            id: makeId(),
+            name: value('name'),
+            role: 'Cliente',
+            type,
+            cpf: type === 'pf' ? value('cpf') : '',
+            cnpj: type === 'pj' ? value('cnpj') : '',
+            company: type === 'pj' ? value('company') : '',
+            email: value('email'),
+            phone: value('phone'),
+            birthday: type === 'pf' ? value('birthday') : value('repBirthday'),
+            allergies,
+            creditLimit: defaultCreditLimit,
+            invoiceDays: 0,
+            cep: value('cep'),
+            city: value('city'),
+            address: value('address'),
+            representative: type === 'pj' ? {
+              name: value('repName'),
+              cpf: value('repCpf'),
+              role: value('repRole'),
+              phone: value('repPhone'),
+              email: value('repEmail'),
+              birthday: value('repBirthday')
+            } : null
           });
-          activePage = 'people';
+          activePage = 'clients';
+        } else if (form.id === 'supplier-form') {
+          const type = value('type');
+          if (type === 'pj' && (!value('cnpj') || !validateCnpj(value('cnpj')))) {
+            throw new Error('Informe um CNPJ válido para o fornecedor.');
+          }
+          if (type === 'pf' && (!value('cpf') || !validateCpf(value('cpf')))) {
+            throw new Error('Informe um CPF válido para o fornecedor.');
+          }
+          state.people.push({
+            id: makeId(),
+            name: value('name'),
+            role: 'Fornecedor',
+            type,
+            cnpj: type === 'pj' ? value('cnpj') : '',
+            cpf: type === 'pf' ? value('cpf') : '',
+            company: value('company'),
+            category: value('category'),
+            repName: value('repName'),
+            phone: value('phone'),
+            email: value('email'),
+            leadTimeDays: Number(value('leadTimeDays')) || 0,
+            paymentTerms: value('paymentTerms') || 'À vista / PIX',
+            cep: value('cep'),
+            city: value('city'),
+            address: value('address')
+          });
+          activePage = 'suppliers';
         } else if (form.id === 'product-form') {
           const product = {
             id: makeId(), name: value('name'), kind: value('kind'), unit: value('unit'), purchaseUnit: value('purchaseUnit'),
@@ -1128,12 +1658,49 @@
       }
 
       function handleChange(target) {
-        if (target.id === 'person-type') {
+        if (target.id === 'client-type' || target.id === 'person-type') {
           const isCompany = target.value === 'pj';
-          document.getElementById('person-pf').hidden = isCompany;
-          document.getElementById('person-pj').hidden = !isCompany;
-          document.getElementById('cpf').required = !isCompany;
-          document.getElementById('cnpj').required = isCompany;
+          const pfBox = document.getElementById('client-pf') || document.getElementById('person-pf');
+          const pjBox = document.getElementById('client-pj') || document.getElementById('person-pj');
+          const repBox = document.getElementById('client-pj-rep');
+          if (pfBox) pfBox.hidden = isCompany;
+          if (pjBox) pjBox.hidden = !isCompany;
+          if (repBox) repBox.hidden = !isCompany;
+          const cpfInput = document.getElementById('cpf');
+          const cnpjInput = document.getElementById('cnpj');
+          const companyInput = document.getElementById('client-company');
+          const repNameInput = document.getElementById('rep-name');
+          const repCpfInput = document.getElementById('rep-cpf');
+          const repPhoneInput = document.getElementById('rep-phone');
+          if (cpfInput) cpfInput.required = !isCompany;
+          if (cnpjInput) cnpjInput.required = isCompany;
+          if (companyInput) companyInput.required = isCompany;
+          if (repNameInput) repNameInput.required = isCompany;
+          if (repCpfInput) repCpfInput.required = isCompany;
+          if (repPhoneInput) repPhoneInput.required = isCompany;
+          const creditLimitInput = document.getElementById('credit-limit');
+          const invoiceDaysInput = document.getElementById('invoice-days');
+          if (creditLimitInput) creditLimitInput.value = isCompany ? '2500.00' : '1000.00';
+          if (invoiceDaysInput) invoiceDaysInput.value = '0';
+        } else if (target.id === 'supplier-type') {
+          const isCompany = target.value === 'pj';
+          const pjBox = document.getElementById('supplier-pj');
+          const pfBox = document.getElementById('supplier-pf');
+          const cnpjInput = document.getElementById('supplier-cnpj');
+          const cpfInput = document.getElementById('supplier-cpf');
+          if (pjBox) pjBox.hidden = !isCompany;
+          if (pfBox) pfBox.hidden = isCompany;
+          if (cnpjInput) cnpjInput.required = isCompany;
+          if (cpfInput) cpfInput.required = !isCompany;
+        } else if (target.matches('[data-user-access]')) {
+          if (!Array.isArray(state.users)) state.users = [];
+          const member = state.users.find((item) => item.id === target.dataset.userAccess);
+          if (!member) throw new Error('Usuário não encontrado.');
+          member.accessLevel = target.value;
+          if (saveData()) {
+            showNotice('Nível de acesso do usuário atualizado.');
+            render('users');
+          }
         } else if (target.id === 'movement-type') {
           const isReceipt = target.value === 'receipt';
           document.getElementById('receipt-fields').hidden = !isReceipt;
@@ -1188,11 +1755,26 @@
           if (!item) throw new Error('Lançamento não encontrado.');
           item.paid = !item.paid;
           if (saveData()) render('payables');
+        } else if (action.dataset.action === 'toggle-user-status') {
+          if (!Array.isArray(state.users)) state.users = [];
+          const member = state.users.find((entry) => entry.id === action.dataset.id);
+          if (!member) throw new Error('Usuário não encontrado.');
+          member.status = member.status === 'Inativo' ? 'Ativo' : 'Inativo';
+          if (saveData()) {
+            showNotice(`Acesso do usuário ${member.status === 'Ativo' ? 'reativado' : 'desativado'}.`);
+            render('users');
+          }
         }
       }
 
       function showFatal(message) {
         workspace.innerHTML = `<section class="panel"><h1>Não foi possível abrir o Kitchen</h1><p>${escapeHtml(message)}</p><a class="btn" href="/">Voltar à prateleira</a></section>`;
+      }
+
+      function kitchenLoginUrl() {
+        return typeof loginUrlForCurrentPage === 'function'
+          ? loginUrlForCurrentPage()
+          : '/login?next=%2Fkitchen';
       }
 
       document.addEventListener('click', (event) => {
@@ -1232,30 +1814,50 @@
       });
 
       async function initialize() {
-        const storedSession = getActiveSession();
-        if (!storedSession) {
-          window.location.replace('/login?next=%2Fkitchen');
-          return;
-        }
         try {
-          const response = await fetch('/api/auth/session', {
-            credentials: 'same-origin',
-            cache: 'no-store',
-            headers: masterOrganizationHeaders(storedSession.user)
-          });
-          if (response.status === 401 || response.status === 403) {
-            clearStoredSession();
-            window.location.replace('/login?next=%2Fkitchen');
-            return;
+          if (demoMode) {
+            user = {
+              id: 'demo-kitchen',
+              organizationId: 'demo-kitchen',
+              name: 'Demonstração',
+              accessRole: 'demo',
+              organizationRole: 'owner',
+              accessLevel: 'manager',
+              subscription: { plan: 'basic', active: false, modules: [] }
+            };
+          } else {
+            const storedSession = getActiveSession();
+            if (!storedSession) {
+              window.location.replace(kitchenLoginUrl());
+              return;
+            }
+            const response = await fetch('/api/auth/session', {
+              credentials: 'same-origin',
+              cache: 'no-store',
+              headers: masterOrganizationHeaders(storedSession.user)
+            });
+            if (response.status === 401 || response.status === 403) {
+              clearStoredSession();
+              window.location.replace(kitchenLoginUrl());
+              return;
+            }
+            if (!response.ok) throw new Error(`Não foi possível validar a sessão (HTTP ${response.status}).`);
+            user = await response.json();
+            if (!user || typeof user !== 'object') throw new Error('Resposta de sessão inválida.');
           }
-          if (!response.ok) throw new Error(`Não foi possível validar a sessão (HTTP ${response.status}).`);
-          user = await response.json();
-          if (!user || typeof user !== 'object') throw new Error('Resposta de sessão inválida.');
+
           document.getElementById('user-name').textContent = user.name || user.email || 'Conta';
-          cloudInventory = user.accessRole === 'master' ||
+          if (demoMode) {
+            const storageNote = document.getElementById('storage-note');
+            storageNote.textContent =
+              'Modo demonstração: dados fictícios ficam somente neste navegador. Não use informações reais de clientes ou da empresa; nenhuma operação é enviada ao servidor.';
+            document.querySelector('.footer-note').textContent =
+              'Kitchen · Demonstração local; os dados podem ser apagados pelo navegador.';
+          }
+          cloudInventory = !demoMode && (user.accessRole === 'master' ||
             (user.subscription?.plan === 'pro' &&
              Array.isArray(user.subscription.modules) &&
-             user.subscription.modules.includes('kitchen'));
+             user.subscription.modules.includes('kitchen')));
           inventoryReadOnly = cloudInventory &&
             user.accessRole !== 'master' &&
             user.subscription.active !== true;
@@ -1286,8 +1888,37 @@
             if (!validData(state)) throw new Error('Os dados locais do Kitchen têm formato inválido. Não foram sobrescritos.');
             state = { ...initialData(!cloudInventory), ...state };
           }
+          if (!Array.isArray(state.users)) state.users = initialData(true).users;
           if (!Array.isArray(state.inventoryMovements)) state.inventoryMovements = [];
           if (!Array.isArray(state.productionOrders)) state.productionOrders = [];
+          if (!demoMode && (user.accessRole === 'master' || user.organizationRole === 'owner' ||
+              (user.accessLevel === 'manager' && user.subscription?.active === true))) {
+            try {
+              const members = await apiRequest('/api/organization/members');
+              if (Array.isArray(members)) {
+                const titularName = user.name || user.email || 'Titular da conta';
+                for (const member of members) {
+                  if (member.organization_role === 'owner' || member.id_usuario === user.id) continue;
+                  const existing = state.users.find((u) => u.email?.toLowerCase() === member.email?.toLowerCase());
+                  if (!existing) {
+                    state.users.push({
+                      id: member.id_usuario,
+                      name: member.nome,
+                      email: member.email,
+                      phone: '',
+                      jobTitle: 'Membro da organização',
+                      accessLevel: member.access_level || 'user',
+                      status: member.status_conta === 'ativo' && !member.deleted_at ? 'Ativo' : 'Inativo',
+                      linkedOwner: titularName,
+                      organizationId: user.organizationId
+                    });
+                  }
+                }
+              }
+            } catch {
+              // Mantém lista local de usuários caso a consulta de membros não esteja disponível
+            }
+          }
           if (cloudInventory) {
             localInventorySnapshot = {
               products: state.products,
@@ -1301,7 +1932,22 @@
             state.losses = [];
             state.inventoryMovements = [];
             state.productionOrders = [];
-            await refreshCloudInventory();
+            try {
+              await refreshCloudInventory();
+            } catch (cloudError) {
+              console.warn('Estoque na nuvem indisponível, ativando modo local:', cloudError.message);
+              cloudInventory = false;
+              const fallback = initialData(true);
+              state.products = localInventorySnapshot.products?.length ? localInventorySnapshot.products : fallback.products;
+              state.recipes = localInventorySnapshot.recipes?.length ? localInventorySnapshot.recipes : fallback.recipes;
+              state.losses = localInventorySnapshot.losses || [];
+              state.inventoryMovements = localInventorySnapshot.inventoryMovements || [];
+              state.productionOrders = localInventorySnapshot.productionOrders || [];
+              if (!state.people?.length) state.people = fallback.people;
+              if (!state.orders?.length) state.orders = fallback.orders;
+              if (!state.ledger?.length) state.ledger = fallback.ledger;
+              showNotice('Tabelas de estoque na nuvem ainda não inicializadas no banco; operando com armazenamento local.', false);
+            }
           }
           if (stored === null || cloudInventory) {
             if (!saveData()) return;

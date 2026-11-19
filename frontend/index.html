@@ -106,17 +106,21 @@
     .enabled .status { border-color: rgba(97, 214, 197, 0.3); background: var(--accent-dark); color: var(--accent); }
     .product-card h3 { margin: 20px 0 8px; font-size: 1.2rem; }
     .product-card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .product-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 20px; }
     .product-action {
-      width: fit-content;
-      margin-top: auto;
-      padding-top: 20px;
+      min-height: 38px;
+      padding: 8px 11px;
+      border: 1px solid rgba(97, 214, 197, 0.35);
+      border-radius: 9px;
+      background: rgba(97, 214, 197, 0.08);
       color: var(--accent);
-      font-size: 0.9rem;
+      cursor: pointer;
+      font-size: 0.82rem;
       font-weight: 700;
-      text-decoration: none;
     }
-    .product-action:hover, .product-action:focus-visible { text-decoration: underline; }
-    .product-action.disabled { color: #8797aa; cursor: default; text-decoration: none; }
+    .product-action:hover:not(:disabled), .product-action:focus-visible:not(:disabled) { background: rgba(97, 214, 197, 0.16); }
+    .product-action:disabled { border-color: var(--border); background: rgba(255,255,255,0.03); color: #8797aa; cursor: not-allowed; }
+    .product-details { margin-top: 12px; padding: 12px; border-radius: 10px; background: rgba(0,0,0,0.16); color: var(--muted); font-size: 0.85rem; }
     .vertical-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .vertical-card {
       width: 100%;
@@ -178,43 +182,73 @@
           <div class="product-top"><span class="product-icon" aria-hidden="true">💹</span><span class="status" id="finance-status">Cadastro gratuito</span></div>
           <h3>Financeiro</h3>
           <p>Organize transações, orçamento, metas e investimentos da sua vida financeira.</p>
-          <a class="product-action" id="finance-link" href="/login">Entre para acessar o Financeiro <span aria-hidden="true">→</span></a>
+          <div class="product-actions">
+            <button type="button" class="product-action" data-demo="/financas?demo=1">Demo</button>
+            <button type="button" class="product-action" data-access="/financas" disabled>Acessar</button>
+            <button type="button" class="product-action" data-details="finance-details" aria-expanded="false">Saiba mais</button>
+          </div>
+          <div class="product-details" id="finance-details" hidden>Controle transações e categorias, acompanhe o fluxo mensal e experimente as funções com dados fictícios armazenados somente no seu navegador.</div>
         </article>
         <article class="product-card enabled" data-business-types="docerias">
           <div class="product-top"><span class="product-icon" aria-hidden="true">🍰</span><span class="status" id="kitchen-status">Protótipo</span></div>
           <h3>Kitchen</h3>
           <p>Produção, estoque, encomendas e clientes para pequenos negócios de delivery.</p>
-          <a class="product-action" id="kitchen-link" href="/login">Entre para acessar o Kitchen <span aria-hidden="true">→</span></a>
+          <div class="product-actions">
+            <button type="button" class="product-action" data-demo="/kitchen?demo=1">Demo</button>
+            <button type="button" class="product-action" data-access="/kitchen" disabled>Acessar</button>
+            <button type="button" class="product-action" data-details="kitchen-details" aria-expanded="false">Saiba mais</button>
+          </div>
+          <div class="product-details" id="kitchen-details" hidden>Explore cadastros, estoque, ficha técnica, produção, vendas e encomendas com dados de exemplo mantidos localmente.</div>
         </article>
         <article class="product-card" data-business-types="clinicas,docerias,hotelaria,oficinas">
           <div class="product-top"><span class="product-icon" aria-hidden="true">📦</span><span class="status">Em breve</span></div>
           <h3>Estoque</h3>
           <p>Produtos, movimentações e inventário para acompanhar sua operação.</p>
-          <span class="product-action disabled">Disponibilidade em breve</span>
+          <div class="product-actions">
+            <button type="button" class="product-action" disabled>Demo</button>
+            <button type="button" class="product-action" disabled>Acessar</button>
+            <button type="button" class="product-action" disabled>Saiba mais</button>
+          </div>
         </article>
         <article class="product-card" data-business-types="clinicas,docerias,hotelaria,oficinas">
           <div class="product-top"><span class="product-icon" aria-hidden="true">🤝</span><span class="status">Em breve</span></div>
           <h3>CRM</h3>
           <p>Relacionamento com clientes, oportunidades e acompanhamento comercial.</p>
-          <span class="product-action disabled">Disponibilidade em breve</span>
+          <div class="product-actions">
+            <button type="button" class="product-action" disabled>Demo</button>
+            <button type="button" class="product-action" disabled>Acessar</button>
+            <button type="button" class="product-action" disabled>Saiba mais</button>
+          </div>
         </article>
         <article class="product-card" data-business-types="docerias,hotelaria">
           <div class="product-top"><span class="product-icon" aria-hidden="true">🚚</span><span class="status">Em breve</span></div>
           <h3>Logística</h3>
           <p>Fluxos, entregas e rotinas logísticas em uma visão integrada.</p>
-          <span class="product-action disabled">Disponibilidade em breve</span>
+          <div class="product-actions">
+            <button type="button" class="product-action" disabled>Demo</button>
+            <button type="button" class="product-action" disabled>Acessar</button>
+            <button type="button" class="product-action" disabled>Saiba mais</button>
+          </div>
         </article>
         <article class="product-card" data-business-types="hotelaria,oficinas">
           <div class="product-top"><span class="product-icon" aria-hidden="true">🛠️</span><span class="status">Em breve</span></div>
           <h3>Manutenção</h3>
           <p>Equipamentos, ordens de serviço e planos de manutenção.</p>
-          <span class="product-action disabled">Disponibilidade em breve</span>
+          <div class="product-actions">
+            <button type="button" class="product-action" disabled>Demo</button>
+            <button type="button" class="product-action" disabled>Acessar</button>
+            <button type="button" class="product-action" disabled>Saiba mais</button>
+          </div>
         </article>
         <article class="product-card" data-business-types="clinicas,hotelaria">
           <div class="product-top"><span class="product-icon" aria-hidden="true">✅</span><span class="status">Em breve</span></div>
           <h3>Check-in</h3>
           <p>Controle de entradas, reservas e atendimento em diferentes operações.</p>
-          <span class="product-action disabled">Disponibilidade em breve</span>
+          <div class="product-actions">
+            <button type="button" class="product-action" disabled>Demo</button>
+            <button type="button" class="product-action" disabled>Acessar</button>
+            <button type="button" class="product-action" disabled>Saiba mais</button>
+          </div>
         </article>
       </div>
     </section>
@@ -243,11 +277,28 @@
     const loginLink = document.getElementById('login-link');
     const logoutButton = document.getElementById('logout-button');
     const adminLink = document.getElementById('admin-link');
-    const financeLink = document.getElementById('finance-link');
     const financeStatus = document.getElementById('finance-status');
-    const kitchenLink = document.getElementById('kitchen-link');
     const businessTypeButtons = document.querySelectorAll('[data-business-type]');
     const productCards = document.querySelectorAll('.product-card[data-business-types]');
+    const accessButtons = document.querySelectorAll('[data-access]');
+
+    document.querySelectorAll('[data-demo]').forEach((button) => {
+      button.addEventListener('click', () => { window.location.assign(button.dataset.demo); });
+    });
+
+    accessButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        if (!button.disabled) window.location.assign(button.dataset.access);
+      });
+    });
+
+    document.querySelectorAll('[data-details]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const details = document.getElementById(button.dataset.details);
+        details.hidden = !details.hidden;
+        button.setAttribute('aria-expanded', String(!details.hidden));
+      });
+    });
 
     businessTypeButtons.forEach((button) => {
       button.addEventListener('click', () => {
@@ -267,36 +318,72 @@
       });
     });
 
-    function renderSession() {
-      const session = getActiveSession();
-      accountName.hidden = !session;
-      logoutButton.hidden = !session;
-      loginLink.hidden = Boolean(session);
-      adminLink.hidden = session?.user?.accessRole !== 'master';
+    function renderSession(user = null) {
+      accountName.hidden = !user;
+      logoutButton.hidden = !user;
+      loginLink.hidden = Boolean(user);
+      adminLink.hidden = user?.accessRole !== 'master';
+      accountName.textContent = user ? (user.name || user.email || 'Minha conta') : '';
+      accessButtons.forEach((button) => {
+        button.disabled = !user;
+        button.title = user ? 'Abrir este módulo com sua conta' : 'Entre para ativar o acesso';
+      });
+      financeStatus.textContent = user ? 'Disponível para sua conta' : 'Cadastro gratuito';
+    }
 
-      if (session) {
-        accountName.textContent = session.user.name || session.user.email || 'Minha conta';
-        financeLink.href = 'financas';
-        financeLink.innerHTML = 'Abrir Financeiro <span aria-hidden="true">→</span>';
-        financeStatus.textContent = 'Disponível para sua conta';
-        kitchenLink.href = '/kitchen';
-        kitchenLink.innerHTML = 'Abrir Kitchen <span aria-hidden="true">→</span>';
-      } else {
-        accountName.textContent = '';
-        financeLink.href = '/login';
-        financeLink.innerHTML = 'Entre para acessar o Financeiro <span aria-hidden="true">→</span>';
-        financeStatus.textContent = 'Cadastro gratuito';
-        kitchenLink.href = '/login';
-        kitchenLink.innerHTML = 'Entre para acessar o Kitchen <span aria-hidden="true">→</span>';
+    async function validateServerSession() {
+      let localUser = null;
+      try {
+        localUser = JSON.parse(localStorage.getItem('userData') || 'null');
+      } catch {
+        clearStoredSession();
+      }
+      try {
+        const response = await fetch('/api/auth/session', {
+          credentials: 'same-origin',
+          cache: 'no-store',
+          headers: masterOrganizationHeaders(localUser)
+        });
+        if (response.status === 401 || response.status === 403) {
+          clearStoredSession();
+          renderSession();
+          return;
+        }
+        if (!response.ok) throw new Error(`Não foi possível validar a sessão (HTTP ${response.status}).`);
+        const user = await response.json();
+        if (!user || typeof user !== 'object' || !user.id) {
+          throw new Error('Resposta de sessão inválida.');
+        }
+        const expiresAt = Date.parse(user.expiresAt || localStorage.getItem('sessionExpiresAt') || '');
+        if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) {
+          throw new Error('A sessão não possui um prazo de validade ativo.');
+        }
+        localStorage.setItem('userData', JSON.stringify(user));
+        localStorage.setItem('sessionExpiresAt', new Date(expiresAt).toISOString());
+        renderSession(user);
+      } catch (error) {
+        console.error('Não foi possível validar o acesso aos módulos:', error);
+        renderSession();
       }
     }
 
-    logoutButton.addEventListener('click', () => {
-      clearStoredSession();
-      renderSession();
+    logoutButton.addEventListener('click', async () => {
+      try {
+        const response = await fetch('/api/auth/logout', {
+          method: 'POST',
+          credentials: 'same-origin',
+          cache: 'no-store'
+        });
+        if (!response.ok) throw new Error(`Não foi possível encerrar a sessão (HTTP ${response.status}).`);
+        clearStoredSession();
+        renderSession();
+      } catch (error) {
+        console.error(error);
+      }
     });
 
     renderSession();
+    validateServerSession();
   </script>
 </body>
 </html>

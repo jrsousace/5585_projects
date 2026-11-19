@@ -26,7 +26,7 @@ function createRequest(accessRole, targetOrganizationIdHeader) {
   process.env.JWT_SECRET = secret;
   const token = jwt.sign({ userId: masterId, tokenVersion: 0 }, secret, { algorithm: 'HS256' });
   const headers = {
-    cookie: `5585_session=${token}`,
+    cookie: `__session=${token}`,
     origin: 'https://5585projects.com.br'
   };
   if (targetOrganizationIdHeader !== undefined) {

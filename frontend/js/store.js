@@ -2,6 +2,7 @@
 
 const appState = {
   user: null,
+  isDemoMode: false,
   budget: {
     transactions: [],
     categories: [],
@@ -10,6 +11,19 @@ const appState = {
   
   // Função para inicializar o estado baseado no JWT/localStorage
   init() {
+    this.isDemoMode = new URLSearchParams(window.location.search).get('demo') === '1';
+    if (this.isDemoMode) {
+      this.user = {
+        id: 'demo-finance',
+        organizationId: 'demo-finance',
+        name: 'Demonstração',
+        accessRole: 'demo',
+        organizationRole: 'owner',
+        accessLevel: 'manager',
+        subscription: { plan: 'basic', active: false, modules: [] }
+      };
+      return;
+    }
     const session = getActiveSession();
     this.user = session ? session.user : null;
   },
@@ -34,6 +48,7 @@ const appState = {
   },
 
   async refreshSession() {
+    if (this.isDemoMode) return true;
     if (!localStorage.getItem('sessionExpiresAt')) return false;
 
     const response = await fetch(`${CONFIG.API_BASE_URL}/auth/session`, {
@@ -51,6 +66,7 @@ const appState = {
 
     const user = await response.json();
     localStorage.setItem('userData', JSON.stringify(user));
+    if (user.expiresAt) localStorage.setItem('sessionExpiresAt', user.expiresAt);
     this.user = user;
     return true;
   },
@@ -208,6 +224,11 @@ const appState = {
 
   // Logout
   clear() {
+    if (this.isDemoMode) {
+      this.user = null;
+      this.isDemoMode = false;
+      return;
+    }
     this.user = null;
     fetch(`${CONFIG.API_BASE_URL}/auth/logout`, {
       method: 'POST',
@@ -220,12 +241,17 @@ const appState = {
 
   // Helper central para requisições autenticadas (Fase 3)
   async fetchAuth(endpoint, options = {}) {
-    if (!localStorage.getItem('sessionExpiresAt')) throw new Error('Nao autenticado');
-
     const method = (options.method || 'GET').toUpperCase();
     const isDataEndpoint = endpoint.startsWith('/budget/') ||
       endpoint.startsWith('/auxiliary/') ||
       endpoint === '/investments';
+    if (this.isDemoMode) {
+      const localResult = await this.localDataRequest(endpoint, options);
+      if (localResult !== undefined) return localResult;
+      throw new Error('Este recurso não está disponível no modo demonstração.');
+    }
+    if (!localStorage.getItem('sessionExpiresAt')) throw new Error('Nao autenticado');
+
     if (isDataEndpoint && this.dataMode() === 'local') {
       const localResult = await this.localDataRequest(endpoint, options);
       if (localResult !== undefined) return localResult;

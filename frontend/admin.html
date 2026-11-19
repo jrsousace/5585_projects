@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b2c">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <title>Gestão master - 5585 Projects</title>
   <style>
     :root { color-scheme: dark; font: 16px/1.5 "Segoe UI", sans-serif; background: #101b2c; color: #f3f7fc; }
@@ -79,13 +80,23 @@
       });
       if (response.status === 204) return null;
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.message || `Erro HTTP ${response.status}`);
+      if (!response.ok) {
+        const error = new Error(result.message || `Erro HTTP ${response.status}`);
+        error.status = response.status;
+        throw error;
+      }
       return result;
     }
 
     function setMessage(text, kind = '') {
       message.textContent = text;
       message.className = kind;
+    }
+
+    function currentPageLoginUrl() {
+      return typeof loginUrlForCurrentPage === 'function'
+        ? loginUrlForCurrentPage()
+        : '/login?next=%2Fadmin';
     }
 
     function appendText(parent, tag, text, className = '') {
@@ -270,18 +281,24 @@
     async function initialize() {
       const session = getActiveSession();
       if (!session) {
-        window.location.replace('/login');
+        window.location.replace(currentPageLoginUrl());
         return;
       }
-      if (session.user.accessRole !== 'master') {
-        document.getElementById('denied').hidden = false;
-        return;
-      }
-      activeUser = session.user;
-      management.hidden = false;
       try {
+        activeUser = await api('/auth/session');
+        if (activeUser.accessRole !== 'master') {
+          document.getElementById('denied').hidden = false;
+          return;
+        }
+        localStorage.setItem('userData', JSON.stringify(activeUser));
+        management.hidden = false;
         await loadOrganizations();
       } catch (error) {
+        if (error.status === 401 || error.status === 403) {
+          clearStoredSession();
+          window.location.replace(currentPageLoginUrl());
+          return;
+        }
         setMessage(error.message, 'error');
       }
     }

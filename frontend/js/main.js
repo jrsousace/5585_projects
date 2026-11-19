@@ -1,28 +1,51 @@
 // main.js - Core da aplicação
 
-document.addEventListener('DOMContentLoaded', async () => {
-  // 1. Verificar se está logado
-  const session = getActiveSession();
-  if (!session) {
-    window.location.href = '/login';
-    return;
+function financeLoginUrl() {
+  const destination = new URLSearchParams({ next: '/financas' });
+  const organizationId = new URLSearchParams(window.location.search)
+    .get('masterOrganizationId');
+  if (organizationId &&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(organizationId)) {
+    destination.set('next', `/financas?masterOrganizationId=${organizationId}`);
   }
+  return `/login?${destination.toString()}`;
+}
 
-  try {
-    const active = await appState.refreshSession();
-    if (!active) {
-      window.location.href = '/login';
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!appState.isDemoMode) {
+    // 1. Verificar se está logado
+    const session = getActiveSession();
+    if (!session) {
+      window.location.replace(financeLoginUrl());
       return;
     }
-  } catch (error) {
-    console.error('Não foi possível atualizar o plano da conta:', error);
-    if (appState.dataMode() === 'cloud') {
-      appState.user.subscription.active = false;
+
+    try {
+      const active = await appState.refreshSession();
+      if (!active || !appState.user) {
+        window.location.replace(financeLoginUrl());
+        return;
+      }
+    } catch (error) {
+      console.error('Não foi possível atualizar o plano da conta:', error);
+      if (!appState.user) {
+        window.location.replace(financeLoginUrl());
+        return;
+      }
+      if (appState.dataMode() === 'cloud') {
+        appState.user.subscription.active = false;
+      }
     }
   }
 
   // 2. Preencher dados do usuário
   document.getElementById('user-name').textContent = appState.user.name || appState.user.email;
+  const demoNotice = document.getElementById('demo-notice');
+  if (appState.isDemoMode && demoNotice) {
+    demoNotice.hidden = false;
+    demoNotice.textContent =
+      'Modo demonstração: os dados deste módulo são fictícios e ficam somente neste navegador. Nenhuma operação é enviada ao servidor.';
+  }
   const masterNotice = document.getElementById('master-access-notice');
   if (appState.user.accessRole === 'master') {
     masterNotice.hidden = false;
