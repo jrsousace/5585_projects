@@ -13,7 +13,8 @@
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "**/5585_projects_est_dio_ultra_dark_nebulosas*"
     ],
     "cleanUrls": true
   }

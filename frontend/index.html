@@ -1,389 +1,2792 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101b2c">
-  <meta name="description" content="Acesse os sistemas de gestão da 5585 Projects em uma única prateleira.">
-  <title>Meus sistemas - 5585 Projects</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050507" />
+  <meta name="description" content="Acesse os sistemas de gestão da 5585 Projects em uma única prateleira e explore soluções de engenharia de software sob medida & SaaS." />
+  <title>5585\Projects_ — Engenharia de Software Sob Medida &amp; SaaS</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Google Fonts: JetBrains Mono (400, 500, 700) + Inter (300, 400, 500, 600) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
+    /* =========================================================================
+       DESIGN TOKENS — 3 BASES ULTRA-ESCURAS x 5 TEMAS DE NEBULOSA (15 COMBINAÇÕES)
+       ========================================================================= */
     :root {
       color-scheme: dark;
-      --page: #101b2c;
-      --surface: #17263a;
-      --surface-raised: #1c2d43;
-      --border: rgba(180, 203, 228, 0.13);
-      --text: #f3f7fc;
-      --muted: #9eafc3;
-      --accent: #61d6c5;
-      --accent-dark: #133b3c;
+      /* Base ativa padrão: Cinza Obsidiana (#050507) */
+      --bg-void: #050507;
+      --bg-deep: #0A0B0F;
+      --bg-surface: #121319;
+      --bg-elevated: #1B1D26;
+      --bg-tint: #272A36;
+
+      /* Tuplas RGB da base para transparências, glassmorphism e scrim */
+      --scrim-rgb: 5, 5, 7;
+      --deep-rgb: 10, 11, 15;
+      --surface-rgb: 18, 19, 25;
+      --elevated-rgb: 27, 29, 38;
+      --tint-rgb: 39, 42, 54;
+
+      /* Tipografia de altíssimo contraste sobre superfícies quase-pretas */
+      --text-primary: #F5F5FA;
+      --text-secondary: #A6A8BA;
+      --text-muted: #75778C;
+
+      /* Tema de Nebulosa padrão: Gelo & Âmbar */
+      --accent-primary: #67E8F9;
+      --accent-primary-rgb: 103, 232, 249;
+      --accent-secondary: #F59E0B;
+      --accent-secondary-rgb: 245, 158, 11;
+      --accent-tertiary: #FDA4AF;
+      --accent-tertiary-rgb: 253, 164, 175;
+      --accent-glow: rgba(103, 232, 249, 0.34);
+      --border-accent: rgba(103, 232, 249, 0.45);
+
+      /* Calibração do fundo (padrão: véu mínimo 40% e brilho 100%) */
+      --scrim-strength: 0.40;
+      --nebula-brightness: 1.00;
+
+      /* Transição elegante ao alternar bases e nebulosas */
+      --theme-ease: 420ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html,
     body {
-      min-height: 100vh;
-      margin: 0;
-      background:
-        radial-gradient(ellipse at 85% 0%, rgba(54, 114, 139, 0.2), transparent 36rem),
-        var(--page);
-      color: var(--text);
-      font: 400 16px/1.6 "DM Sans", sans-serif;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color var(--theme-ease), color var(--theme-ease);
     }
-    a { color: inherit; }
-    button { font: inherit; }
-    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-    .site-header { border-bottom: 1px solid var(--border); }
-    .header-content {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .brand {
-      color: var(--text);
-      font: 700 1.15rem/1 "Space Grotesk", sans-serif;
-      letter-spacing: -0.04em;
-      text-decoration: none;
-    }
-    .brand span { color: var(--accent); }
-    .account { display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: 0.9rem; }
-    .text-button {
-      padding: 8px 0;
-      border: 0;
-      background: none;
-      color: var(--text);
-      cursor: pointer;
-    }
-    .text-button:hover, .text-button:focus-visible { color: var(--accent); }
-    main { padding: 64px 0 80px; }
-    .eyebrow {
-      margin: 0 0 12px;
-      color: var(--accent);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.2; }
-    h1 { max-width: 700px; margin: 0; font-size: clamp(2.2rem, 5vw, 3.65rem); letter-spacing: -0.055em; }
-    .intro { max-width: 680px; margin: 18px 0 0; color: var(--muted); font-size: 1.08rem; }
-    .section-heading { margin: 54px 0 20px; }
-    .section-heading h2 { margin: 0; font-size: 1.55rem; letter-spacing: -0.035em; }
-    .section-heading p { margin: 8px 0 0; color: var(--muted); }
-    .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .product-card {
-      min-height: 245px;
-      display: flex;
-      flex-direction: column;
-      padding: 24px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: linear-gradient(155deg, rgba(28, 45, 67, 0.94), rgba(23, 38, 58, 0.96));
-    }
-    .product-card.enabled { border-color: rgba(97, 214, 197, 0.5); }
-    .product-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .product-icon {
-      width: 46px;
-      height: 46px;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.06);
-      font-size: 1.45rem;
-    }
-    .status {
-      padding: 5px 10px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      color: var(--muted);
-      font-size: 0.73rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .enabled .status { border-color: rgba(97, 214, 197, 0.3); background: var(--accent-dark); color: var(--accent); }
-    .product-card h3 { margin: 20px 0 8px; font-size: 1.2rem; }
-    .product-card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
-    .product-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 20px; }
-    .product-action {
-      min-height: 38px;
-      padding: 8px 11px;
-      border: 1px solid rgba(97, 214, 197, 0.35);
-      border-radius: 9px;
-      background: rgba(97, 214, 197, 0.08);
-      color: var(--accent);
-      cursor: pointer;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-    .product-action:hover:not(:disabled), .product-action:focus-visible:not(:disabled) { background: rgba(97, 214, 197, 0.16); }
-    .product-action:disabled { border-color: var(--border); background: rgba(255,255,255,0.03); color: #8797aa; cursor: not-allowed; }
-    .product-details { margin-top: 12px; padding: 12px; border-radius: 10px; background: rgba(0,0,0,0.16); color: var(--muted); font-size: 0.85rem; }
-    .vertical-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-    .vertical-card {
-      width: 100%;
-      padding: 19px;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      background: rgba(23, 38, 58, 0.68);
-      color: var(--text);
-      cursor: pointer;
-      text-align: left;
-    }
-    .vertical-card[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-dark); }
-    .vertical-card h3 { margin: 0 0 7px; font-size: 1rem; }
-    .vertical-card p { margin: 0; color: var(--muted); font-size: 0.85rem; }
-    footer { padding: 24px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; }
 
-    @media (max-width: 760px) {
-      main { padding-top: 46px; }
-      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .vertical-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* Cursor piscante suave no logo 5585\Projects_ */
+    @keyframes terminalBlink {
+      0%, 48% {
+        opacity: 1;
+      }
+      52%, 100% {
+        opacity: 0.14;
+      }
     }
-    @media (max-width: 520px) {
-      .container { width: min(100% - 28px, 1120px); }
-      .header-content { min-height: 68px; }
-      .account { gap: 10px; }
-      #account-name { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .product-grid { grid-template-columns: 1fr; }
-      .product-card { min-height: 215px; }
+
+    .cursor-blink {
+      color: var(--accent-primary);
+      animation: terminalBlink 1.15s infinite ease-in-out;
+      transition: color var(--theme-ease);
+    }
+
+    /* Camada de Véu (Scrim) combinando gradiente radial + linear na cor da base */
+    .ultra-scrim {
+      background:
+        radial-gradient(
+          ellipse 78% 66% at 50% 34%,
+          rgba(var(--scrim-rgb), calc(var(--scrim-strength) * 0.72)) 0%,
+          rgba(var(--scrim-rgb), calc(var(--scrim-strength) * 0.94)) 58%,
+          rgba(var(--scrim-rgb), min(0.99, calc(var(--scrim-strength) * 1.08))) 100%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(var(--scrim-rgb), calc(var(--scrim-strength) * 0.76)) 0%,
+          rgba(var(--scrim-rgb), calc(var(--scrim-strength) * 0.86)) 45%,
+          rgba(var(--scrim-rgb), min(0.99, calc(var(--scrim-strength) * 1.06))) 100%
+        );
+      transition: background 240ms ease-out;
+    }
+
+    /* Glassmorphism Ultra-Escuro para Header e Estúdio Flutuante */
+    .glass-bar {
+      background: rgba(var(--deep-rgb), 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-color: rgba(255, 255, 255, 0.08);
+      transition: background-color var(--theme-ease), border-color var(--theme-ease);
+    }
+
+    .glass-studio {
+      background: rgba(var(--deep-rgb), 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow:
+        0 24px 70px -12px rgba(0, 0, 0, 0.92),
+        0 0 0 1px rgba(var(--accent-primary-rgb), 0.12);
+      transition: background-color var(--theme-ease), box-shadow var(--theme-ease);
+    }
+
+    /* Cards de Módulos e Painéis em Vidro Ultra-Escuro */
+    .dark-card {
+      background: rgba(var(--surface-rgb), 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition:
+        background-color 260ms ease,
+        border-color var(--theme-ease),
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow var(--theme-ease);
+    }
+
+    .dark-card:hover {
+      background: rgba(var(--elevated-rgb), 0.86);
+      border-color: var(--border-accent);
+      transform: translateY(-3px);
+      box-shadow:
+        0 18px 44px -14px rgba(0, 0, 0, 0.9),
+        0 0 28px -8px var(--accent-glow);
+    }
+
+    .product-card.enabled {
+      border-color: rgba(var(--accent-primary-rgb), 0.38);
+    }
+
+    /* Filtro de segmentos (Vertical Cards) */
+    .vertical-card[aria-pressed="true"] {
+      background: rgba(var(--accent-primary-rgb), 0.14);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 24px -6px var(--accent-glow);
+    }
+
+    /* Ações dos produtos da prateleira */
+    .product-action {
+      min-height: 36px;
+      padding: 7px 12px;
+      border: 1px solid rgba(var(--accent-primary-rgb), 0.36);
+      border-radius: 10px;
+      background: rgba(var(--accent-primary-rgb), 0.10);
+      color: var(--accent-primary);
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 150ms ease;
+    }
+
+    .product-action:hover:not(:disabled),
+    .product-action:focus-visible:not(:disabled) {
+      background: rgba(var(--accent-primary-rgb), 0.22);
+      border-color: var(--accent-primary);
+      color: #F5F5FA;
+      transform: translateY(-1px);
+    }
+
+    .product-action[data-access]:not(:disabled) {
+      background: linear-gradient(
+        135deg,
+        var(--accent-primary) 0%,
+        color-mix(in srgb, var(--accent-primary) 78%, var(--accent-secondary) 22%) 100%
+      );
+      border-color: transparent;
+      color: #050507;
+      font-weight: 700;
+      box-shadow: 0 0 20px -6px var(--accent-glow);
+    }
+
+    .product-action:disabled {
+      border-color: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+
+    /* Superfícies estáticas que acompanham a base ativa */
+    .bg-void-dyn {
+      background-color: var(--bg-void);
+      transition: background-color var(--theme-ease);
+    }
+
+    .bg-deep-dyn {
+      background-color: rgba(var(--deep-rgb), 0.86);
+      transition: background-color var(--theme-ease);
+    }
+
+    .bg-surface-dyn {
+      background-color: rgba(var(--surface-rgb), 0.84);
+      transition: background-color var(--theme-ease);
+    }
+
+    .bg-elevated-dyn {
+      background-color: var(--bg-elevated);
+      transition: background-color var(--theme-ease);
+    }
+
+    /* Botão CTA Primário: gradiente sutil do acento + texto ultra-escuro de alto contraste */
+    .btn-primary-nebula {
+      background: linear-gradient(
+        135deg,
+        var(--accent-primary) 0%,
+        color-mix(in srgb, var(--accent-primary) 78%, var(--accent-secondary) 22%) 100%
+      );
+      color: #050507;
+      font-weight: 700;
+      box-shadow: 0 0 28px -6px var(--accent-glow);
+      transition:
+        transform 180ms ease,
+        filter 180ms ease,
+        box-shadow var(--theme-ease),
+        background var(--theme-ease);
+    }
+
+    .btn-primary-nebula:hover {
+      filter: brightness(1.09);
+      transform: translateY(-1px);
+      box-shadow: 0 0 36px -4px rgba(var(--accent-primary-rgb), 0.58);
+    }
+
+    .btn-primary-nebula:active {
+      transform: translateY(0);
+    }
+
+    /* Botão Secundário Translúcido */
+    .btn-secondary-nebula {
+      background: rgba(var(--surface-rgb), 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-primary);
+      backdrop-filter: blur(10px);
+      transition:
+        background-color 220ms ease,
+        border-color var(--theme-ease),
+        color 220ms ease,
+        transform 180ms ease;
+    }
+
+    .btn-secondary-nebula:hover {
+      background: rgba(var(--elevated-rgb), 0.9);
+      border-color: var(--border-accent);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    /* Botão Ghost */
+    .btn-ghost-nebula {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+
+    .btn-ghost-nebula:hover {
+      background: rgba(var(--elevated-rgb), 0.72);
+      border-color: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+    }
+
+    /* Utilitários de cor ligados às variáveis do tema */
+    .text-accent-1 {
+      color: var(--accent-primary);
+      transition: color var(--theme-ease);
+    }
+
+    .text-accent-2 {
+      color: var(--accent-secondary);
+      transition: color var(--theme-ease);
+    }
+
+    .text-accent-3 {
+      color: var(--accent-tertiary);
+      transition: color var(--theme-ease);
+    }
+
+    .pill-accent {
+      background: rgba(var(--accent-primary-rgb), 0.11);
+      border: 1px solid rgba(var(--accent-primary-rgb), 0.34);
+      color: var(--accent-primary);
+      transition: background-color var(--theme-ease), border-color var(--theme-ease), color var(--theme-ease);
+    }
+
+    .pill-secondary {
+      background: rgba(var(--accent-secondary-rgb), 0.11);
+      border: 1px solid rgba(var(--accent-secondary-rgb), 0.32);
+      color: var(--accent-secondary);
+      transition: background-color var(--theme-ease), border-color var(--theme-ease), color var(--theme-ease);
+    }
+
+    .pill-tertiary {
+      background: rgba(var(--accent-tertiary-rgb), 0.11);
+      border: 1px solid rgba(var(--accent-tertiary-rgb), 0.32);
+      color: var(--accent-tertiary);
+      transition: background-color var(--theme-ease), border-color var(--theme-ease), color var(--theme-ease);
+    }
+
+    /* Inputs de formulário com foco acessível no acento ativo */
+    .field-ultra {
+      background: rgba(var(--scrim-rgb), 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: var(--text-primary);
+      transition: border-color 200ms ease, box-shadow 200ms ease, background-color var(--theme-ease);
+    }
+
+    .field-ultra::placeholder {
+      color: var(--text-muted);
+    }
+
+    .field-ultra:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(var(--accent-primary-rgb), 0.18);
+    }
+
+    /* Sliders técnicos minimalistas */
+    input[type='range'].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.12);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type='range'].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 9999px;
+      background: #F5F5FA;
+      border: 2px solid var(--accent-primary);
+      box-shadow: 0 0 12px rgba(var(--accent-primary-rgb), 0.65);
+      cursor: pointer;
+      transition: transform 140ms ease, border-color var(--theme-ease);
+    }
+
+    input[type='range'].studio-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
+    }
+
+    input[type='range'].studio-slider::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 9999px;
+      background: #F5F5FA;
+      border: 2px solid var(--accent-primary);
+      box-shadow: 0 0 12px rgba(var(--accent-primary-rgb), 0.65);
+      cursor: pointer;
+    }
+
+    /* Grade sutil de engenharia para a seção de validação */
+    .subtle-grid {
+      background-size: 38px 38px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    /* Syntax Highlighting dinâmico para 5585-core.ts */
+    .tok-kw { color: var(--accent-secondary); transition: color var(--theme-ease); }
+    .tok-fn { color: var(--accent-primary); transition: color var(--theme-ease); }
+    .tok-str { color: var(--accent-tertiary); transition: color var(--theme-ease); }
+    .tok-num { color: #FDE68A; }
+    .tok-cm { color: #64687D; font-style: italic; }
+    .tok-prop { color: #E2E4F0; }
+
+    /* Container Mobile-First otimizado para usar o máximo de espaço em telas de 14"+ */
+    .layout-shell {
+      width: 100%;
+      margin-inline: auto;
+      padding-inline: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .layout-shell {
+        padding-inline: 1.5rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .layout-shell {
+        width: min(1860px, calc(100% - clamp(2.5rem, 4vw, 4.5rem)));
+        padding-inline: 0;
+      }
+    }
+
+    /* Scrollbar discreta */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-void);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(var(--accent-primary-rgb), 0.5);
     }
   </style>
 </head>
-<body>
-  <header class="site-header">
-    <div class="container header-content">
-      <a class="brand" href="/" aria-label="5585 Projects, início">5585 <span>PROJECTS</span></a>
-      <div class="account">
-        <span id="account-name" hidden></span>
-        <a class="text-button" id="admin-link" href="/admin" hidden>Gestão master</a>
-        <a class="text-button" id="login-link" href="/login">Entrar</a>
-        <button type="button" class="text-button" id="logout-button" hidden>Sair</button>
+<body class="selection:bg-white/20 selection:text-white">
+
+  <!-- =========================================================================
+       CAMADA 1: FUNDO FIXO — IMAGEM PADRÃO + CANVAS + SCRIM
+       ========================================================================= -->
+  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-void-dyn">
+    <canvas
+      id="nebulaCanvas"
+      aria-hidden="true"
+      class="absolute inset-0 w-full h-full block"
+    ></canvas>
+
+    <img
+      id="customPhotoLayer"
+      src="assets/bg-nebula.jpg"
+      alt=""
+      aria-hidden="true"
+      class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
+      style="opacity: var(--nebula-brightness);"
+    />
+
+    <div
+      id="baseTintOverlay"
+      class="absolute inset-0 mix-blend-color opacity-25 transition-colors duration-500"
+      style="background-color: var(--bg-tint);"
+    ></div>
+
+    <div class="ultra-scrim absolute inset-0"></div>
+  </div>
+
+  <!-- =========================================================================
+       TOASTS DE CONFIRMAÇÃO (ZERO ALERT / CONFIRM)
+       ========================================================================= -->
+  <div
+    id="toastStack"
+    role="status"
+    aria-live="polite"
+    class="fixed top-20 right-4 sm:right-6 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full"
+  ></div>
+
+  <!-- =========================================================================
+       2. HEADER FIXO COM GLASSMORPHISM ULTRA-ESCURO + SELETOR DE TEMA + CONTA
+       ========================================================================= -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-bar border-b">
+    <div class="layout-shell h-16 flex items-center justify-between gap-3 sm:gap-4">
+      <!-- Marca Terminal: 5585\Projects_ -->
+      <a
+        href="/"
+        class="font-mono font-bold text-base sm:text-lg tracking-tight text-[#F5F5FA] flex items-center shrink-0 focus:outline-none"
+        aria-label="5585 Projects, início"
+      >
+        <span class="text-accent-1">5585</span><span class="text-[#75778C] mx-[1px]">\</span><span>Projects</span><span class="cursor-blink font-bold">_</span>
+      </a>
+
+      <!-- Links de Navegação Desktop -->
+      <nav class="hidden md:flex items-center gap-4 lg:gap-6 text-xs lg:text-sm font-normal text-[#A6A8BA]" aria-label="Menu principal">
+        <a href="#institucional" class="hover:text-[#F5F5FA] transition-colors">Institucional</a>
+        <a href="#prateleira" class="hover:text-[#F5F5FA] transition-colors">Prateleira</a>
+        <a href="#consultoria" class="hover:text-[#F5F5FA] transition-colors">Consultoria</a>
+        <a href="#pesquisas" class="hover:text-[#F5F5FA] transition-colors">Pesquisas</a>
+        <a href="#blog" class="hover:text-[#F5F5FA] transition-colors">Blog</a>
+        <a href="#planos" class="hover:text-[#F5F5FA] transition-colors">Planos</a>
+        <a href="#contato" class="hover:text-[#F5F5FA] transition-colors">Fale Conosco</a>
+      </nav>
+
+      <!-- Direita: Seletor de Tema (recolhido por padrão) + Conta / Sessão + Menu Mobile -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Botão Seletor de Tema no Menu Superior (Recolhido por padrão) -->
+        <button
+          id="themeMenuToggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="themeStudioDropdown"
+          class="btn-secondary-nebula inline-flex items-center gap-2 px-3 py-1.5 rounded-lg font-mono text-xs"
+          title="Personalizar tema, base escura e nebulosa"
+        >
+          <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: var(--accent-primary);"></span>
+          <span class="hidden sm:inline">Tema</span>
+          <span id="themeToggleChevron" class="text-accent-1 text-[10px] transition-transform duration-200">&#9662;</span>
+        </button>
+
+        <!-- Controles de Sessão / Conta -->
+        <span
+          id="account-name"
+          class="font-mono text-xs text-[#F5F5FA] px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 max-w-[130px] sm:max-w-[180px] truncate"
+          hidden
+        ></span>
+
+        <a
+          id="admin-link"
+          href="/admin"
+          class="pill-secondary px-3 py-1.5 rounded-lg font-mono text-xs font-medium hover:brightness-110 transition-all"
+          hidden
+        >
+          Gestão master
+        </a>
+
+        <a
+          id="login-link"
+          href="/login"
+          class="btn-primary-nebula inline-flex items-center justify-center px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-lg font-mono text-xs sm:text-[13px] tracking-tight"
+        >
+          Entrar
+        </a>
+
+        <button
+          type="button"
+          id="logout-button"
+          class="btn-secondary-nebula inline-flex items-center justify-center px-3 py-1.5 rounded-lg font-mono text-xs"
+          hidden
+        >
+          Sair
+        </button>
+
+        <!-- Botão Menu Mobile -->
+        <button
+          id="mobileMenuToggle"
+          type="button"
+          class="md:hidden p-2 rounded-lg border border-white/10 bg-white/[0.04] text-[#F5F5FA] hover:bg-white/10"
+          aria-label="Abrir navegação"
+          aria-expanded="false"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
       </div>
+    </div>
+
+    <!-- Painel Dropdown do Estúdio de Tema no Menu Superior (Recolhido por padrão) -->
+    <div
+      id="themeStudioDropdown"
+      role="region"
+      aria-label="Estúdio de Tema — 5585"
+      class="hidden border-t border-white/10 glass-studio"
+    >
+      <div class="layout-shell py-3.5 sm:py-4 space-y-3">
+        <!-- Cabeçalho do Dropdown de Tema -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/[0.08]">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-primary);"></span>
+            <span class="font-mono text-xs font-bold tracking-tight text-[#F5F5FA]">
+              Estúdio de Tema — 5585
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="copyRootCssBtn"
+              type="button"
+              class="px-2.5 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 font-mono text-[11px] text-accent-1 font-medium transition-colors"
+            >
+              Copiar CSS :root
+            </button>
+
+            <button
+              id="closeThemeMenuBtn"
+              type="button"
+              class="px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 font-mono text-[11px] text-[#A6A8BA] hover:text-[#F5F5FA] transition-colors"
+              title="Recolher menu de tema"
+            >
+              Recolher &uarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Linha Central: Seção A (3 Bases) + Seção B (5 Nebulosas) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-3 items-center">
+          <div class="xl:col-span-5 flex flex-col gap-1.5">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-[#75778C]">
+              A. Base Ultra-Escura (quase preto)
+            </span>
+            <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="Selecionar base ultra-escura">
+              <button
+                type="button"
+                data-base="obsidiana"
+                class="base-btn flex items-center gap-2 px-2.5 py-2 rounded-xl border font-mono text-[11px] text-left transition-all"
+              >
+                <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-slate-400/50" style="background: radial-gradient(circle at 35% 35%, #272A36, #050507);"></span>
+                <span class="truncate">Obsidiana</span>
+              </button>
+
+              <button
+                type="button"
+                data-base="violeta"
+                class="base-btn flex items-center gap-2 px-2.5 py-2 rounded-xl border font-mono text-[11px] text-left transition-all"
+              >
+                <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-purple-400/50" style="background: radial-gradient(circle at 35% 35%, #281040, #040108);"></span>
+                <span class="truncate">Violeta</span>
+              </button>
+
+              <button
+                type="button"
+                data-base="vermelho"
+                class="base-btn flex items-center gap-2 px-2.5 py-2 rounded-xl border font-mono text-[11px] text-left transition-all"
+              >
+                <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-rose-400/50" style="background: radial-gradient(circle at 35% 35%, #340C16, #060102);"></span>
+                <span class="truncate">Vermelho</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="xl:col-span-7 flex flex-col gap-1.5">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-[#75778C]">
+              B. Nebulosa de Referência (NASA)
+            </span>
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5" role="group" aria-label="Selecionar tema de nebulosa">
+              <button
+                type="button"
+                data-nebula="gelo"
+                class="nebula-btn flex items-center gap-2 px-3 py-2 rounded-full border font-mono text-[11px] whitespace-nowrap transition-all shrink-0"
+              >
+                <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background: linear-gradient(135deg, #67E8F9, #F59E0B);"></span>
+                <span>Gelo &amp; Âmbar</span>
+              </button>
+
+              <button
+                type="button"
+                data-nebula="borboleta"
+                class="nebula-btn flex items-center gap-2 px-3 py-2 rounded-full border font-mono text-[11px] whitespace-nowrap transition-all shrink-0"
+              >
+                <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background: linear-gradient(135deg, #F97316, #E879F9);"></span>
+                <span>Borboleta</span>
+              </button>
+
+              <button
+                type="button"
+                data-nebula="esmeralda"
+                class="nebula-btn flex items-center gap-2 px-3 py-2 rounded-full border font-mono text-[11px] whitespace-nowrap transition-all shrink-0"
+              >
+                <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background: linear-gradient(135deg, #34D399, #FB7185);"></span>
+                <span>Esmeralda &amp; Brasa</span>
+              </button>
+
+              <button
+                type="button"
+                data-nebula="cobalto"
+                class="nebula-btn flex items-center gap-2 px-3 py-2 rounded-full border font-mono text-[11px] whitespace-nowrap transition-all shrink-0"
+              >
+                <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background: linear-gradient(135deg, #60A5FA, #FBBF24);"></span>
+                <span>Cobalto &amp; Solar</span>
+              </button>
+
+              <button
+                type="button"
+                data-nebula="galaxia"
+                class="nebula-btn flex items-center gap-2 px-3 py-2 rounded-full border font-mono text-[11px] whitespace-nowrap transition-all shrink-0"
+              >
+                <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background: linear-gradient(135deg, #93C5FD, #FDE68A);"></span>
+                <span>Galáxia de Perfil</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Linha Inferior: Seção C (Sliders + 7 Swatches HEX clicáveis) -->
+        <div class="pt-2.5 border-t border-white/[0.08] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:w-[430px] shrink-0">
+            <div class="flex items-center gap-2.5">
+              <label for="scrimRange" class="font-mono text-[11px] text-[#A6A8BA] whitespace-nowrap">
+                Véu: <strong id="scrimPctLabel" class="text-[#F5F5FA]">40%</strong>
+              </label>
+              <input
+                id="scrimRange"
+                type="range"
+                min="40"
+                max="96"
+                value="40"
+                class="studio-slider w-full"
+                aria-label="Escuridão do Fundo (Véu)"
+              />
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <label for="nebulaRange" class="font-mono text-[11px] text-[#A6A8BA] whitespace-nowrap">
+                Brilho: <strong id="nebulaPctLabel" class="text-[#F5F5FA]">100%</strong>
+              </label>
+              <input
+                id="nebulaRange"
+                type="range"
+                min="40"
+                max="100"
+                value="100"
+                class="studio-slider w-full"
+                aria-label="Brilho da Nebulosa"
+              />
+            </div>
+          </div>
+
+          <div id="swatchStrip" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 lg:pb-0">
+            <!-- Populado via JavaScript -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Mobile -->
+    <div id="mobileNavDrawer" class="hidden md:hidden border-t border-white/10 glass-bar px-4 py-3 space-y-1">
+      <div class="flex items-center gap-2 px-3 py-2 text-[11px] font-mono text-[#A6A8BA]">
+        <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-primary);"></span>
+        <span>Disponível para novos projetos</span>
+      </div>
+      <a href="#institucional" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-[#F5F5FA] hover:bg-white/5">Institucional</a>
+      <a href="#prateleira" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-[#F5F5FA] hover:bg-white/5">Prateleira de Sistemas</a>
+      <a href="#consultoria" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-[#F5F5FA] hover:bg-white/5">Consultoria</a>
+      <a href="#pesquisas" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-[#F5F5FA] hover:bg-white/5">Pesquisas</a>
+      <a href="#blog" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-[#F5F5FA] hover:bg-white/5">Blog</a>
+      <a href="#planos" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-[#F5F5FA] hover:bg-white/5">Planos</a>
+      <a href="#contato" class="mobile-link block px-3 py-2.5 rounded-lg text-sm text-[#F5F5FA] hover:bg-white/5">Fale Conosco</a>
     </div>
   </header>
 
-  <main class="container">
-    <section aria-labelledby="welcome-title">
-      <p class="eyebrow">Seu espaço de trabalho</p>
-      <h1 id="welcome-title">Seus sistemas, em um só lugar.</h1>
-      <p class="intro">Acesse as plataformas disponíveis para sua conta e conheça soluções de gestão criadas para diferentes operações.</p>
+  <!-- =========================================================================
+       CONTEÚDO PRINCIPAL DA PÁGINA INDEX
+       ========================================================================= -->
+  <main id="topo" class="relative z-10">
+
+    <!-- =======================================================================
+         3. HERO SECTION (EDITORIAL, ESPAÇOSA E DE ALTO IMPACTO)
+         ======================================================================= -->
+    <section aria-labelledby="welcome-title" class="min-h-[82vh] flex flex-col justify-center pt-28 pb-14 sm:pt-32 sm:pb-20">
+      <div class="layout-shell">
+        <div class="max-w-5xl">
+          <!-- Tag monoespaçada -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full pill-accent font-mono text-[11px] sm:text-xs font-medium tracking-wider mb-7">
+            <span>// ENGENHARIA DE SOFTWARE SOB MEDIDA</span>
+          </div>
+
+          <!-- Headline forte em JetBrains Mono -->
+          <h1 id="welcome-title" class="font-mono font-bold text-3xl sm:text-5xl xl:text-[3.75rem] leading-[1.12] tracking-tight text-[#F5F5FA] mb-6">
+            Um universo de sistemas sob medida
+            <span class="text-accent-1">pro seu negócio não parar.</span>
+          </h1>
+
+          <!-- Subtítulo editorial em Inter -->
+          <p class="text-base sm:text-lg lg:text-[1.15rem] font-light text-[#C4C6D6] leading-relaxed max-w-3xl mb-10">
+            A <span class="font-mono text-[#F5F5FA] font-medium">5585 Projects</span> projeta e constrói o sistema do jeito que você precisa.<br>ERP modulares sob medida — reunidos em uma única prateleira.<br>Dashboards e telemetria em tempo real.<br>Análise e automação de processos.
+          </p>
+
+          <!-- Botões CTA -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 mb-14">
+            <a
+              href="#prateleira"
+              class="btn-primary-nebula inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-mono text-sm tracking-tight"
+            >
+              <span>Acessar Prateleira de Sistemas</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </a>
+
+            <a
+              href="#contato"
+              class="btn-secondary-nebula inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-mono text-sm font-medium"
+            >
+              <span>Quero um sistema sob medida</span>
+              <svg class="w-4 h-4 text-accent-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Faixa de Métricas / Indicadores estilo Terminal -->
+        <div class="dark-card rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-4 border-b border-white/[0.07] font-mono text-[11px] text-[#75778C]">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-primary);"></span>
+              <span class="text-[#F5F5FA]">telemetry@5585projects.com.br</span>
+              <span class="hidden sm:inline">/ production-core</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span>Combinação ativa:</span>
+              <span id="activeComboBadge" class="text-accent-1 font-medium">Cinza Obsidiana × Gelo &amp; Âmbar</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-white/[0.04] border border-white/10 text-accent-1 font-mono text-xs font-bold">
+                01
+              </div>
+              <div>
+                <p class="font-mono text-sm sm:text-base font-bold text-[#F5F5FA]">
+                  Uptime <span class="text-accent-1">99.98%</span>
+                </p>
+                <p class="text-xs text-[#A6A8BA] mt-0.5 leading-relaxed">
+                  Monitoramento ativo, redundância multi-zona e observabilidade contínua.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-white/[0.04] border border-white/10 text-accent-2 font-mono text-xs font-bold">
+                02
+              </div>
+              <div>
+                <p class="font-mono text-sm sm:text-base font-bold text-[#F5F5FA]">
+                  Arquitetura <span class="text-accent-2">Cloud-Native</span>
+                </p>
+                <p class="text-xs text-[#A6A8BA] mt-0.5 leading-relaxed">
+                  Containers isolados, bancos otimizados e código livre de lock-in.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-white/[0.04] border border-white/10 text-accent-3 font-mono text-xs font-bold">
+                03
+              </div>
+              <div>
+                <p class="font-mono text-sm sm:text-base font-bold text-[#F5F5FA]">
+                  APIs &amp; <span class="text-accent-3">Telemetria Real-Time</span>
+                </p>
+                <p class="text-xs text-[#A6A8BA] mt-0.5 leading-relaxed">
+                  WebSockets, filas assíncronas e baixa latência para decisões imediatas.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section aria-labelledby="systems-title">
-      <div class="section-heading">
-        <h2 id="systems-title">Prateleira de sistemas</h2>
-        <p>Faça seu cadastro gratuito para usar os módulos. No plano gratuito, os dados ficam salvos neste navegador; uma assinatura vigente habilita o armazenamento na nuvem e os relatórios incluídos.</p>
-      </div>
-      <div class="product-grid">
-        <article class="product-card enabled" data-business-types="clinicas,docerias,hotelaria,oficinas">
-          <div class="product-top"><span class="product-icon" aria-hidden="true">💹</span><span class="status" id="finance-status">Cadastro gratuito</span></div>
-          <h3>Financeiro</h3>
-          <p>Organize transações, orçamento, metas e investimentos da sua vida financeira.</p>
-          <div class="product-actions">
-            <button type="button" class="product-action" data-demo="/financas?demo=1">Demo</button>
-            <button type="button" class="product-action" data-access="/financas" disabled>Acessar</button>
-            <button type="button" class="product-action" data-details="finance-details" aria-expanded="false">Saiba mais</button>
+    <!-- =======================================================================
+         3.2 INSTITUCIONAL
+         ======================================================================= -->
+    <section id="institucional" aria-labelledby="institucional-title" class="py-14 sm:py-16 border-t border-white/[0.06]">
+      <div class="layout-shell">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <span class="font-mono text-xs font-medium tracking-widest uppercase text-accent-1 block mb-3">
+              // 00. Institucional
+            </span>
+            <h2 id="institucional-title" class="font-mono font-bold text-3xl sm:text-4xl text-[#F5F5FA] tracking-tight">
+              Conheça a empresa.
+            </h2>
           </div>
-          <div class="product-details" id="finance-details" hidden>Controle transações e categorias, acompanhe o fluxo mensal e experimente as funções com dados fictícios armazenados somente no seu navegador.</div>
-        </article>
-        <article class="product-card enabled" data-business-types="docerias">
-          <div class="product-top"><span class="product-icon" aria-hidden="true">🍰</span><span class="status" id="kitchen-status">Protótipo</span></div>
-          <h3>Kitchen</h3>
-          <p>Produção, estoque, encomendas e clientes para pequenos negócios de delivery.</p>
-          <div class="product-actions">
-            <button type="button" class="product-action" data-demo="/kitchen?demo=1">Demo</button>
-            <button type="button" class="product-action" data-access="/kitchen" disabled>Acessar</button>
-            <button type="button" class="product-action" data-details="kitchen-details" aria-expanded="false">Saiba mais</button>
-          </div>
-          <div class="product-details" id="kitchen-details" hidden>Explore cadastros, estoque, ficha técnica, produção, vendas e encomendas com dados de exemplo mantidos localmente.</div>
-        </article>
-        <article class="product-card" data-business-types="clinicas,docerias,hotelaria,oficinas">
-          <div class="product-top"><span class="product-icon" aria-hidden="true">📦</span><span class="status">Em breve</span></div>
-          <h3>Estoque</h3>
-          <p>Produtos, movimentações e inventário para acompanhar sua operação.</p>
-          <div class="product-actions">
-            <button type="button" class="product-action" disabled>Demo</button>
-            <button type="button" class="product-action" disabled>Acessar</button>
-            <button type="button" class="product-action" disabled>Saiba mais</button>
-          </div>
-        </article>
-        <article class="product-card" data-business-types="clinicas,docerias,hotelaria,oficinas">
-          <div class="product-top"><span class="product-icon" aria-hidden="true">🤝</span><span class="status">Em breve</span></div>
-          <h3>CRM</h3>
-          <p>Relacionamento com clientes, oportunidades e acompanhamento comercial.</p>
-          <div class="product-actions">
-            <button type="button" class="product-action" disabled>Demo</button>
-            <button type="button" class="product-action" disabled>Acessar</button>
-            <button type="button" class="product-action" disabled>Saiba mais</button>
-          </div>
-        </article>
-        <article class="product-card" data-business-types="docerias,hotelaria">
-          <div class="product-top"><span class="product-icon" aria-hidden="true">🚚</span><span class="status">Em breve</span></div>
-          <h3>Logística</h3>
-          <p>Fluxos, entregas e rotinas logísticas em uma visão integrada.</p>
-          <div class="product-actions">
-            <button type="button" class="product-action" disabled>Demo</button>
-            <button type="button" class="product-action" disabled>Acessar</button>
-            <button type="button" class="product-action" disabled>Saiba mais</button>
-          </div>
-        </article>
-        <article class="product-card" data-business-types="hotelaria,oficinas">
-          <div class="product-top"><span class="product-icon" aria-hidden="true">🛠️</span><span class="status">Em breve</span></div>
-          <h3>Manutenção</h3>
-          <p>Equipamentos, ordens de serviço e planos de manutenção.</p>
-          <div class="product-actions">
-            <button type="button" class="product-action" disabled>Demo</button>
-            <button type="button" class="product-action" disabled>Acessar</button>
-            <button type="button" class="product-action" disabled>Saiba mais</button>
-          </div>
-        </article>
-        <article class="product-card" data-business-types="clinicas,hotelaria">
-          <div class="product-top"><span class="product-icon" aria-hidden="true">✅</span><span class="status">Em breve</span></div>
-          <h3>Check-in</h3>
-          <p>Controle de entradas, reservas e atendimento em diferentes operações.</p>
-          <div class="product-actions">
-            <button type="button" class="product-action" disabled>Demo</button>
-            <button type="button" class="product-action" disabled>Acessar</button>
-            <button type="button" class="product-action" disabled>Saiba mais</button>
-          </div>
-        </article>
+          <p class="text-sm sm:text-base font-light text-[#F5F5FA] max-w-3xl leading-relaxed">
+            Toneladas de informação condensada em uma única página, levando seu negócio anos-luz a frente.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <article class="dark-card rounded-2xl p-6">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md pill-accent">MISSÃO</span>
+            <h3 class="font-mono font-bold text-lg text-[#F5F5FA] mt-4 mb-2">Valuation de mercado até para o MEI</h3>
+            <p class="text-sm font-light text-[#A6A8BA] leading-relaxed">
+              Conduzir pequenos negócios ao mesmo patamar de grandes corporações<br>Criar valuation de verdade para quem gera valor<br>Levar pequenas empresas ao seus futuros IPO, M &amp;A ou venda de participação societária
+            </p>
+          </article>
+          <article class="dark-card rounded-2xl p-6">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md pill-secondary">VALORES</span>
+            <h3 class="font-mono font-bold text-lg text-[#F5F5FA] mt-4 mb-2">Elevar o nível da sua empresa</h3>
+            <p class="text-sm font-light text-[#A6A8BA] leading-relaxed">
+              Simplicidade em todos os processos.<br>Promover educação empresarial<br>Segurança de dados<br>Capacitação com métricas confiáveis e processos auditáveis
+            </p>
+          </article>
+          <article class="dark-card rounded-2xl p-6">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md pill-tertiary">VISÃO</span>
+            <h3 class="font-mono font-bold text-lg text-[#F5F5FA] mt-4 mb-2">Seu negócio na bolsa de valores.</h3>
+            <p class="text-sm font-light text-[#A6A8BA] leading-relaxed">
+              Fazer pequenos negócios virarem ativos de alto valor de mercado.<br>Ser referência para empresas que buscam nível de governança corporativa.<br>Ser referência em planejamento sucessório e vendas de empresas
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section aria-labelledby="verticals-title">
-      <div class="section-heading">
-        <h2 id="verticals-title">Gestão sob medida para cada negócio</h2>
-        <p>Selecione um segmento para filtrar os sistemas relacionados.</p>
-      </div>
-      <div class="vertical-grid">
-        <button type="button" class="vertical-card" data-business-type="clinicas" aria-pressed="false"><h3>Clínicas</h3><p>Rotinas de atendimento e gestão da operação.</p></button>
-        <button type="button" class="vertical-card" data-business-type="docerias" aria-pressed="false"><h3>Docerias</h3><p>Vendas, estoque e produção em um só fluxo.</p></button>
-        <button type="button" class="vertical-card" data-business-type="hotelaria" aria-pressed="false"><h3>Hotelaria</h3><p>Reservas, check-in e gestão de serviços.</p></button>
-        <button type="button" class="vertical-card" data-business-type="oficinas" aria-pressed="false"><h3>Oficinas</h3><p>Ordens de serviço, peças e manutenção.</p></button>
+    <!-- =======================================================================
+         3.5 PRATELEIRA DE SISTEMAS SAAS + FILTRO POR SEGMENTO DE NEGÓCIO
+         ======================================================================= -->
+    <section id="prateleira" aria-labelledby="systems-title" class="py-16 sm:py-20 border-t border-white/[0.06]">
+      <div class="layout-shell">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <span class="font-mono text-xs font-medium tracking-widest uppercase text-accent-1 block mb-3">
+              // 01. Seu Espaço de Trabalho
+            </span>
+            <h2 id="systems-title" class="font-mono font-bold text-3xl sm:text-4xl text-[#F5F5FA] tracking-tight">
+              Prateleira de sistemas.
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base font-light text-[#F5F5FA] max-w-3xl leading-relaxed">
+            Experimente nossa constelação de produtos.<br>Faça seu cadastro gratuitamente e experimente versões demo dos sistemas.<br>Experimente o que desejar, quando desejar, sem burocracia.
+          </p>
+        </div>
+
+        <!-- Filtro por Segmento (Gestão sob medida para cada negócio) -->
+        <div aria-labelledby="verticals-title" class="mb-10">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 id="verticals-title" class="font-mono text-xs uppercase tracking-wider text-[#F5F5FA]">
+              Gestão sob medida para cada negócio — filtre por segmento:
+            </h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <button
+              type="button"
+              class="vertical-card dark-card rounded-xl p-4 text-left cursor-pointer"
+              data-business-type="clinicas"
+              aria-pressed="false"
+            >
+              <div class="flex items-center justify-between mb-1.5">
+                <h4 class="font-mono font-bold text-sm text-[#F5F5FA]">Saúde</h4>
+                <span class="font-mono text-[10px] text-accent-1">SEG.01</span>
+              </div>
+              <p class="text-xs text-[#F5F5FA] leading-relaxed">Clínicas, laboratórios, hospitais...</p>
+            </button>
+
+            <button
+              type="button"
+              class="vertical-card dark-card rounded-xl p-4 text-left cursor-pointer"
+              data-business-type="docerias"
+              aria-pressed="false"
+            >
+              <div class="flex items-center justify-between mb-1.5">
+                <h4 class="font-mono font-bold text-sm text-[#F5F5FA]">Alimentação</h4>
+                <span class="font-mono text-[10px] text-accent-2">SEG.02</span>
+              </div>
+              <p class="text-xs text-[#F5F5FA] leading-relaxed">Restaurantes, lanchonetes, docerias, padarias, food trucks e muito mais...</p>
+            </button>
+
+            <button
+              type="button"
+              class="vertical-card dark-card rounded-xl p-4 text-left cursor-pointer"
+              data-business-type="hotelaria"
+              aria-pressed="false"
+            >
+              <div class="flex items-center justify-between mb-1.5">
+                <h4 class="font-mono font-bold text-sm text-[#F5F5FA]">Hotelaria</h4>
+                <span class="font-mono text-[10px] text-accent-3">SEG.03</span>
+              </div>
+              <p class="text-xs text-[#F5F5FA] leading-relaxed">Hoteis, motéis, Air BnB e muito mais...</p>
+            </button>
+
+            <button
+              type="button"
+              class="vertical-card dark-card rounded-xl p-4 text-left cursor-pointer"
+              data-business-type="oficinas"
+              aria-pressed="false"
+            >
+              <div class="flex items-center justify-between mb-1.5">
+                <h4 class="font-mono font-bold text-sm text-[#F5F5FA]">Oficinas</h4>
+                <span class="font-mono text-[10px] text-accent-1">SEG.04</span>
+              </div>
+              <p class="text-xs text-[#F5F5FA] leading-relaxed">Eletrônicos, eletrodomésticos, veículos e muito mais...</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid de Sistemas da Prateleira (4 colunas em telas >= 1280px / laptops 14"+) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <!-- Financeiro -->
+          <article class="product-card enabled dark-card rounded-2xl p-6 flex flex-col justify-between" data-business-types="clinicas,docerias,hotelaria,oficinas">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-5">
+                <span class="w-11 h-11 rounded-xl grid place-items-center bg-white/[0.05] border border-white/10 text-xl" aria-hidden="true">💹</span>
+                <span class="status font-mono text-[11px] px-3 py-1 rounded-full pill-accent" id="finance-status">Cadastro gratuito</span>
+              </div>
+              <h3 class="font-mono font-bold text-lg text-[#F5F5FA] mb-2">Financeiro</h3>
+              <p class="text-sm font-light text-[#F5F5FA] leading-relaxed">Organize transações, orçamento, metas e investimentos da sua vida financeira.</p>
+            </div>
+            <div class="mt-6">
+              <div class="flex flex-wrap gap-2 pt-4 border-t border-white/[0.07]">
+                <button type="button" class="product-action" data-demo="/financas?demo=1">Demo</button>
+                <button type="button" class="product-action" data-access="/financas" disabled>Acessar</button>
+                <button type="button" class="product-action" data-details="finance-details" aria-expanded="false">Saiba mais</button>
+              </div>
+              <div class="mt-3 p-3 rounded-xl bg-black/35 border border-white/[0.07] text-xs text-[#F5F5FA] leading-relaxed" id="finance-details" hidden>
+                Controle transações e categorias, acompanhe o fluxo mensal e experimente as funções com dados fictícios armazenados somente no seu navegador.
+              </div>
+            </div>
+          </article>
+
+          <!-- Kitchen -->
+          <article class="product-card enabled dark-card rounded-2xl p-6 flex flex-col justify-between" data-business-types="docerias">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-5">
+                <span class="w-11 h-11 rounded-xl grid place-items-center bg-white/[0.05] border border-white/10 text-xl" aria-hidden="true">🍰</span>
+                <span class="status font-mono text-[11px] px-3 py-1 rounded-full pill-secondary" id="kitchen-status">Protótipo</span>
+              </div>
+              <h3 class="font-mono font-bold text-lg text-[#F5F5FA] mb-2">Kitchen</h3>
+              <p class="text-sm font-light text-[#F5F5FA] leading-relaxed">Produção, estoque, encomendas e clientes para pequenos negócios de delivery.</p>
+            </div>
+            <div class="mt-6">
+              <div class="flex flex-wrap gap-2 pt-4 border-t border-white/[0.07]">
+                <button type="button" class="product-action" data-demo="/kitchen?demo=1">Demo</button>
+                <button type="button" class="product-action" data-access="/kitchen" disabled>Acessar</button>
+                <button type="button" class="product-action" data-details="kitchen-details" aria-expanded="false">Saiba mais</button>
+              </div>
+              <div class="mt-3 p-3 rounded-xl bg-black/35 border border-white/[0.07] text-xs text-[#F5F5FA] leading-relaxed" id="kitchen-details" hidden>
+                Explore cadastros, estoque, ficha técnica, produção, vendas e encomendas com dados de exemplo mantidos localmente.
+              </div>
+            </div>
+          </article>
+
+          <!-- Estoque -->
+          <article class="product-card dark-card rounded-2xl p-6 flex flex-col justify-between" data-business-types="clinicas,docerias,hotelaria,oficinas">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-5">
+                <span class="w-11 h-11 rounded-xl grid place-items-center bg-white/[0.04] border border-white/10 text-xl" aria-hidden="true">📦</span>
+                <span class="status font-mono text-[11px] px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[#75778C]">Em breve</span>
+              </div>
+              <h3 class="font-mono font-bold text-lg text-[#F5F5FA] mb-2">Estoque</h3>
+              <p class="text-sm font-light text-[#F5F5FA] leading-relaxed">Produtos, movimentações e inventário para acompanhar sua operação.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/[0.07] flex flex-wrap gap-2">
+              <button type="button" class="product-action" disabled>Demo</button>
+              <button type="button" class="product-action" disabled>Acessar</button>
+              <button type="button" class="product-action" disabled>Saiba mais</button>
+            </div>
+          </article>
+
+          <!-- CRM -->
+          <article class="product-card dark-card rounded-2xl p-6 flex flex-col justify-between" data-business-types="clinicas,docerias,hotelaria,oficinas">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-5">
+                <span class="w-11 h-11 rounded-xl grid place-items-center bg-white/[0.04] border border-white/10 text-xl" aria-hidden="true">🤝</span>
+                <span class="status font-mono text-[11px] px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[#75778C]">Em breve</span>
+              </div>
+              <h3 class="font-mono font-bold text-lg text-[#F5F5FA] mb-2">CRM</h3>
+              <p class="text-sm font-light text-[#F5F5FA] leading-relaxed">Relacionamento com clientes, oportunidades e acompanhamento comercial.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/[0.07] flex flex-wrap gap-2">
+              <button type="button" class="product-action" disabled>Demo</button>
+              <button type="button" class="product-action" disabled>Acessar</button>
+              <button type="button" class="product-action" disabled>Saiba mais</button>
+            </div>
+          </article>
+
+          <!-- Logística -->
+          <article class="product-card dark-card rounded-2xl p-6 flex flex-col justify-between" data-business-types="docerias,hotelaria">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-5">
+                <span class="w-11 h-11 rounded-xl grid place-items-center bg-white/[0.04] border border-white/10 text-xl" aria-hidden="true">🚚</span>
+                <span class="status font-mono text-[11px] px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[#75778C]">Em breve</span>
+              </div>
+              <h3 class="font-mono font-bold text-lg text-[#F5F5FA] mb-2">Logística</h3>
+              <p class="text-sm font-light text-[#F5F5FA] leading-relaxed">Fluxos, entregas e rotinas logísticas em uma visão integrada.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/[0.07] flex flex-wrap gap-2">
+              <button type="button" class="product-action" disabled>Demo</button>
+              <button type="button" class="product-action" disabled>Acessar</button>
+              <button type="button" class="product-action" disabled>Saiba mais</button>
+            </div>
+          </article>
+
+          <!-- Manutenção -->
+          <article class="product-card dark-card rounded-2xl p-6 flex flex-col justify-between" data-business-types="hotelaria,oficinas">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-5">
+                <span class="w-11 h-11 rounded-xl grid place-items-center bg-white/[0.04] border border-white/10 text-xl" aria-hidden="true">🛠️</span>
+                <span class="status font-mono text-[11px] px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[#75778C]">Em breve</span>
+              </div>
+              <h3 class="font-mono font-bold text-lg text-[#F5F5FA] mb-2">Manutenção</h3>
+              <p class="text-sm font-light text-[#F5F5FA] leading-relaxed">Equipamentos, ordens de serviço e planos de manutenção.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/[0.07] flex flex-wrap gap-2">
+              <button type="button" class="product-action" disabled>Demo</button>
+              <button type="button" class="product-action" disabled>Acessar</button>
+              <button type="button" class="product-action" disabled>Saiba mais</button>
+            </div>
+          </article>
+
+          <!-- Check-in -->
+          <article class="product-card dark-card rounded-2xl p-6 flex flex-col justify-between" data-business-types="clinicas,hotelaria">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-5">
+                <span class="w-11 h-11 rounded-xl grid place-items-center bg-white/[0.04] border border-white/10 text-xl" aria-hidden="true">✅</span>
+                <span class="status font-mono text-[11px] px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[#75778C]">Em breve</span>
+              </div>
+              <h3 class="font-mono font-bold text-lg text-[#F5F5FA] mb-2">Check-in</h3>
+              <p class="text-sm font-light text-[#F5F5FA] leading-relaxed">Controle de entradas, reservas e atendimento em diferentes operações.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/[0.07] flex flex-wrap gap-2">
+              <button type="button" class="product-action" disabled>Demo</button>
+              <button type="button" class="product-action" disabled>Acessar</button>
+              <button type="button" class="product-action" disabled>Saiba mais</button>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
+
+    <!-- =======================================================================
+         4. SEÇÃO DE CONSULTORIA & SOLUÇÕES EM DESTAQUE (GRID 4 CARDS VIDRO ESCURO)
+         ======================================================================= -->
+    <section id="consultoria" class="py-16 sm:py-20 border-t border-white/[0.06]">
+      <div id="projetos" class="layout-shell">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl">
+            <span class="font-mono text-xs font-medium tracking-widest uppercase text-accent-1 block mb-3">
+              // 02. Consultoria &amp; Engenharia Sob Medida
+            </span>
+            <h2 class="font-mono font-bold text-2xl sm:text-4xl text-[#F5F5FA] tracking-tight">
+              Consultoria técnica aplicada a domínios complexos.
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base font-light text-[#F5F5FA] max-w-xl leading-relaxed">
+            Superfícies translúcidas ancoradas na base ultra-escura permitem que a nebulosa respire sem jamais competir com a leitura técnica.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+          <!-- Card 1: Logística & Gestão TMS -->
+          <article class="dark-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-6">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center bg-white/[0.04] border border-white/10 text-accent-1 group-hover:scale-105 transition-transform">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md pill-accent">MOD.01</span>
+              </div>
+
+              <h3 class="font-mono font-bold text-lg sm:text-xl text-[#F5F5FA] mb-2.5">
+                Logística &amp; Gestão TMS
+              </h3>
+              <p class="text-sm font-light text-[#F5F5FA] leading-relaxed mb-6">
+                Cálculo automático de tabelas de frete, rastreamento de entregas em tempo real, auditoria de divergências e automação completa de documentos fiscais (CT-e / MDF-e).
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[#C4C6D6] border border-white/[0.07]">Tabelas Frete</span>
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[#C4C6D6] border border-white/[0.07]">CT-e / SEFAZ</span>
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[#C4C6D6] border border-white/[0.07]">Rastreamento</span>
+              </div>
+              <span class="font-mono text-xs text-accent-1 opacity-80 group-hover:opacity-100 group-hover:translate-x-1 transition-all">&rarr;</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Telemetria & Infraestrutura IoT -->
+          <article class="dark-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-6">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center bg-white/[0.04] border border-white/10 text-accent-2 group-hover:scale-105 transition-transform">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md pill-secondary">MOD.02</span>
+              </div>
+
+              <h3 class="font-mono font-bold text-lg sm:text-xl text-[#F5F5FA] mb-2.5">
+                Telemetria &amp; Infraestrutura IoT
+              </h3>
+              <p class="text-sm font-light text-[#F5F5FA] leading-relaxed mb-6">
+                Monitoramento contínuo de sensores e equipamentos em field via WebSockets e protocolos industriais, com ingestão em séries temporais e disparo de alertas críticos.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[#C4C6D6] border border-white/[0.07]">WebSockets</span>
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[#C4C6D6] border border-white/[0.07]">MQTT / Modbus</span>
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[#C4C6D6] border border-white/[0.07]">TimescaleDB</span>
+              </div>
+              <span class="font-mono text-xs text-accent-2 opacity-80 group-hover:opacity-100 group-hover:translate-x-1 transition-all">&rarr;</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Plataformas SaaS & Finanças -->
+          <article class="dark-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-6">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center bg-white/[0.04] border border-white/10 text-accent-3 group-hover:scale-105 transition-transform">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md pill-tertiary">MOD.03</span>
+              </div>
+
+              <h3 class="font-mono font-bold text-lg sm:text-xl text-[#F5F5FA] mb-2.5">
+                Plataformas SaaS &amp; Finanças
+              </h3>
+              <p class="text-sm font-light text-[#F5F5FA] leading-relaxed mb-6">
+                Arquitetura multi-tenant isolada, modelagem relacional rigorosa, conciliação bancária via Open Finance / PIX e trilhas completas de auditoria contábil.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[#C4C6D6] border border-white/[0.07]">Multi-tenant</span>
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[#C4C6D6] border border-white/[0.07]">PostgreSQL</span>
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[#C4C6D6] border border-white/[0.07]">APIs Bancárias</span>
+              </div>
+              <span class="font-mono text-xs text-accent-3 opacity-80 group-hover:opacity-100 group-hover:translate-x-1 transition-all">&rarr;</span>
+            </div>
+          </article>
+
+          <!-- Card 4: Automação & Integrações ERP -->
+          <article class="dark-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between group">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-6">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center bg-white/[0.04] border border-white/10 text-accent-1 group-hover:scale-105 transition-transform">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md pill-accent">MOD.04</span>
+              </div>
+
+              <h3 class="font-mono font-bold text-lg sm:text-xl text-[#F5F5FA] mb-2.5">
+                Automação &amp; Integrações ERP
+              </h3>
+              <p class="text-sm font-light text-[#F5F5FA] leading-relaxed mb-6">
+                Conectores sob medida entre sistemas legados, pipelines de ETL com reprocessamento seguro, mensageria distribuída e APIs REST/gRPC de alta vazão.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[#C4C6D6] border border-white/[0.07]">Conectores ERP</span>
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[#C4C6D6] border border-white/[0.07]">Pipelines ETL</span>
+                <span class="px-2.5 py-1 rounded-md bg-white/[0.04] text-[#C4C6D6] border border-white/[0.07]">REST / gRPC</span>
+              </div>
+              <span class="font-mono text-xs text-accent-1 opacity-80 group-hover:opacity-100 group-hover:translate-x-1 transition-all">&rarr;</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5. SEÇÃO "PAINEL DE VALIDAÇÃO DE CONTRASTE" (CÓDIGO + ESTADOS DE UI)
+         ======================================================================= -->
+    <section id="arquitetura" class="py-16 sm:py-20 border-t border-white/[0.06] bg-deep-dyn subtle-grid">
+      <div id="stack" class="layout-shell">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl">
+            <span class="font-mono text-xs font-medium tracking-widest uppercase text-accent-2 block mb-3">
+              // 03. Painel de Validação de Contraste
+            </span>
+            <h2 class="font-mono font-bold text-2xl sm:text-4xl text-[#F5F5FA] tracking-tight">
+              Legibilidade técnica em todas as 15 combinações.
+            </h2>
+          </div>
+          <p class="text-sm font-light text-[#F5F5FA] max-w-md leading-relaxed">
+            Avalie abaixo como código-fonte, botões, badges e campos de formulário respondem ao alternar entre <strong class="font-medium text-[#F5F5FA]">Violeta Profundo</strong>, <strong class="font-medium text-[#F5F5FA]">Vermelho Profundo</strong> e <strong class="font-medium text-[#F5F5FA]">Cinza Obsidiana</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Esquerda (7 cols): Terminal / Código 5585-core.ts com Syntax Highlighting Dinâmico -->
+          <div class="lg:col-span-7 dark-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="px-4 sm:px-5 py-3 border-b border-white/[0.08] bg-black/30 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--accent-primary);"></span>
+                <span class="font-mono text-xs text-[#F5F5FA] ml-2">5585-core.ts</span>
+                <span class="hidden sm:inline font-mono text-[10px] px-2 py-0.5 rounded bg-white/[0.05] text-[#75778C]">TypeScript 5.8</span>
+              </div>
+              <button
+                id="copyCodeSnippetBtn"
+                type="button"
+                class="font-mono text-[11px] text-[#A6A8BA] hover:text-accent-1 transition-colors px-2 py-1 rounded hover:bg-white/5"
+              >
+                copiar código
+              </button>
+            </div>
+
+            <div class="p-5 sm:p-6 font-mono text-xs sm:text-[13px] leading-6 overflow-x-auto flex-1 bg-black/25">
+<pre id="coreCodeBlock" class="m-0"><code><span class="tok-cm">// 5585 Projects — Núcleo de Telemetria &amp; Orquestração SaaS</span>
+<span class="tok-kw">import</span> { <span class="tok-prop">ClusterNode</span>, <span class="tok-prop">TelemetryStream</span> } <span class="tok-kw">from</span> <span class="tok-str">'@5585/engine'</span>;
+
+<span class="tok-kw">export interface</span> <span class="tok-fn">SystemEnvelope</span> {
+  <span class="tok-prop">tenantId</span>: <span class="tok-kw">string</span>;
+  <span class="tok-prop">slaTarget</span>: <span class="tok-kw">number</span>;
+  <span class="tok-prop">surfaceBase</span>: <span class="tok-str" id="codeBaseToken">'cinza-obsidiana'</span>;
+  <span class="tok-prop">nebulaProfile</span>: <span class="tok-str" id="codeNebulaToken">'gelo-e-ambar'</span>;
+}
+
+<span class="tok-kw">export async function</span> <span class="tok-fn">bootstrapPipeline</span>(<span class="tok-prop">cfg</span>: <span class="tok-fn">SystemEnvelope</span>) {
+  <span class="tok-kw">const</span> <span class="tok-prop">stream</span> = <span class="tok-kw">await</span> <span class="tok-fn">TelemetryStream</span>.<span class="tok-fn">connect</span>({
+    <span class="tok-prop">region</span>: <span class="tok-str">'sa-east-1'</span>,
+    <span class="tok-prop">retries</span>: <span class="tok-num">5</span>,
+    <span class="tok-prop">zeroDowntime</span>: <span class="tok-kw">true</span>,
+    <span class="tok-prop">latencyBudgetMs</span>: <span class="tok-num">25</span>,
+  });
+
+  <span class="tok-kw">return</span> <span class="tok-prop">stream</span>.<span class="tok-fn">verify</span>(<span class="tok-prop">cfg</span>.<span class="tok-prop">tenantId</span>);
+}</code></pre>
+            </div>
+
+            <div class="px-5 py-3 border-t border-white/[0.07] bg-black/35 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#F5F5FA]">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-tertiary);"></span>
+                <span>0 erros &bull; 0 avisos</span>
+              </div>
+              <span class="text-[#75778C]">Contraste Texto/Void: <strong class="text-[#F5F5FA]">&gt; 17:1 AAA</strong></span>
+            </div>
+          </div>
+
+          <!-- Direita (5 cols): Cartão de Estados de UI (Botões, Badges e Inputs) -->
+          <div class="lg:col-span-5 dark-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-6">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-mono font-bold text-sm text-[#F5F5FA]">Estados de UI &amp; Formulários</h3>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-[#75778C]">Live Preview</span>
+              </div>
+
+              <div class="mb-5">
+                <p class="font-mono text-[11px] text-[#75778C] mb-2">Badges &amp; Indicadores</p>
+                <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+                  <span class="px-2.5 py-1 rounded-full pill-accent">● Produção</span>
+                  <span class="px-2.5 py-1 rounded-full pill-secondary">v5.2 Stable</span>
+                  <span class="px-2.5 py-1 rounded-full pill-tertiary">API 24ms</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[#F5F5FA]">TLS 1.3</span>
+                </div>
+              </div>
+
+              <div class="mb-5">
+                <p class="font-mono text-[11px] text-[#75778C] mb-2">Hierarquia de Ações</p>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    id="demoPrimaryBtn"
+                    class="btn-primary-nebula px-4 py-2 rounded-lg font-mono text-xs"
+                  >
+                    Primário
+                  </button>
+                  <button
+                    type="button"
+                    id="demoSecondaryBtn"
+                    class="btn-secondary-nebula px-4 py-2 rounded-lg font-mono text-xs font-medium"
+                  >
+                    Secundário
+                  </button>
+                  <button
+                    type="button"
+                    id="demoGhostBtn"
+                    class="btn-ghost-nebula px-3.5 py-2 rounded-lg font-mono text-xs"
+                  >
+                    Ghost &rarr;
+                  </button>
+                </div>
+              </div>
+
+              <form id="contrastTestForm" class="space-y-3">
+                <div>
+                  <label for="testEmailInput" class="block font-mono text-[11px] text-[#F5F5FA] mb-1">
+                    E-mail corporativo
+                  </label>
+                  <input
+                    id="testEmailInput"
+                    type="email"
+                    placeholder="engenharia@empresa.com.br"
+                    class="field-ultra w-full px-3.5 py-2.5 rounded-xl text-sm font-sans"
+                  />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="testScopeSelect" class="block font-mono text-[11px] text-[#F5F5FA] mb-1">
+                      Tipo de projeto
+                    </label>
+                    <select id="testScopeSelect" class="field-ultra w-full px-3 py-2.5 rounded-xl text-xs font-mono">
+                      <option value="saas">Plataforma SaaS</option>
+                      <option value="tms">Logística / TMS</option>
+                      <option value="iot">Telemetria IoT</option>
+                      <option value="erp">Integração ERP</option>
+                    </select>
+                  </div>
+                  <div class="flex items-end">
+                    <button
+                      type="submit"
+                      class="btn-secondary-nebula w-full py-2.5 px-3 rounded-xl font-mono text-xs font-medium"
+                    >
+                      Testar Submit
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <div class="pt-3.5 border-t border-white/[0.07] flex items-center justify-between font-mono text-[11px] text-[#75778C]">
+              <span>Foco do input:</span>
+              <span class="text-accent-1">ring --accent-primary</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5.5 PESQUISAS, BLOG TÉCNICO E PLANOS DA PRATELEIRA
+         ======================================================================= -->
+    <section id="pesquisas" aria-labelledby="pesquisas-title" class="py-16 sm:py-20 border-t border-white/[0.06]">
+      <div class="layout-shell">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <span class="font-mono text-xs font-medium tracking-widest uppercase text-accent-1 block mb-3">
+              // 04. Pesquisas &amp; Laboratório P&amp;D
+            </span>
+            <h2 id="pesquisas-title" class="font-mono font-bold text-2xl sm:text-4xl text-[#F5F5FA] tracking-tight">
+              Pesquisas aplicadas e benchmarks.
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base font-light text-[#F5F5FA] max-w-xl leading-relaxed">
+            Estudos contínuos em OCR fiscal, automação de estoque, telemetria de baixa latência e modelagem multi-tenant de alta confiabilidade.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <article class="dark-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-md pill-accent">LAB.01 &bull; OCR &amp; FISCAL</span>
+              <h3 class="font-mono font-bold text-lg text-[#F5F5FA] mt-4 mb-2">Extração automatizada de NF-e em PDF e imagem</h3>
+              <p class="text-sm font-light text-[#F5F5FA] leading-relaxed">
+                Pipeline de leitura inteligente para reconciliar códigos de 9 dígitos, fatores de conversão de unidades e lançamentos financeiros automatizados.
+              </p>
+            </div>
+            <span class="font-mono text-xs text-accent-1 mt-6 pt-3 border-t border-white/[0.07]">Status: Aplicado no módulo Kitchen</span>
+          </article>
+
+          <article class="dark-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-md pill-secondary">LAB.02 &bull; SISTEMAS DISTRIBUÍDOS</span>
+              <h3 class="font-mono font-bold text-lg text-[#F5F5FA] mt-4 mb-2">Idempotência e consistência transacional em SaaS</h3>
+              <p class="text-sm font-light text-[#F5F5FA] leading-relaxed">
+                Arquitetura de chaves idempotentes e bloqueios otimistas para operações críticas de estoque, produção e conciliação financeira.
+              </p>
+            </div>
+            <span class="font-mono text-xs text-accent-2 mt-6 pt-3 border-t border-white/[0.07]">Status: Produção / Core API</span>
+          </article>
+
+          <article class="dark-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-md pill-tertiary">LAB.03 &bull; TELEMETRIA</span>
+              <h3 class="font-mono font-bold text-lg text-[#F5F5FA] mt-4 mb-2">Observabilidade e ingestão de eventos em tempo real</h3>
+              <p class="text-sm font-light text-[#F5F5FA] leading-relaxed">
+                Análise de séries temporais e detecção preventiva de gargalos operacionais em ambientes industriais, logísticos e varejo.
+              </p>
+            </div>
+            <span class="font-mono text-xs text-accent-3 mt-6 pt-3 border-t border-white/[0.07]">Status: Pesquisa contínua</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog" aria-labelledby="blog-title" class="py-16 sm:py-20 border-t border-white/[0.06] bg-deep-dyn">
+      <div class="layout-shell">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <span class="font-mono text-xs font-medium tracking-widest uppercase text-accent-2 block mb-3">
+              // 05. Blog &amp; Artigos Técnicos
+            </span>
+            <h2 id="blog-title" class="font-mono font-bold text-2xl sm:text-4xl text-[#F5F5FA] tracking-tight">
+              Notas de engenharia e gestão operacional.
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base font-light text-[#F5F5FA] max-w-xl leading-relaxed">
+            Artigos práticos sobre padronização de cadastros, arquitetura SaaS, automação de compras com OCR e governança fiscal.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <article class="dark-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[11px] text-[#75778C] mb-3">
+                <span>ENGENHARIA DE DADOS</span>
+                <span>Leitura: 5 min</span>
+              </div>
+              <h3 class="font-mono font-bold text-lg text-[#F5F5FA] mb-2">Padronização de SKU em 9 dígitos (XX.XX.XX.XXX)</h3>
+              <p class="text-sm font-light text-[#F5F5FA] leading-relaxed">
+                Como estruturar prefixos por tipo, grupo, classe e sequência para eliminar ambiguidades entre matéria-prima, insumos, ativos, serviços e produtos acabados.
+              </p>
+            </div>
+            <a href="#prateleira" class="font-mono text-xs text-accent-1 mt-6 pt-3 border-t border-white/[0.07] inline-flex items-center gap-1.5">Explorar no Kitchen &rarr;</a>
+          </article>
+
+          <article class="dark-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[11px] text-[#75778C] mb-3">
+                <span>OPERAÇÃO &amp; COMPRAS</span>
+                <span>Leitura: 6 min</span>
+              </div>
+              <h3 class="font-mono font-bold text-lg text-[#F5F5FA] mb-2">Fatores de conversão e entrada por OCR de Nota Fiscal</h3>
+              <p class="text-sm font-light text-[#F5F5FA] leading-relaxed">
+                Por que desacoplar a unidade de compra da unidade de estoque e automatizar o recebimento de documentos fiscais reduz quebras e divergências no DRE.
+              </p>
+            </div>
+            <a href="#prateleira" class="font-mono text-xs text-accent-2 mt-6 pt-3 border-t border-white/[0.07] inline-flex items-center gap-1.5">Ver módulo em ação &rarr;</a>
+          </article>
+
+          <article class="dark-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[11px] text-[#75778C] mb-3">
+                <span>ARQUITETURA SAAS</span>
+                <span>Leitura: 7 min</span>
+              </div>
+              <h3 class="font-mono font-bold text-lg text-[#F5F5FA] mb-2">Segurança multi-usuário e vínculos por organização</h3>
+              <p class="text-sm font-light text-[#F5F5FA] leading-relaxed">
+                Boas práticas para controle de permissões entre titular da conta, gestores, operadores e leitores em plataformas B2B modernas.
+              </p>
+            </div>
+            <a href="#contato" class="font-mono text-xs text-accent-3 mt-6 pt-3 border-t border-white/[0.07] inline-flex items-center gap-1.5">Conversar com a equipe &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="planos" aria-labelledby="planos-title" class="py-16 sm:py-20 border-t border-white/[0.06]">
+      <div class="layout-shell">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <span class="font-mono text-xs font-medium tracking-widest uppercase text-accent-1 block mb-3">
+              // 06. Planos &amp; Licenciamento
+            </span>
+            <h2 id="planos-title" class="font-mono font-bold text-2xl sm:text-4xl text-[#F5F5FA] tracking-tight">
+              Planos transparentes para cada estágio.
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base font-light text-[#F5F5FA] max-w-xl leading-relaxed">
+            Comece gratuitamente no navegador e evolua para sincronização em nuvem, múltiplos usuários vinculados ao titular e projetos dedicados.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <article class="dark-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-mono font-bold text-lg text-[#F5F5FA]">Starter / Local</h3>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-full pill-accent">Gratuito</span>
+              </div>
+              <p class="font-mono text-2xl font-bold text-[#F5F5FA] mb-2">R$ 0 <span class="text-xs font-normal text-[#A6A8BA]">/ navegador</span></p>
+              <p class="text-sm font-light text-[#A6A8BA] leading-relaxed mb-5">
+                Acesso aos protótipos interativos da prateleira com armazenamento local no dispositivo.
+              </p>
+              <ul class="space-y-2 text-xs text-[#C4C6D6] font-mono">
+                <li>&bull; Módulos Financeiro e Kitchen (local)</li>
+                <li>&bull; Cadastros, fichas técnicas e PDV</li>
+                <li>&bull; Simulador de OCR e precificação</li>
+              </ul>
+            </div>
+            <a href="#prateleira" class="btn-secondary-nebula mt-6 py-2.5 px-4 rounded-xl font-mono text-xs text-center">Experimentar na Prateleira</a>
+          </article>
+
+          <article class="dark-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between border border-cyan-300/30">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-mono font-bold text-lg text-[#F5F5FA]">Pro Cloud</h3>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-full pill-secondary">Assinatura</span>
+              </div>
+              <p class="font-mono text-2xl font-bold text-[#F5F5FA] mb-2">Sob medida <span class="text-xs font-normal text-[#A6A8BA]">/ organização</span></p>
+              <p class="text-sm font-light text-[#A6A8BA] leading-relaxed mb-5">
+                Persistência em nuvem PostgreSQL, gestão de usuários vinculados ao titular e auditoria operacional completa.
+              </p>
+              <ul class="space-y-2 text-xs text-[#C4C6D6] font-mono">
+                <li>&bull; Banco de dados em nuvem isolado</li>
+                <li>&bull; Usuários vinculados ao titular da conta</li>
+                <li>&bull; Compras com OCR fiscal e estoque sincronizado</li>
+              </ul>
+            </div>
+            <a href="#contato" class="btn-primary-nebula mt-6 py-2.5 px-4 rounded-xl font-mono text-xs text-center">Solicitar Proposta Pro</a>
+          </article>
+
+          <article class="dark-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-mono font-bold text-lg text-[#F5F5FA]">Enterprise &amp; Custom</h3>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-full pill-tertiary">Dedicado</span>
+              </div>
+              <p class="font-mono text-2xl font-bold text-[#F5F5FA] mb-2">Projeto <span class="text-xs font-normal text-[#A6A8BA]">/ SLA dedicado</span></p>
+              <p class="text-sm font-light text-[#A6A8BA] leading-relaxed mb-5">
+                Consultoria de arquitetura, integrações ERP/SEFAZ, telemetria industrial e módulos exclusivos.
+              </p>
+              <ul class="space-y-2 text-xs text-[#C4C6D6] font-mono">
+                <li>&bull; Arquitetura e deploy dedicados</li>
+                <li>&bull; Integrações fiscais, bancárias e IoT</li>
+                <li>&bull; Suporte direto com a engenharia</li>
+              </ul>
+            </div>
+            <a href="#contato" class="btn-secondary-nebula mt-6 py-2.5 px-4 rounded-xl font-mono text-xs text-center">Agendar Diagnóstico</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. CONTATO RÁPIDO (FALE CONOSCO) + FOOTER MINIMALISTA
+         ======================================================================= -->
+    <section id="contato" class="py-16 sm:py-20 border-t border-white/[0.06]">
+      <div class="layout-shell text-center">
+        <span class="inline-block font-mono text-xs font-medium px-3 py-1 rounded-full pill-secondary mb-5">
+          // PRÓXIMO PASSO
+        </span>
+        <h2 class="font-mono font-bold text-2xl sm:text-4xl text-[#F5F5FA] tracking-tight mb-4">
+          Vamos arquitetar seu próximo sistema?
+        </h2>
+        <p class="text-sm sm:text-base font-light text-[#A6A8BA] max-w-2xl mx-auto mb-8 leading-relaxed">
+          Fale diretamente com quem escreve o código e desenha a infraestrutura na <span class="font-mono text-[#F5F5FA]">5585\Projects_</span>.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <button
+            id="ctaContactBtn"
+            type="button"
+            class="btn-primary-nebula w-full sm:w-auto px-7 py-3.5 rounded-xl font-mono text-sm"
+          >
+            Agendar Conversa Técnica
+          </button>
+          <button
+            id="ctaCopyEmailBtn"
+            type="button"
+            class="btn-secondary-nebula w-full sm:w-auto px-6 py-3.5 rounded-xl font-mono text-sm"
+          >
+            contato@5585projects.com.br
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-white/[0.07] py-8 bg-black/35">
+      <div class="layout-shell flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-[#75778C]">
+        <div class="flex items-center gap-2">
+          <span class="text-[#F5F5FA] font-bold">5585\Projects_</span>
+          <span>&bull;</span>
+          <span>5585projects.com.br</span>
+        </div>
+        <p class="text-center sm:text-right">
+          5585 Projects &middot; Engenharia de Software Sob Medida &amp; Plataformas SaaS em nuvem &copy; 2026
+        </p>
+      </div>
+    </footer>
   </main>
-
-  <footer>
-    <div class="container">5585 Projects · Plataformas de gestão empresarial em nuvem.</div>
-  </footer>
 
   <script src="js/session.js"></script>
   <script>
-    const accountName = document.getElementById('account-name');
-    const loginLink = document.getElementById('login-link');
-    const logoutButton = document.getElementById('logout-button');
-    const adminLink = document.getElementById('admin-link');
-    const financeStatus = document.getElementById('finance-status');
-    const businessTypeButtons = document.querySelectorAll('[data-business-type]');
-    const productCards = document.querySelectorAll('.product-card[data-business-types]');
-    const accessButtons = document.querySelectorAll('[data-access]');
+    (function () {
+      'use strict';
 
-    document.querySelectorAll('[data-demo]').forEach((button) => {
-      button.addEventListener('click', () => { window.location.assign(button.dataset.demo); });
-    });
+      /* =======================================================================
+         0. SESSÃO E PRATELEIRA DE SISTEMAS (AUTENTICAÇÃO & FILTRO POR SEGMENTO)
+         ======================================================================= */
+      const accountName = document.getElementById('account-name');
+      const loginLink = document.getElementById('login-link');
+      const logoutButton = document.getElementById('logout-button');
+      const adminLink = document.getElementById('admin-link');
+      const financeStatus = document.getElementById('finance-status');
+      const businessTypeButtons = document.querySelectorAll('[data-business-type]');
+      const productCards = document.querySelectorAll('.product-card[data-business-types]');
+      const accessButtons = document.querySelectorAll('[data-access]');
 
-    accessButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        if (!button.disabled) window.location.assign(button.dataset.access);
-      });
-    });
-
-    document.querySelectorAll('[data-details]').forEach((button) => {
-      button.addEventListener('click', () => {
-        const details = document.getElementById(button.dataset.details);
-        details.hidden = !details.hidden;
-        button.setAttribute('aria-expanded', String(!details.hidden));
-      });
-    });
-
-    businessTypeButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        const selectedType = button.getAttribute('data-business-type');
-        const isSelected = button.getAttribute('aria-pressed') === 'true';
-        businessTypeButtons.forEach((item) => item.setAttribute('aria-pressed', 'false'));
-        if (isSelected) {
-          productCards.forEach((card) => { card.hidden = false; });
-          return;
-        }
-
-        button.setAttribute('aria-pressed', 'true');
-        productCards.forEach((card) => {
-          const types = card.getAttribute('data-business-types').split(',');
-          card.hidden = !types.includes(selectedType);
+      document.querySelectorAll('[data-demo]').forEach((button) => {
+        button.addEventListener('click', () => {
+          window.location.assign(button.dataset.demo);
         });
       });
-    });
 
-    function renderSession(user = null) {
-      accountName.hidden = !user;
-      logoutButton.hidden = !user;
-      loginLink.hidden = Boolean(user);
-      adminLink.hidden = user?.accessRole !== 'master';
-      accountName.textContent = user ? (user.name || user.email || 'Minha conta') : '';
       accessButtons.forEach((button) => {
-        button.disabled = !user;
-        button.title = user ? 'Abrir este módulo com sua conta' : 'Entre para ativar o acesso';
+        button.addEventListener('click', () => {
+          if (!button.disabled) window.location.assign(button.dataset.access);
+        });
       });
-      financeStatus.textContent = user ? 'Disponível para sua conta' : 'Cadastro gratuito';
-    }
 
-    async function validateServerSession() {
-      let localUser = null;
-      try {
-        localUser = JSON.parse(localStorage.getItem('userData') || 'null');
-      } catch {
-        clearStoredSession();
-      }
-      try {
-        const response = await fetch('/api/auth/session', {
-          credentials: 'same-origin',
-          cache: 'no-store',
-          headers: masterOrganizationHeaders(localUser)
+      document.querySelectorAll('[data-details]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const details = document.getElementById(button.dataset.details);
+          if (!details) return;
+          details.hidden = !details.hidden;
+          button.setAttribute('aria-expanded', String(!details.hidden));
         });
-        if (response.status === 401 || response.status === 403) {
-          clearStoredSession();
+      });
+
+      businessTypeButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const selectedType = button.getAttribute('data-business-type');
+          const isSelected = button.getAttribute('aria-pressed') === 'true';
+          businessTypeButtons.forEach((item) => item.setAttribute('aria-pressed', 'false'));
+          if (isSelected) {
+            productCards.forEach((card) => { card.hidden = false; });
+            return;
+          }
+
+          button.setAttribute('aria-pressed', 'true');
+          productCards.forEach((card) => {
+            const types = card.getAttribute('data-business-types').split(',');
+            card.hidden = !types.includes(selectedType);
+          });
+        });
+      });
+
+      function renderSession(user = null) {
+        if (accountName) {
+          accountName.hidden = !user;
+          accountName.textContent = user ? (user.name || user.email || 'Minha conta') : '';
+        }
+        if (logoutButton) logoutButton.hidden = !user;
+        if (loginLink) loginLink.hidden = Boolean(user);
+        if (adminLink) adminLink.hidden = user?.accessRole !== 'master';
+        accessButtons.forEach((button) => {
+          button.disabled = !user;
+          button.title = user ? 'Abrir este módulo com sua conta' : 'Entre para ativar o acesso';
+        });
+        if (financeStatus) {
+          financeStatus.textContent = user ? 'Disponível para sua conta' : 'Cadastro gratuito';
+        }
+      }
+
+      async function validateServerSession() {
+        let localUser = null;
+        try {
+          localUser = JSON.parse(localStorage.getItem('userData') || 'null');
+        } catch {
+          if (typeof clearStoredSession === 'function') clearStoredSession();
+        }
+        try {
+          const headers = typeof masterOrganizationHeaders === 'function'
+            ? masterOrganizationHeaders(localUser)
+            : {};
+          const response = await fetch('/api/auth/session', {
+            credentials: 'same-origin',
+            cache: 'no-store',
+            headers
+          });
+          if (response.status === 401 || response.status === 403) {
+            if (typeof clearStoredSession === 'function') clearStoredSession();
+            renderSession();
+            return;
+          }
+          if (!response.ok) throw new Error(`Não foi possível validar a sessão (HTTP ${response.status}).`);
+          const user = await response.json();
+          if (!user || typeof user !== 'object' || !user.id) {
+            throw new Error('Resposta de sessão inválida.');
+          }
+          const expiresAt = Date.parse(user.expiresAt || localStorage.getItem('sessionExpiresAt') || '');
+          if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) {
+            throw new Error('A sessão não possui um prazo de validade ativo.');
+          }
+          localStorage.setItem('userData', JSON.stringify(user));
+          localStorage.setItem('sessionExpiresAt', new Date(expiresAt).toISOString());
+          renderSession(user);
+        } catch (error) {
+          console.error('Não foi possível validar o acesso aos módulos:', error);
           renderSession();
-          return;
         }
-        if (!response.ok) throw new Error(`Não foi possível validar a sessão (HTTP ${response.status}).`);
-        const user = await response.json();
-        if (!user || typeof user !== 'object' || !user.id) {
-          throw new Error('Resposta de sessão inválida.');
-        }
-        const expiresAt = Date.parse(user.expiresAt || localStorage.getItem('sessionExpiresAt') || '');
-        if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) {
-          throw new Error('A sessão não possui um prazo de validade ativo.');
-        }
-        localStorage.setItem('userData', JSON.stringify(user));
-        localStorage.setItem('sessionExpiresAt', new Date(expiresAt).toISOString());
-        renderSession(user);
-      } catch (error) {
-        console.error('Não foi possível validar o acesso aos módulos:', error);
-        renderSession();
       }
-    }
 
-    logoutButton.addEventListener('click', async () => {
-      try {
-        const response = await fetch('/api/auth/logout', {
-          method: 'POST',
-          credentials: 'same-origin',
-          cache: 'no-store'
+      if (logoutButton) {
+        logoutButton.addEventListener('click', async () => {
+          try {
+            const response = await fetch('/api/auth/logout', {
+              method: 'POST',
+              credentials: 'same-origin',
+              cache: 'no-store'
+            });
+            if (!response.ok) throw new Error(`Não foi possível encerrar a sessão (HTTP ${response.status}).`);
+            if (typeof clearStoredSession === 'function') clearStoredSession();
+            renderSession();
+            showToast('Sessão encerrada', 'Você saiu da sua conta com segurança.');
+          } catch (error) {
+            console.error(error);
+          }
         });
-        if (!response.ok) throw new Error(`Não foi possível encerrar a sessão (HTTP ${response.status}).`);
-        clearStoredSession();
-        renderSession();
-      } catch (error) {
-        console.error(error);
       }
-    });
 
-    renderSession();
-    validateServerSession();
+      renderSession();
+      validateServerSession();
+
+      /* =======================================================================
+         1. DEFINIÇÃO DAS 3 BASES ULTRA-ESCURAS E DOS 5 TEMAS DE NEBULOSA
+         ======================================================================= */
+      const BASES = {
+        violeta: {
+          id: 'violeta-profundo',
+          name: 'Violeta Profundo',
+          void: '#040108',
+          deep: '#090311',
+          surface: '#11061D',
+          elevated: '#1A0B2B',
+          tint: '#281040',
+          scrimRgb: '4, 1, 8',
+          deepRgb: '9, 3, 17',
+          surfaceRgb: '17, 6, 29',
+          elevatedRgb: '26, 11, 43',
+          tintRgb: '40, 16, 64',
+        },
+        vermelho: {
+          id: 'vermelho-profundo',
+          name: 'Vermelho Profundo',
+          void: '#060102',
+          deep: '#0D0305',
+          surface: '#160509',
+          elevated: '#22080E',
+          tint: '#340C16',
+          scrimRgb: '6, 1, 2',
+          deepRgb: '13, 3, 5',
+          surfaceRgb: '22, 5, 9',
+          elevatedRgb: '34, 8, 14',
+          tintRgb: '52, 12, 22',
+        },
+        obsidiana: {
+          id: 'cinza-obsidiana',
+          name: 'Cinza Obsidiana',
+          void: '#050507',
+          deep: '#0A0B0F',
+          surface: '#121319',
+          elevated: '#1B1D26',
+          tint: '#272A36',
+          scrimRgb: '5, 5, 7',
+          deepRgb: '10, 11, 15',
+          surfaceRgb: '18, 19, 25',
+          elevatedRgb: '27, 29, 38',
+          tintRgb: '39, 42, 54',
+        },
+      };
+
+      const NEBULAS = {
+        borboleta: {
+          id: 'borboleta-cosmica',
+          name: 'Borboleta Cósmica',
+          primary: '#F97316',
+          primaryRgb: '249, 115, 22',
+          secondary: '#E879F9',
+          secondaryRgb: '232, 121, 249',
+          tertiary: '#2DD4BF',
+          tertiaryRgb: '45, 212, 191',
+          starColors: ['#FFFFFF', '#FDE7F3', '#FED7AA', '#99F6E4'],
+          heroStars: 7,
+        },
+        esmeralda: {
+          id: 'esmeralda-e-brasa',
+          name: 'Esmeralda & Brasa',
+          primary: '#34D399',
+          primaryRgb: '52, 211, 153',
+          secondary: '#FB7185',
+          secondaryRgb: '251, 113, 133',
+          tertiary: '#38BDF8',
+          tertiaryRgb: '56, 189, 248',
+          starColors: ['#38BDF8', '#60A5FA', '#FFFFFF', '#A7F3D0', '#FDBA74'],
+          heroStars: 9,
+        },
+        cobalto: {
+          id: 'cobalto-e-solar',
+          name: 'Cobalto & Solar',
+          primary: '#60A5FA',
+          primaryRgb: '96, 165, 250',
+          secondary: '#FBBF24',
+          secondaryRgb: '251, 191, 36',
+          tertiary: '#F472B6',
+          tertiaryRgb: '244, 114, 182',
+          starColors: ['#FFFFFF', '#BFDBFE', '#93C5FD', '#FEF08A', '#FBCFE8'],
+          heroStars: 12,
+        },
+        galaxia: {
+          id: 'galaxia-de-perfil',
+          name: 'Galáxia de Perfil',
+          primary: '#93C5FD',
+          primaryRgb: '147, 197, 253',
+          secondary: '#FDE68A',
+          secondaryRgb: '253, 230, 138',
+          tertiary: '#CBD5E1',
+          tertiaryRgb: '203, 213, 225',
+          starColors: ['#FFFFFF', '#DBEAFE', '#E2E8F0', '#FEF3C7'],
+          heroStars: 4,
+        },
+        gelo: {
+          id: 'gelo-e-ambar',
+          name: 'Gelo & Âmbar',
+          primary: '#67E8F9',
+          primaryRgb: '103, 232, 249',
+          secondary: '#F59E0B',
+          secondaryRgb: '245, 158, 11',
+          tertiary: '#FDA4AF',
+          tertiaryRgb: '253, 164, 175',
+          starColors: ['#FFFFFF', '#CFFAFE', '#FDE68A', '#FECDD3'],
+          heroStars: 8,
+        },
+      };
+
+      const state = {
+        baseKey: 'obsidiana',
+        nebulaKey: 'gelo',
+        scrimPercent: 40,
+        brightnessPercent: 100,
+        usingCustomPhoto: false,
+        photoObjectUrl: null,
+      };
+
+      /* =======================================================================
+         2. CLIPBOARD SEGURO (EXEC COMMAND) E SISTEMA DE TOASTS
+         ======================================================================= */
+      function copyToClipboard(text) {
+        try {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.left = '-9999px';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          area.setSelectionRange(0, area.value.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(area);
+          return ok;
+        } catch (err) {
+          console.error('Falha ao copiar:', err);
+          return false;
+        }
+      }
+
+      function showToast(title, detail, dotColor) {
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+
+        const el = document.createElement('div');
+        el.className =
+          'pointer-events-auto rounded-xl px-3.5 py-2.5 border shadow-2xl backdrop-blur-xl transition-all duration-300 translate-y-2 opacity-0';
+        el.style.backgroundColor = 'rgba(var(--elevated-rgb), 0.94)';
+        el.style.borderColor = dotColor || 'var(--accent-primary)';
+
+        el.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <span class="mt-1 w-2 h-2 rounded-full shrink-0" style="background-color: ${dotColor || 'var(--accent-primary)'};"></span>
+            <div class="min-w-0">
+              <p class="font-mono text-xs font-bold text-[#F5F5FA] truncate">${title}</p>
+              ${detail ? `<p class="text-[11px] text-[#A6A8BA] mt-0.5 leading-snug">${detail}</p>` : ''}
+            </div>
+          </div>
+        `;
+
+        stack.appendChild(el);
+        requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+
+        setTimeout(() => {
+          el.classList.add('translate-y-2', 'opacity-0');
+          setTimeout(() => {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 300);
+        }, 2500);
+      }
+
+      /* =======================================================================
+         3. MOTOR CANVAS DE ALTA PERFORMANCE (OFFSCREEN NEBULA + ESTRELAS 60FPS)
+         ======================================================================= */
+      const NebulaEngine = (function () {
+        const canvas = document.getElementById('nebulaCanvas');
+        const ctx = canvas ? canvas.getContext('2d') : null;
+
+        const offCurr = document.createElement('canvas');
+        const offPrev = document.createElement('canvas');
+        const ctxCurr = offCurr.getContext('2d');
+        const ctxPrev = offPrev.getContext('2d');
+
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let fadeProgress = 1;
+        let time = 0;
+        let stars = [];
+        let mouseX = 0.5;
+        let mouseY = 0.5;
+        let smoothX = 0.5;
+        let smoothY = 0.5;
+
+        function mulberry32(seed) {
+          let a = seed;
+          return function () {
+            let t = (a += 0x6d2b79f5);
+            t = Math.imul(t ^ (t >>> 15), t | 1);
+            t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+
+        function paintBlob(c, x, y, rx, ry, rot, rgbaInner, rgbaMid, rgbaOuter) {
+          c.save();
+          c.translate(x, y);
+          c.rotate(rot);
+          c.scale(1, ry / Math.max(1, rx));
+          const g = c.createRadialGradient(0, 0, 0, 0, 0, rx);
+          g.addColorStop(0, rgbaInner);
+          g.addColorStop(0.42, rgbaMid);
+          g.addColorStop(1, rgbaOuter || 'rgba(0,0,0,0)');
+          c.fillStyle = g;
+          c.beginPath();
+          c.arc(0, 0, rx, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
+
+        function drawButterfly(c, w, h) {
+          const rand = mulberry32(6302);
+          const cx = w * 0.58;
+          const cy = h * 0.44;
+          const dim = Math.max(w, h);
+          const axisAngle = -Math.PI * 0.30;
+
+          c.save();
+          c.globalCompositeOperation = 'screen';
+
+          [-1, 1].forEach((dir) => {
+            for (let i = 0; i < 16; i++) {
+              const dist = dim * (0.12 + rand() * 0.30) * dir;
+              const spread = (rand() - 0.5) * dim * (0.14 + Math.abs(dist) / dim * 0.55);
+              const px = cx + Math.cos(axisAngle) * dist - Math.sin(axisAngle) * spread;
+              const py = cy + Math.sin(axisAngle) * dist + Math.cos(axisAngle) * spread;
+              const rx = dim * (0.08 + rand() * 0.14);
+              const ry = rx * (0.35 + rand() * 0.45);
+              paintBlob(
+                c, px, py, rx, ry, axisAngle + (rand() - 0.5) * 0.6,
+                'rgba(249, 115, 22, 0.24)',
+                'rgba(180, 52, 14, 0.10)',
+                'rgba(0,0,0,0)'
+              );
+            }
+
+            for (let i = 0; i < 12; i++) {
+              const dist = dim * (0.06 + rand() * 0.21) * dir;
+              const spread = (rand() - 0.5) * dim * (0.08 + Math.abs(dist) / dim * 0.35);
+              const px = cx + Math.cos(axisAngle) * dist - Math.sin(axisAngle) * spread;
+              const py = cy + Math.sin(axisAngle) * dist + Math.cos(axisAngle) * spread;
+              const rx = dim * (0.06 + rand() * 0.10);
+              const ry = rx * 0.48;
+              paintBlob(
+                c, px, py, rx, ry, axisAngle + (rand() - 0.5) * 0.35,
+                'rgba(232, 121, 249, 0.28)',
+                'rgba(168, 85, 247, 0.11)',
+                'rgba(0,0,0,0)'
+              );
+            }
+
+            for (let i = 0; i < 5; i++) {
+              const dist = dim * (0.09 + rand() * 0.15) * dir;
+              const spread = (rand() - 0.5) * dim * 0.12;
+              const px = cx + Math.cos(axisAngle) * dist - Math.sin(axisAngle) * spread;
+              const py = cy + Math.sin(axisAngle) * dist + Math.cos(axisAngle) * spread;
+              paintBlob(
+                c, px, py, dim * 0.08, dim * 0.04, axisAngle,
+                'rgba(45, 212, 191, 0.22)',
+                'rgba(20, 184, 166, 0.07)',
+                'rgba(0,0,0,0)'
+              );
+            }
+          });
+
+          paintBlob(c, cx, cy, dim * 0.11, dim * 0.065, axisAngle, 'rgba(255, 245, 255, 0.72)', 'rgba(232, 121, 249, 0.25)', 'rgba(0,0,0,0)');
+          c.restore();
+
+          paintBlob(c, cx, cy, dim * 0.085, dim * 0.018, axisAngle + Math.PI / 2, 'rgba(0, 0, 0, 0.85)', 'rgba(0, 0, 0, 0.35)', 'rgba(0,0,0,0)');
+        }
+
+        function drawEmeraldEmber(c, w, h) {
+          const rand = mulberry32(4207);
+          const cx = w * 0.54;
+          const cy = h * 0.46;
+          const dim = Math.max(w, h);
+
+          c.save();
+          c.globalCompositeOperation = 'screen';
+
+          for (let i = 0; i < 24; i++) {
+            const angle = -Math.PI * 0.95 + (i / 23) * Math.PI * 1.75;
+            const rDist = dim * (0.20 + rand() * 0.13);
+            const px = cx + Math.cos(angle) * rDist * 1.15;
+            const py = cy + Math.sin(angle) * rDist * 0.88;
+            const rx = dim * (0.10 + rand() * 0.13);
+            const ry = rx * (0.55 + rand() * 0.45);
+            const isOlive = rand() > 0.45;
+            paintBlob(
+              c, px, py, rx, ry, angle + 0.5,
+              isOlive ? 'rgba(132, 204, 22, 0.20)' : 'rgba(16, 185, 129, 0.26)',
+              isOlive ? 'rgba(77, 124, 15, 0.09)' : 'rgba(6, 95, 70, 0.10)',
+              'rgba(0,0,0,0)'
+            );
+          }
+
+          for (let i = 0; i < 10; i++) {
+            const angle = rand() * Math.PI * 2;
+            const rDist = dim * (0.14 + rand() * 0.09);
+            const px = cx + Math.cos(angle) * rDist;
+            const py = cy + Math.sin(angle) * rDist * 0.85;
+            paintBlob(
+              c, px, py, dim * 0.09, dim * 0.05, angle,
+              'rgba(52, 211, 153, 0.22)',
+              'rgba(16, 185, 129, 0.07)',
+              'rgba(0,0,0,0)'
+            );
+          }
+
+          paintBlob(c, cx - dim * 0.03, cy + dim * 0.02, dim * 0.19, dim * 0.26, 0.22, 'rgba(239, 68, 68, 0.44)', 'rgba(153, 27, 27, 0.18)', 'rgba(0,0,0,0)');
+          paintBlob(c, cx - dim * 0.05, cy - dim * 0.04, dim * 0.13, dim * 0.15, -0.15, 'rgba(249, 115, 22, 0.46)', 'rgba(220, 38, 38, 0.16)', 'rgba(0,0,0,0)');
+          paintBlob(c, cx - dim * 0.08, cy - dim * 0.07, dim * 0.08, dim * 0.07, 0.1, 'rgba(254, 215, 170, 0.36)', 'rgba(251, 113, 133, 0.12)', 'rgba(0,0,0,0)');
+          c.restore();
+
+          paintBlob(c, cx + dim * 0.17, cy + dim * 0.02, dim * 0.15, dim * 0.13, 0.2, 'rgba(0, 0, 0, 0.72)', 'rgba(0, 0, 0, 0.28)', 'rgba(0,0,0,0)');
+        }
+
+        function drawCobaltSolar(c, w, h) {
+          const rand = mulberry32(8812);
+          const dim = Math.max(w, h);
+
+          c.save();
+          c.globalCompositeOperation = 'screen';
+
+          const cobaltZones = [
+            { x: 0.25, y: 0.32, rx: 0.38, ry: 0.26, rot: -0.2, a: 0.38 },
+            { x: 0.74, y: 0.28, rx: 0.34, ry: 0.24, rot: 0.45, a: 0.36 },
+            { x: 0.62, y: 0.68, rx: 0.36, ry: 0.25, rot: -0.4, a: 0.34 },
+            { x: 0.18, y: 0.76, rx: 0.32, ry: 0.20, rot: 0.15, a: 0.28 },
+            { x: 0.48, y: 0.45, rx: 0.42, ry: 0.30, rot: 0.1, a: 0.26 },
+          ];
+          cobaltZones.forEach((z) => {
+            paintBlob(
+              c, z.x * w, z.y * h, z.rx * dim, z.ry * dim, z.rot,
+              `rgba(37, 99, 235, ${z.a})`,
+              `rgba(30, 58, 138, ${z.a * 0.42})`,
+              'rgba(0,0,0,0)'
+            );
+          });
+
+          for (let i = 0; i < 14; i++) {
+            const px = w * (0.12 + rand() * 0.78);
+            const py = h * (0.12 + rand() * 0.76);
+            paintBlob(
+              c, px, py, dim * (0.09 + rand() * 0.12), dim * (0.05 + rand() * 0.08),
+              (rand() - 0.5) * 1.4,
+              'rgba(96, 165, 250, 0.22)',
+              'rgba(59, 130, 246, 0.08)',
+              'rgba(0,0,0,0)'
+            );
+          }
+
+          const gx = w * 0.40;
+          const gy = h * 0.43;
+          paintBlob(c, gx + dim * 0.04, gy - dim * 0.02, dim * 0.22, dim * 0.16, -0.25, 'rgba(244, 114, 182, 0.36)', 'rgba(192, 132, 252, 0.12)', 'rgba(0,0,0,0)');
+          paintBlob(c, gx, gy, dim * 0.15, dim * 0.12, 0.2, 'rgba(251, 191, 36, 0.50)', 'rgba(245, 158, 11, 0.18)', 'rgba(0,0,0,0)');
+          paintBlob(c, gx - dim * 0.01, gy + dim * 0.01, dim * 0.075, dim * 0.06, 0, 'rgba(255, 251, 235, 0.62)', 'rgba(253, 224, 71, 0.22)', 'rgba(0,0,0,0)');
+          c.restore();
+
+          paintBlob(c, w * 0.82, h * 0.78, dim * 0.22, dim * 0.18, 0.2, 'rgba(0, 0, 0, 0.75)', 'rgba(0, 0, 0, 0.30)', 'rgba(0,0,0,0)');
+        }
+
+        function drawEdgeOnGalaxy(c, w, h) {
+          const cx = w * 0.56;
+          const cy = h * 0.45;
+          const dim = Math.max(w, h);
+          const angle = -Math.PI * 0.23;
+
+          c.save();
+          c.globalCompositeOperation = 'screen';
+
+          paintBlob(c, cx, cy, dim * 0.44, dim * 0.095, angle, 'rgba(59, 130, 246, 0.28)', 'rgba(30, 64, 175, 0.11)', 'rgba(0,0,0,0)');
+          paintBlob(c, cx, cy, dim * 0.38, dim * 0.042, angle, 'rgba(147, 197, 253, 0.36)', 'rgba(96, 165, 250, 0.12)', 'rgba(0,0,0,0)');
+
+          paintBlob(c, cx, cy, dim * 0.15, dim * 0.052, angle, 'rgba(253, 230, 138, 0.55)', 'rgba(147, 197, 253, 0.18)', 'rgba(0,0,0,0)');
+          paintBlob(c, cx, cy, dim * 0.075, dim * 0.028, angle, 'rgba(255, 252, 240, 0.85)', 'rgba(254, 240, 138, 0.28)', 'rgba(0,0,0,0)');
+          c.restore();
+
+          c.save();
+          c.translate(cx, cy);
+          c.rotate(angle);
+          const dustLen = dim * 0.38;
+          const dustGrad = c.createLinearGradient(-dustLen, 0, dustLen, 0);
+          dustGrad.addColorStop(0, 'rgba(5, 3, 4, 0)');
+          dustGrad.addColorStop(0.18, 'rgba(12, 7, 6, 0.78)');
+          dustGrad.addColorStop(0.5, 'rgba(18, 10, 8, 0.92)');
+          dustGrad.addColorStop(0.82, 'rgba(12, 7, 6, 0.78)');
+          dustGrad.addColorStop(1, 'rgba(5, 3, 4, 0)');
+
+          c.fillStyle = dustGrad;
+          c.beginPath();
+          c.ellipse(0, 2, dustLen, Math.max(5, dim * 0.011), 0, 0, Math.PI * 2);
+          c.fill();
+
+          c.strokeStyle = 'rgba(217, 119, 6, 0.16)';
+          c.lineWidth = 2;
+          c.beginPath();
+          c.moveTo(-dustLen * 0.75, 4);
+          c.quadraticCurveTo(0, 1, dustLen * 0.75, 4);
+          c.stroke();
+          c.restore();
+        }
+
+        function drawIceAmber(c, w, h) {
+          const rand = mulberry32(5585);
+          const dim = Math.max(w, h);
+
+          c.save();
+          c.globalCompositeOperation = 'screen';
+
+          paintBlob(c, w * 0.30, h * 0.36, dim * 0.22, dim * 0.28, -0.18, 'rgba(165, 243, 252, 0.44)', 'rgba(103, 232, 249, 0.16)', 'rgba(0,0,0,0)');
+          paintBlob(c, w * 0.24, h * 0.62, dim * 0.18, dim * 0.16, 0.22, 'rgba(103, 232, 249, 0.38)', 'rgba(34, 211, 238, 0.12)', 'rgba(0,0,0,0)');
+          paintBlob(c, w * 0.74, h * 0.46, dim * 0.20, dim * 0.24, 0.35, 'rgba(186, 230, 253, 0.30)', 'rgba(253, 164, 175, 0.10)', 'rgba(0,0,0,0)');
+
+          for (let i = 0; i < 8; i++) {
+            paintBlob(
+              c, w * (0.2 + rand() * 0.65), h * (0.15 + rand() * 0.7),
+              dim * (0.09 + rand() * 0.10), dim * (0.07 + rand() * 0.08),
+              rand() * Math.PI,
+              'rgba(253, 164, 175, 0.16)',
+              'rgba(190, 120, 130, 0.06)',
+              'rgba(0,0,0,0)'
+            );
+          }
+
+          const amberRims = [
+            { x: 0.22, y: 0.74, rx: 0.18, ry: 0.08, rot: 0.42 },
+            { x: 0.80, y: 0.30, rx: 0.16, ry: 0.09, rot: -0.52 },
+            { x: 0.16, y: 0.22, rx: 0.15, ry: 0.09, rot: -0.30 },
+            { x: 0.56, y: 0.24, rx: 0.14, ry: 0.08, rot: 0.25 },
+          ];
+          amberRims.forEach((r) => {
+            paintBlob(
+              c, r.x * w, r.y * h, r.rx * dim, r.ry * dim, r.rot,
+              'rgba(245, 158, 11, 0.42)',
+              'rgba(180, 83, 9, 0.14)',
+              'rgba(0,0,0,0)'
+            );
+          });
+          c.restore();
+
+          paintBlob(c, w * 0.54, h * 0.60, dim * 0.22, dim * 0.28, 0.22, 'rgba(8, 6, 6, 0.88)', 'rgba(18, 12, 10, 0.50)', 'rgba(0,0,0,0)');
+          paintBlob(c, w * 0.45, h * 0.46, dim * 0.14, dim * 0.20, -0.15, 'rgba(6, 5, 6, 0.82)', 'rgba(14, 10, 9, 0.38)', 'rgba(0,0,0,0)');
+        }
+
+        function renderOffscreen(nebulaKey, animateFade) {
+          if (!width || !height) return;
+
+          if (animateFade && offCurr.width > 0 && offCurr.height > 0) {
+            offPrev.width = offCurr.width;
+            offPrev.height = offCurr.height;
+            ctxPrev.clearRect(0, 0, offPrev.width, offPrev.height);
+            ctxPrev.drawImage(offCurr, 0, 0);
+            fadeProgress = 0;
+          } else {
+            fadeProgress = 1;
+          }
+
+          offCurr.width = width;
+          offCurr.height = height;
+          ctxCurr.clearRect(0, 0, width, height);
+
+          if (nebulaKey === 'borboleta') drawButterfly(ctxCurr, width, height);
+          else if (nebulaKey === 'esmeralda') drawEmeraldEmber(ctxCurr, width, height);
+          else if (nebulaKey === 'cobalto') drawCobaltSolar(ctxCurr, width, height);
+          else if (nebulaKey === 'galaxia') drawEdgeOnGalaxy(ctxCurr, width, height);
+          else if (nebulaKey === 'gelo') drawIceAmber(ctxCurr, width, height);
+        }
+
+        function buildStars(nebulaKey) {
+          const cfg = NEBULAS[nebulaKey] || NEBULAS.borboleta;
+          const isMobile = width < 768;
+          const total = isMobile ? 140 : 260;
+          stars = [];
+
+          for (let i = 0; i < total; i++) {
+            const isHero = i < (isMobile ? Math.min(4, cfg.heroStars) : cfg.heroStars);
+            const color = cfg.starColors[i % cfg.starColors.length];
+            stars.push({
+              x: Math.random(),
+              y: Math.random(),
+              z: 0.18 + Math.random() * 0.82,
+              r: isHero ? 1.4 + Math.random() * 1.1 : 0.35 + Math.random() * 0.95,
+              baseAlpha: isHero ? 0.92 : 0.22 + Math.random() * 0.65,
+              speed: 0.6 + Math.random() * 1.8,
+              phase: Math.random() * Math.PI * 2,
+              color,
+              isHero,
+            });
+          }
+        }
+
+        function drawCrossStar(x, y, r, alpha, color) {
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          const len = r * 11;
+
+          const halo = ctx.createRadialGradient(x, y, 0, x, y, r * 6);
+          halo.addColorStop(0, color);
+          halo.addColorStop(0.35, 'rgba(255,255,255,0.22)');
+          halo.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(x, y, r * 6, 0, Math.PI * 2);
+          ctx.fill();
+
+          const drawSpike = (horizontal) => {
+            const g = horizontal
+              ? ctx.createLinearGradient(x - len, y, x + len, y)
+              : ctx.createLinearGradient(x, y - len, x, y + len);
+            g.addColorStop(0, 'rgba(255,255,255,0)');
+            g.addColorStop(0.5, color);
+            g.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = g;
+            if (horizontal) ctx.fillRect(x - len, y - 0.6, len * 2, 1.2);
+            else ctx.fillRect(x - 0.6, y - len, 1.2, len * 2);
+          };
+
+          drawSpike(true);
+          drawSpike(false);
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(x, y, r * 0.85, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function resize() {
+          if (!canvas || !ctx) return;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          canvas.style.width = width + 'px';
+          canvas.style.height = height + 'px';
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          renderOffscreen(state.nebulaKey, false);
+          buildStars(state.nebulaKey);
+        }
+
+        function animate() {
+          if (!ctx) return;
+
+          if (!state.usingCustomPhoto) {
+            time += 0.006;
+            smoothX += (mouseX - smoothX) * 0.03;
+            smoothY += (mouseY - smoothY) * 0.03;
+
+            const px = (smoothX - 0.5) * 20;
+            const py = (smoothY - 0.5) * 14;
+            const base = BASES[state.baseKey];
+            const brightness = state.brightnessPercent / 100;
+
+            ctx.fillStyle = base.void;
+            ctx.fillRect(0, 0, width, height);
+
+            const driftX = Math.sin(time * 0.4) * 12 + px * 0.55;
+            const driftY = Math.cos(time * 0.32) * 9 + py * 0.55;
+            const scalePulse = 1.03 + Math.sin(time * 0.25) * 0.012;
+
+            if (fadeProgress < 1) {
+              fadeProgress = Math.min(1, fadeProgress + 0.032);
+            }
+
+            const drawLayer = (img, alpha) => {
+              if (alpha <= 0.005 || !img.width) return;
+              ctx.save();
+              ctx.globalAlpha = Math.min(1, alpha * brightness);
+              ctx.translate(width / 2 + driftX, height / 2 + driftY);
+              ctx.scale(scalePulse, scalePulse);
+              ctx.drawImage(img, -width / 2, -height / 2, width, height);
+              ctx.restore();
+            };
+
+            if (fadeProgress < 1) {
+              drawLayer(offPrev, 1 - fadeProgress);
+            }
+            drawLayer(offCurr, fadeProgress);
+
+            const starGain = 0.45 + brightness * 0.55;
+            for (let i = 0; i < stars.length; i++) {
+              const s = stars[i];
+              const tw = 0.72 + 0.28 * Math.sin(time * s.speed * 2.2 + s.phase);
+              const alpha = Math.min(1, s.baseAlpha * tw * starGain);
+              const sx = ((s.x * width + px * s.z) % width + width) % width;
+              const sy = ((s.y * height + py * s.z) % height + height) % height;
+
+              if (s.isHero) {
+                drawCrossStar(sx, sy, s.r, alpha, s.color);
+              } else {
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = s.color;
+                ctx.beginPath();
+                ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+            ctx.globalAlpha = 1;
+          }
+
+          requestAnimationFrame(animate);
+        }
+
+        function switchNebula(nebulaKey) {
+          renderOffscreen(nebulaKey, true);
+          buildStars(nebulaKey);
+        }
+
+        function init() {
+          if (!canvas || !ctx) return;
+          resize();
+          window.addEventListener('resize', resize);
+          window.addEventListener(
+            'mousemove',
+            (e) => {
+              mouseX = e.clientX / (window.innerWidth || 1);
+              mouseY = e.clientY / (window.innerHeight || 1);
+            },
+            { passive: true }
+          );
+          animate();
+        }
+
+        return { init, switchNebula };
+      })();
+
+      /* =======================================================================
+         4. APLICAÇÃO DE TEMA (3 BASES x 5 NEBULOSAS) E ATUALIZAÇÃO DA UI
+         ======================================================================= */
+      function updateSwatchStrip() {
+        const strip = document.getElementById('swatchStrip');
+        if (!strip) return;
+
+        const b = BASES[state.baseKey];
+        const n = NEBULAS[state.nebulaKey];
+
+        const swatches = [
+          { hex: b.void, label: 'Void' },
+          { hex: b.deep, label: 'Deep' },
+          { hex: b.surface, label: 'Surface' },
+          { hex: b.elevated, label: 'Elevated' },
+          { hex: b.tint, label: 'Tint' },
+          { hex: n.primary, label: 'Acento 1', accent: true },
+          { hex: n.secondary, label: 'Acento 2', accent: true },
+        ];
+
+        strip.innerHTML = '';
+        swatches.forEach((sw) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.title = `Copiar ${sw.hex} (${sw.label})`;
+          btn.className =
+            'flex items-center gap-1.5 px-2 py-1 rounded-lg bg-black/45 border border-white/10 hover:border-white/40 transition-colors shrink-0 font-mono text-[10px] sm:text-[11px] text-[#E2E4F0]';
+          if (sw.accent) {
+            btn.style.borderColor = sw.hex + '70';
+          }
+          btn.innerHTML = `
+            <span class="w-3 h-3 rounded-sm border border-white/25 shrink-0" style="background-color: ${sw.hex};"></span>
+            <span>${sw.hex}</span>
+          `;
+          btn.addEventListener('click', () => {
+            if (copyToClipboard(sw.hex)) {
+              showToast(`HEX ${sw.hex} copiado`, `${sw.label} — ${b.name} × ${n.name}`, sw.hex);
+            }
+          });
+          strip.appendChild(btn);
+        });
+      }
+
+      function syncComboIndicators() {
+        const b = BASES[state.baseKey];
+        const n = NEBULAS[state.nebulaKey];
+
+        const comboBadge = document.getElementById('activeComboBadge');
+        if (comboBadge) comboBadge.textContent = `${b.name} × ${n.name}`;
+
+        const codeBase = document.getElementById('codeBaseToken');
+        const codeNebula = document.getElementById('codeNebulaToken');
+        if (codeBase) codeBase.textContent = `'${b.id}'`;
+        if (codeNebula) codeNebula.textContent = `'${n.id}'`;
+
+        document.querySelectorAll('.base-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-base') === state.baseKey;
+          if (active) {
+            btn.style.backgroundColor = 'rgba(255, 255, 255, 0.09)';
+            btn.style.borderColor = n.primary;
+            btn.style.color = '#F5F5FA';
+            btn.style.boxShadow = `0 0 16px -6px rgba(${n.primaryRgb}, 0.6)`;
+          } else {
+            btn.style.backgroundColor = 'rgba(255, 255, 255, 0.02)';
+            btn.style.borderColor = 'rgba(255, 255, 255, 0.09)';
+            btn.style.color = '#A6A8BA';
+            btn.style.boxShadow = 'none';
+          }
+        });
+
+        document.querySelectorAll('.nebula-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-nebula') === state.nebulaKey;
+          if (active) {
+            btn.style.backgroundColor = `rgba(${n.primaryRgb}, 0.14)`;
+            btn.style.borderColor = n.primary;
+            btn.style.color = '#F5F5FA';
+            btn.style.boxShadow = `0 0 18px -6px rgba(${n.primaryRgb}, 0.65)`;
+          } else {
+            btn.style.backgroundColor = 'rgba(255, 255, 255, 0.03)';
+            btn.style.borderColor = 'rgba(255, 255, 255, 0.10)';
+            btn.style.color = '#A6A8BA';
+            btn.style.boxShadow = 'none';
+          }
+        });
+
+        updateSwatchStrip();
+      }
+
+      function applyBase(baseKey, silent = false) {
+        const b = BASES[baseKey];
+        if (!b) return;
+        state.baseKey = baseKey;
+
+        const root = document.documentElement;
+        root.style.setProperty('--bg-void', b.void);
+        root.style.setProperty('--bg-deep', b.deep);
+        root.style.setProperty('--bg-surface', b.surface);
+        root.style.setProperty('--bg-elevated', b.elevated);
+        root.style.setProperty('--bg-tint', b.tint);
+        root.style.setProperty('--scrim-rgb', b.scrimRgb);
+        root.style.setProperty('--deep-rgb', b.deepRgb);
+        root.style.setProperty('--surface-rgb', b.surfaceRgb);
+        root.style.setProperty('--elevated-rgb', b.elevatedRgb);
+        root.style.setProperty('--tint-rgb', b.tintRgb);
+
+        syncComboIndicators();
+        if (!silent) {
+          showToast(`Base: ${b.name}`, `Void ${b.void} → Tint ${b.tint}`, b.tint);
+        }
+      }
+
+      function applyNebula(nebulaKey, silent = false) {
+        const n = NEBULAS[nebulaKey];
+        if (!n) return;
+        state.nebulaKey = nebulaKey;
+
+        const root = document.documentElement;
+        root.style.setProperty('--accent-primary', n.primary);
+        root.style.setProperty('--accent-primary-rgb', n.primaryRgb);
+        root.style.setProperty('--accent-secondary', n.secondary);
+        root.style.setProperty('--accent-secondary-rgb', n.secondaryRgb);
+        root.style.setProperty('--accent-tertiary', n.tertiary);
+        root.style.setProperty('--accent-tertiary-rgb', n.tertiaryRgb);
+        root.style.setProperty('--accent-glow', `rgba(${n.primaryRgb}, 0.34)`);
+        root.style.setProperty('--border-accent', `rgba(${n.primaryRgb}, 0.45)`);
+
+        NebulaEngine.switchNebula(nebulaKey);
+        syncComboIndicators();
+
+        if (!silent) {
+          showToast(`Nebulosa: ${n.name}`, `Acentos ${n.primary} & ${n.secondary}`, n.primary);
+        }
+      }
+
+      function setScrimPercent(val) {
+        const num = Math.max(40, Math.min(96, Number(val) || 40));
+        state.scrimPercent = num;
+        document.documentElement.style.setProperty('--scrim-strength', (num / 100).toFixed(2));
+        const lbl = document.getElementById('scrimPctLabel');
+        if (lbl) lbl.textContent = `${num}%`;
+      }
+
+      function setBrightnessPercent(val) {
+        const num = Math.max(40, Math.min(100, Number(val) || 100));
+        state.brightnessPercent = num;
+        document.documentElement.style.setProperty('--nebula-brightness', (num / 100).toFixed(2));
+        const lbl = document.getElementById('nebulaPctLabel');
+        if (lbl) lbl.textContent = `${num}%`;
+      }
+
+      /* =======================================================================
+         5. IMAGEM DE FUNDO FIXA DO DEPLOY (assets/bg-nebula.jpg)
+         ======================================================================= */
+      function initStaticBackgroundPhoto() {
+        const imgEl = document.getElementById('customPhotoLayer');
+        if (!imgEl) return;
+        state.usingCustomPhoto = true;
+        imgEl.addEventListener('error', () => {
+          imgEl.classList.add('hidden');
+          state.usingCustomPhoto = false;
+        });
+      }
+
+      /* =======================================================================
+         6. INICIALIZAÇÃO DE EVENTOS
+         ======================================================================= */
+      window.addEventListener('DOMContentLoaded', () => {
+        initStaticBackgroundPhoto();
+        NebulaEngine.init();
+        applyBase('obsidiana', true);
+        applyNebula('gelo', true);
+        setScrimPercent(40);
+        setBrightnessPercent(100);
+
+        document.querySelectorAll('.base-btn').forEach((btn) => {
+          btn.addEventListener('click', () => applyBase(btn.getAttribute('data-base')));
+        });
+
+        document.querySelectorAll('.nebula-btn').forEach((btn) => {
+          btn.addEventListener('click', () => applyNebula(btn.getAttribute('data-nebula')));
+        });
+
+        const scrimRange = document.getElementById('scrimRange');
+        if (scrimRange) {
+          scrimRange.addEventListener('input', (e) => setScrimPercent(e.target.value));
+        }
+
+        const nebulaRange = document.getElementById('nebulaRange');
+        if (nebulaRange) {
+          nebulaRange.addEventListener('input', (e) => setBrightnessPercent(e.target.value));
+        }
+
+        const themeMenuToggle = document.getElementById('themeMenuToggle');
+        const themeStudioDropdown = document.getElementById('themeStudioDropdown');
+        const closeThemeMenuBtn = document.getElementById('closeThemeMenuBtn');
+        const themeToggleChevron = document.getElementById('themeToggleChevron');
+
+        function setThemeMenuOpen(open) {
+          if (!themeMenuToggle || !themeStudioDropdown) return;
+          themeStudioDropdown.classList.toggle('hidden', !open);
+          themeMenuToggle.setAttribute('aria-expanded', String(open));
+          if (themeToggleChevron) {
+            themeToggleChevron.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+          }
+        }
+
+        if (themeMenuToggle && themeStudioDropdown) {
+          themeMenuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = !themeStudioDropdown.classList.contains('hidden');
+            setThemeMenuOpen(!isOpen);
+          });
+        }
+
+        if (closeThemeMenuBtn) {
+          closeThemeMenuBtn.addEventListener('click', () => setThemeMenuOpen(false));
+        }
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') setThemeMenuOpen(false);
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!themeStudioDropdown || themeStudioDropdown.classList.contains('hidden')) return;
+          if (!themeStudioDropdown.contains(e.target) && !themeMenuToggle?.contains(e.target)) {
+            setThemeMenuOpen(false);
+          }
+        });
+
+        const copyRootCssBtn = document.getElementById('copyRootCssBtn');
+        if (copyRootCssBtn) {
+          copyRootCssBtn.addEventListener('click', () => {
+            const b = BASES[state.baseKey];
+            const n = NEBULAS[state.nebulaKey];
+            const cssOut = `:root {
+  /* 5585 Projects — ${b.name} × ${n.name} */
+  --bg-void: ${b.void};
+  --bg-deep: ${b.deep};
+  --bg-surface: ${b.surface};
+  --bg-elevated: ${b.elevated};
+  --bg-tint: ${b.tint};
+  --scrim-rgb: ${b.scrimRgb};
+
+  /* Tipografia */
+  --text-primary: #F5F5FA;
+  --text-secondary: #A6A8BA;
+
+  /* Acentos da Nebulosa (${n.name}) */
+  --accent-primary: ${n.primary};
+  --accent-secondary: ${n.secondary};
+  --accent-tertiary: ${n.tertiary};
+  --accent-glow: rgba(${n.primaryRgb}, 0.34);
+  --border-accent: rgba(${n.primaryRgb}, 0.45);
+
+  /* Calibração de Fundo */
+  --scrim-strength: ${(state.scrimPercent / 100).toFixed(2)};
+  --nebula-brightness: ${(state.brightnessPercent / 100).toFixed(2)};
+}`;
+            if (copyToClipboard(cssOut)) {
+              showToast('CSS :root copiado!', `${b.name} × ${n.name} (Véu ${state.scrimPercent}%)`, n.primary);
+            }
+          });
+        }
+
+        const mobileToggle = document.getElementById('mobileMenuToggle');
+        const mobileDrawer = document.getElementById('mobileNavDrawer');
+        if (mobileToggle && mobileDrawer) {
+          mobileToggle.addEventListener('click', () => {
+            const open = !mobileDrawer.classList.contains('hidden');
+            mobileDrawer.classList.toggle('hidden');
+            mobileToggle.setAttribute('aria-expanded', String(!open));
+          });
+          document.querySelectorAll('.mobile-link').forEach((link) => {
+            link.addEventListener('click', () => {
+              mobileDrawer.classList.add('hidden');
+              mobileToggle.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+
+        const copyCodeBtn = document.getElementById('copyCodeSnippetBtn');
+        if (copyCodeBtn) {
+          copyCodeBtn.addEventListener('click', () => {
+            const codeEl = document.getElementById('coreCodeBlock');
+            const n = NEBULAS[state.nebulaKey];
+            if (codeEl && copyToClipboard(codeEl.innerText)) {
+              showToast('Código 5585-core.ts copiado!', 'Pronto para colar no seu editor.', n.primary);
+            }
+          });
+        }
+
+        ['demoPrimaryBtn', 'demoSecondaryBtn', 'demoGhostBtn'].forEach((id) => {
+          const btn = document.getElementById(id);
+          if (btn) {
+            btn.addEventListener('click', () => {
+              const n = NEBULAS[state.nebulaKey];
+              showToast(`Botão "${btn.textContent.trim()}" testado`, `Contraste validado sobre ${BASES[state.baseKey].name}.`, n.primary);
+            });
+          }
+        });
+
+        const contrastForm = document.getElementById('contrastTestForm');
+        if (contrastForm) {
+          contrastForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const n = NEBULAS[state.nebulaKey];
+            const scope = document.getElementById('testScopeSelect')?.value || 'saas';
+            showToast('Formulário validado!', `Escopo selecionado: ${scope.toUpperCase()}`, n.primary);
+          });
+        }
+
+        const ctaContactBtn = document.getElementById('ctaContactBtn');
+        if (ctaContactBtn) {
+          ctaContactBtn.addEventListener('click', () => {
+            const n = NEBULAS[state.nebulaKey];
+            showToast('Canal técnico aberto', 'Envie os detalhes do seu sistema para a equipe 5585.', n.primary);
+          });
+        }
+
+        const ctaCopyEmailBtn = document.getElementById('ctaCopyEmailBtn');
+        if (ctaCopyEmailBtn) {
+          ctaCopyEmailBtn.addEventListener('click', () => {
+            const n = NEBULAS[state.nebulaKey];
+            if (copyToClipboard('contato@5585projects.com.br')) {
+              showToast('E-mail copiado!', 'contato@5585projects.com.br', n.primary);
+            }
+          });
+        }
+      });
+    })();
   </script>
 </body>
 </html>

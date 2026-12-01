@@ -8,284 +8,7 @@
   <title>Kitchen · 5585 Projects</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <style>
-    :root,
-    [data-theme="light"] {
-      color-scheme: light;
-      --butter: #F6E2A1;
-      --peach: #F5C3A6;
-      --vanilla: #FAF3E3;
-      --caramel: #C89B7B;
-
-      --ink: #382214;
-      --muted: #6E4F3A;
-      --label-ink: #543824;
-      --paper: #FAF3E3;
-      --page-bg:
-        radial-gradient(ellipse at 12% 0%, rgba(246, 226, 161, 0.55), transparent 44rem),
-        radial-gradient(ellipse at 88% 0%, rgba(245, 195, 166, 0.42), transparent 42rem),
-        #FAF3E3;
-      --surface: #FFFDF8;
-      --surface-elevated: #FFF9EE;
-      --surface-muted: #F4E7CE;
-      --subpanel-bg: rgba(246, 226, 161, 0.24);
-      --input-bg: #FFFDF9;
-      --input-readonly: #F3E8D2;
-      --line: #E4CFB1;
-      --input-border: #D7BC96;
-      --table-line: #EFE2CA;
-
-      --accent: #7D4925;
-      --accent-hover: #61371A;
-      --accent-ink: #FAF3E3;
-      --accent-soft: rgba(246, 226, 161, 0.55);
-      --accent-border: #C89B7B;
-
-      --topbar-bg: linear-gradient(135deg, #4A2C1A 0%, #5E3A24 100%);
-      --topbar-border: rgba(246, 226, 161, 0.18);
-      --topbar-text: #FAF3E3;
-      --topbar-muted: #E8D2B5;
-      --brand-mark-bg: linear-gradient(135deg, #F6E2A1 0%, #F5C3A6 100%);
-      --brand-mark-ink: #382214;
-
-      --focus-ring: rgba(200, 155, 123, 0.35);
-      --red: #A8382B;
-      --red-soft: #FCE5DF;
-      --red-border: #EAB9AE;
-
-      --tag-bg: #F2E3C6;
-      --tag-ink: #543824;
-      --tag-green-bg: #F6E2A1;
-      --tag-green-ink: #4A3012;
-      --tag-orange-bg: #F5C3A6;
-      --tag-orange-ink: #572710;
-
-      --note-bg: linear-gradient(135deg, rgba(246, 226, 161, 0.48), rgba(245, 195, 166, 0.34));
-      --note-border: #C89B7B;
-      --note-ink: #4A2C1A;
-      --note-strong: #382214;
-
-      --calc-bg: linear-gradient(135deg, #4A2C1A 0%, #633D26 100%);
-      --calc-text: #FAF3E3;
-      --calc-muted: #F6E2A1;
-
-      --shadow: 0 12px 32px rgba(74, 44, 26, 0.10);
-      --card-shadow: 0 4px 16px rgba(74, 44, 26, 0.05);
-    }
-
-    [data-theme="dark"] {
-      color-scheme: dark;
-      --butter: #F6E2A1;
-      --peach: #F5C3A6;
-      --vanilla: #FAF3E3;
-      --caramel: #C89B7B;
-
-      --ink: #FAF3E3;
-      --muted: #D5BCA3;
-      --label-ink: #EBD8C0;
-      --paper: #1C140F;
-      --page-bg:
-        radial-gradient(ellipse at 14% 0%, rgba(200, 155, 123, 0.16), transparent 44rem),
-        radial-gradient(ellipse at 86% 0%, rgba(246, 226, 161, 0.09), transparent 40rem),
-        #1C140F;
-      --surface: #271C15;
-      --surface-elevated: #31231A;
-      --surface-muted: #211711;
-      --subpanel-bg: rgba(200, 155, 123, 0.11);
-      --input-bg: #1A120D;
-      --input-readonly: #231912;
-      --line: #443124;
-      --input-border: #59402F;
-      --table-line: #38281D;
-
-      --accent: #F6E2A1;
-      --accent-hover: #F5C3A6;
-      --accent-ink: #27180E;
-      --accent-soft: rgba(246, 226, 161, 0.15);
-      --accent-border: #C89B7B;
-
-      --topbar-bg: linear-gradient(135deg, #221710 0%, #2E2017 100%);
-      --topbar-border: rgba(200, 155, 123, 0.24);
-      --topbar-text: #FAF3E3;
-      --topbar-muted: #D5BCA3;
-      --brand-mark-bg: linear-gradient(135deg, #F6E2A1 0%, #F5C3A6 100%);
-      --brand-mark-ink: #27180E;
-
-      --focus-ring: rgba(246, 226, 161, 0.28);
-      --red: #FFB4A8;
-      --red-soft: rgba(185, 74, 69, 0.24);
-      --red-border: rgba(245, 158, 146, 0.40);
-
-      --tag-bg: #38281D;
-      --tag-ink: #FAF3E3;
-      --tag-green-bg: rgba(246, 226, 161, 0.20);
-      --tag-green-ink: #F6E2A1;
-      --tag-orange-bg: rgba(245, 195, 166, 0.22);
-      --tag-orange-ink: #F5C3A6;
-
-      --note-bg: linear-gradient(135deg, rgba(246, 226, 161, 0.13), rgba(245, 195, 166, 0.10));
-      --note-border: #C89B7B;
-      --note-ink: #FAF3E3;
-      --note-strong: #F6E2A1;
-
-      --calc-bg: linear-gradient(135deg, #332319 0%, #463022 100%);
-      --calc-text: #FAF3E3;
-      --calc-muted: #F6E2A1;
-
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-      --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
-    }
-
-    * { box-sizing: border-box; }
-    body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--page-bg); color: var(--ink); font: 400 15px/1.55 "DM Sans", sans-serif; transition: background-color .2s ease, color .2s ease; }
-    button, input, select, textarea { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    a { color: inherit; }
-    [hidden] { display: none !important; }
-    .topbar { position: sticky; z-index: 20; top: 0; display: flex; align-items: center; gap: 20px; min-height: 72px; padding: 0 clamp(16px, 2.5vw, 40px); background: var(--topbar-bg); border-bottom: 1px solid var(--topbar-border); color: var(--topbar-text); box-shadow: 0 4px 18px rgba(38, 22, 12, .18); }
-    .brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; white-space: nowrap; }
-    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: var(--brand-mark-bg); color: var(--brand-mark-ink); font-size: 21px; font-weight: 700; box-shadow: 0 2px 8px rgba(0, 0, 0, .15); }
-    .brand-copy { line-height: 1.08; }
-    .brand-copy strong { display: block; font: 700 17px/1 "Space Grotesk", sans-serif; letter-spacing: -.04em; color: var(--topbar-text); }
-    .brand-copy small { color: var(--butter); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
-    .module-nav { display: flex; align-self: stretch; align-items: center; gap: 4px; min-width: 0; }
-    .module-menu { position: relative; }
-    .module-toggle { display: inline-flex; align-items: center; gap: 7px; height: 42px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--topbar-text); font-weight: 600; cursor: pointer; white-space: nowrap; transition: background .15s ease, color .15s ease; }
-    .module-toggle:hover, .module-toggle[aria-expanded="true"] { background: rgba(246, 226, 161, .16); color: var(--butter); }
-    .module-toggle .chevron { color: var(--peach); font-size: 11px; }
-    .dropdown { position: absolute; top: calc(100% + 10px); left: 0; width: 248px; padding: 8px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow); z-index: 30; }
-    .dropdown button { display: flex; width: 100%; align-items: center; gap: 10px; padding: 11px 12px; border: 0; border-radius: 9px; background: transparent; color: var(--ink); font-weight: 500; text-align: left; cursor: pointer; }
-    .dropdown button:hover, .dropdown button[aria-current="page"] { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
-    .topbar-end { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-left: auto; min-width: 0; }
-    .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid rgba(246, 226, 161, .28); border-radius: 10px; background: rgba(255, 255, 255, .06); color: var(--butter); font-size: 16px; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
-    .theme-toggle:hover { background: rgba(246, 226, 161, .16); border-color: var(--butter); }
-    .user-name { overflow: hidden; max-width: 180px; color: var(--topbar-muted); font-size: 13px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
-    .shelf-link { padding: 9px 13px; border: 1px solid rgba(246, 226, 161, .32); border-radius: 10px; color: var(--topbar-text); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .15s ease, border-color .15s ease; }
-    .shelf-link:hover { background: rgba(246, 226, 161, .14); border-color: var(--butter); }
-    .mobile-nav-label { display: none; }
-    .page { width: min(1760px, calc(100% - clamp(24px, 4vw, 64px))); margin: 0 auto; padding: clamp(22px, 2.5vw, 34px) 0 64px; }
-    .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px; margin: 4px 0 22px; }
-    .eyebrow { margin: 0 0 7px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-    h1, h2, h3, p { margin-top: 0; }
-    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; letter-spacing: -.035em; color: var(--ink); }
-    h1 { margin-bottom: 6px; font-size: clamp(26px, 3.2vw, 36px); line-height: 1.12; }
-    h2 { margin-bottom: 6px; font-size: 20px; }
-    h3 { margin-bottom: 7px; font-size: 16px; }
-    .subheading { margin: 0; color: var(--muted); }
-    .date-chip { padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: var(--card-shadow); }
-    .prototype-note { display: flex; align-items: flex-start; gap: 11px; margin: 0 0 22px; padding: 13px 16px; border: 1px solid var(--note-border); border-radius: 12px; background: var(--note-bg); color: var(--note-ink); font-size: 13px; }
-    .prototype-note strong { color: var(--note-strong); }
-    .notice { margin: 0 0 18px; padding: 12px 15px; border: 1px solid var(--accent-border); border-radius: 11px; background: var(--accent-soft); color: var(--ink); font-weight: 600; }
-    .notice.error { border-color: var(--red-border); background: var(--red-soft); color: var(--red); }
-    .grid { display: grid; gap: 18px; }
-    .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 18px; }
-    .metric, .panel { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--card-shadow); }
-    .metric { padding: 18px 20px; background: linear-gradient(180deg, var(--surface) 0%, var(--surface-elevated) 100%); }
-    .metric-label { margin-bottom: 10px; color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
-    .metric-value { margin: 0; font: 700 28px/1 "Space Grotesk", sans-serif; letter-spacing: -.04em; color: var(--ink); }
-    .metric-foot { margin: 9px 0 0; color: var(--muted); font-size: 12px; }
-    .dashboard-grid { grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); }
-    .panel { padding: clamp(16px, 2vw, 24px); }
-    .panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-    .panel-heading p { margin: 0; color: var(--muted); font-size: 13px; }
-    .stack { display: grid; gap: 12px; }
-    .row-card { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-elevated); }
-    .row-main { min-width: 0; }
-    .row-title { display: block; overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
-    .row-meta { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
-    .tag { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: var(--tag-bg); color: var(--tag-ink); font-size: 11px; font-weight: 700; white-space: nowrap; }
-    .tag.green { background: var(--tag-green-bg); color: var(--tag-green-ink); }
-    .tag.orange { background: var(--tag-orange-bg); color: var(--tag-orange-ink); }
-    .tag.red { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
-    .empty { padding: 26px 12px; color: var(--muted); text-align: center; }
-    .section-grid { grid-template-columns: minmax(360px, 1.05fr) minmax(420px, 1.25fr); align-items: start; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .field { display: grid; gap: 6px; min-width: 0; }
-    .field.full { grid-column: 1 / -1; }
-    .field label { color: var(--label-ink); font-size: 12px; font-weight: 700; }
-    input, select, textarea { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid var(--input-border); border-radius: 9px; outline: none; background: var(--input-bg); color: var(--ink); transition: border-color .15s ease, box-shadow .15s ease; }
-    input::placeholder, textarea::placeholder { color: var(--muted); opacity: .72; }
-    input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; min-height: 16px; padding: 0; margin: 0; accent-color: var(--accent); flex-shrink: 0; }
-    input[readonly] { background: var(--input-readonly); color: var(--muted); cursor: not-allowed; }
-    textarea { min-height: 82px; resize: vertical; }
-    input:focus, select:focus, textarea:focus { border-color: var(--caramel); box-shadow: 0 0 0 3px var(--focus-ring); }
-    input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--red); }
-    .subpanel { grid-column: 1 / -1; margin: 4px 0; padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--subpanel-bg); }
-    .subpanel-title { margin: 0 0 4px; color: var(--ink); font: 700 14px/1.3 "Space Grotesk", sans-serif; }
-    .subpanel-subtitle { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
-    .allergy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin-top: 4px; }
-    .check-pill { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--input-border); border-radius: 9px; background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 600; cursor: pointer; user-select: none; transition: border-color .15s ease, background .15s ease; }
-    .check-pill:hover { border-color: var(--caramel); background: var(--accent-soft); }
-    .tag-list { display: flex; flex-wrap: wrap; gap: 4px; }
-    .btn { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 8px; padding: 9px 16px; border: 1px solid var(--accent); border-radius: 9px; background: var(--accent); color: var(--accent-ink); font-weight: 700; cursor: pointer; transition: background .15s ease, border-color .15s ease, transform .1s ease; }
-    .btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-    .btn.secondary { border-color: var(--input-border); background: var(--surface-elevated); color: var(--ink); }
-    .btn.secondary:hover { background: var(--accent-soft); border-color: var(--caramel); }
-    .btn.danger { border-color: var(--red-border); background: var(--red-soft); color: var(--red); }
-    .btn.small { min-height: 34px; padding: 6px 11px; font-size: 12px; }
-    .form-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
-    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; border-collapse: collapse; text-align: left; }
-    th, td { padding: 12px 10px; border-bottom: 1px solid var(--table-line); vertical-align: middle; }
-    th { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
-    td { font-size: 13px; color: var(--ink); }
-    td strong { font-weight: 700; }
-    .recipe-lines { display: grid; gap: 8px; margin: 10px 0; }
-    .recipe-line { display: grid; grid-template-columns: minmax(0, 1fr) 110px auto; align-items: center; gap: 8px; }
-    .recipe-line button { min-width: 34px; min-height: 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--red); cursor: pointer; }
-    .inline-hint { color: var(--muted); font-size: 11px; }
-    .orders-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
-    .kanban-column { min-height: 190px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-muted); }
-    .kanban-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; font-size: 13px; font-weight: 700; color: var(--ink); }
-    .kanban-column .row-card { margin-bottom: 9px; background: var(--surface); }
-    .tabs-help { margin: 0; color: var(--muted); font-size: 12px; }
-    .calc-result { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding: 16px; border-radius: 12px; background: var(--calc-bg); color: var(--calc-text); }
-    .calc-result span { color: var(--calc-muted); font-size: 13px; }
-    .calc-result strong { font: 700 26px/1 "Space Grotesk", sans-serif; }
-    .segmented { display: flex; gap: 5px; padding: 4px; border-radius: 10px; background: var(--surface-muted); }
-    .segmented button { flex: 1; padding: 8px 7px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); cursor: pointer; }
-    .segmented button.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 5px rgba(0,0,0,.08); }
-    .footer-note { margin: 28px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
-    @media (max-width: 1220px) {
-      .orders-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .section-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 1040px) {
-      .topbar { flex-wrap: wrap; gap: 8px 14px; padding: 10px 18px; }
-      .module-nav { order: 3; width: 100%; min-height: 43px; overflow-x: auto; padding-bottom: 2px; }
-      .module-toggle { padding: 0 10px; }
-      .dropdown { top: calc(100% + 5px); }
-      .page { width: calc(100% - 32px); }
-      .section-grid, .dashboard-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 760px) {
-      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .page { padding-top: 20px; width: calc(100% - 24px); }
-      .user-name { max-width: 120px; }
-    }
-    @media (max-width: 560px) {
-      .topbar { gap: 8px; padding: 10px 12px; }
-      .brand-mark { width: 34px; height: 34px; }
-      .brand-copy strong { font-size: 15px; }
-      .brand-copy small { font-size: 9px; }
-      .topbar-end { gap: 8px; }
-      .theme-toggle { width: 34px; height: 34px; font-size: 14px; }
-      .user-name { max-width: 84px; font-size: 11px; }
-      .shelf-link { padding: 7px 9px; font-size: 11px; }
-      .module-toggle { height: 38px; font-size: 12px; }
-      .module-nav { gap: 2px; }
-      .page { width: calc(100% - 20px); }
-      .page-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
-      .date-chip { align-self: flex-start; }
-      .metrics, .orders-grid, .form-grid { grid-template-columns: 1fr; }
-      .metric { padding: 15px; }
-      .metric-value { font-size: 24px; }
-      .panel { padding: 15px; }
-      .field.full { grid-column: auto; }
-      .allergy-grid { grid-template-columns: 1fr 1fr; }
-      .recipe-line { grid-template-columns: minmax(0, 1fr) 82px auto; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/kitchen.css?v=39">
 </head>
 <body>
   <header class="topbar">
@@ -307,6 +30,10 @@
       <div class="module-menu">
         <button class="module-toggle" type="button" aria-expanded="false" aria-controls="menu-producao">Produção e estoque <span class="chevron">▾</span></button>
         <div class="dropdown" id="menu-producao" hidden>
+          <button type="button" data-page="mrp">🛒 Lista de compras (MRP por Demanda)</button>
+          <button type="button" data-page="purchases">🧾 Compras e Recebimento</button>
+          <button type="button" data-page="labels">🏷️ Etiquetas ANVISA e Fracionamento</button>
+          <button type="button" data-page="movements">🔄 Movimentações de estoque</button>
           <button type="button" data-page="recipes">🧁 Fichas técnicas</button>
           <button type="button" data-page="production">🥣 Ordem de produção</button>
           <button type="button" data-page="losses">⚠️ Perdas e quebras</button>
@@ -356,1611 +83,210 @@
   </main>
 
   <script src="js/session.js"></script>
-  <script>
-    (() => {
-      'use strict';
+  <!-- Templates HTML Separados (Arquitetura Vanilla JS + HTML Templates + Event Delegation) -->
+  <!-- Templates de Componentes Base do Kitchen (Clonados via Vanilla JS) -->
+  <template id="tpl-kitchen-ui-page-heading">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow" data-slot="kicker"></p>
+        <h1 data-slot="title"></h1>
+        <p class="subheading" data-slot="description"></p>
+      </div>
+      <span class="date-chip" data-slot="action" hidden></span>
+    </div>
+  </template>
 
-      const themeToggleBtn = document.getElementById('btn-theme-toggle');
-      const themeIcon = document.getElementById('theme-icon');
-      const metaThemeColor = document.getElementById('meta-theme-color');
-      function applyTheme(theme) {
-        const isDark = theme === 'dark';
-        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-        if (themeIcon) themeIcon.textContent = isDark ? '☀️' : '🌙';
-        if (themeToggleBtn) {
-          themeToggleBtn.setAttribute('aria-pressed', String(isDark));
-          themeToggleBtn.title = isDark ? 'Ativar tema claro (Creme baunilha)' : 'Ativar tema escuro (Cacau torrado)';
-        }
-        if (metaThemeColor) metaThemeColor.setAttribute('content', isDark ? '#221710' : '#4A2C1A');
-      }
-      const initialTheme = localStorage.getItem('theme') ||
-        (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      applyTheme(initialTheme);
-      themeToggleBtn?.addEventListener('click', () => {
-        const nextTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        localStorage.setItem('theme', nextTheme);
-        applyTheme(nextTheme);
-      });
+  <template id="tpl-kitchen-ui-metric">
+    <article class="metric">
+      <div class="metric-label" data-slot="label"></div>
+      <p class="metric-value" data-slot="value"></p>
+      <p class="metric-foot" data-slot="foot"></p>
+    </article>
+  </template>
 
-      const workspace = document.getElementById('workspace');
-      const notice = document.getElementById('notice');
-      const demoMode = new URLSearchParams(window.location.search).get('demo') === '1';
-      const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-      const today = new Date();
-      const makeId = () => globalThis.crypto?.randomUUID?.() || `demo-${Date.now()}-${Math.random().toString(16).slice(2)}`;
-      const makeRequestId = () => {
-        if (!globalThis.crypto?.randomUUID) throw new Error('Este navegador não oferece suporte seguro à identificação de operações. Atualize-o e tente novamente.');
-        return globalThis.crypto.randomUUID();
-      };
-      const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      })[char]);
-      const money = (value) => currency.format(Number(value) || 0);
-      const number = (value, digits = 2) => new Intl.NumberFormat('pt-BR', { maximumFractionDigits: digits }).format(Number(value) || 0);
-      const isoToday = () => new Date().toISOString().slice(0, 10);
-      const friendlyDate = (value) => value ? new Date(`${value}T12:00:00`).toLocaleDateString('pt-BR') : 'Sem data';
-      const monthStart = new Date(today.getFullYear(), today.getMonth(), 1).toISOString().slice(0, 10);
-      const statusLabel = { kitchen: 'Na cozinha', ready: 'Pronto', delivery: 'Saiu para entrega', delivered: 'Entregue' };
-      const statusClass = { kitchen: 'orange', ready: 'green', delivery: 'orange', delivered: 'green' };
-      const movementLabels = {
-        opening: 'Saldo inicial', receipt: 'Recebimento', adjustment_in: 'Ajuste de entrada',
-        adjustment_out: 'Ajuste de saída', production_out: 'Consumo na produção',
-        production_in: 'Produção concluída', loss: 'Perda', sale: 'Venda no PDV'
-      };
-      const COMMON_ALLERGIES = [
-        'Glúten',
-        'Lactose / Leite',
-        'Ovos',
-        'Amendoim',
-        'Castanhas / Nozes',
-        'Soja',
-        'Frutas vermelhas / Morango',
-        'Corantes',
-        'Açúcar (Restrição / Diabetes)'
-      ];
-      const accessLevelLabels = {
-        manager: 'Gestor (administra usuários e operação)',
-        user: 'Usuário (consulta e registra operações)',
-        reader: 'Leitor (somente consulta)'
-      };
-      const dataKeyFor = (user) => `5585:kitchen:prototype:${encodeURIComponent(user.organizationId || user.id || user.email)}`;
+  <template id="tpl-kitchen-ui-panel">
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h2 data-slot="title"></h2>
+          <p data-slot="subtitle"></p>
+        </div>
+        <div data-slot="action"></div>
+      </div>
+      <div data-slot="content"></div>
+    </section>
+  </template>
 
-      function initialData(includeDemos = true) {
-        return {
-          users: includeDemos ? [
-            {
-              id: 'demo-user-kitchen',
-              name: 'Operador de Cozinha (Exemplo)',
-              email: 'cozinha.exemplo@invalid.local',
-              phone: '(11) 90000-0000',
-              jobTitle: 'Confeitaria / Produção',
-              accessLevel: 'user',
-              status: 'Ativo',
-              linkedOwner: 'Titular da conta'
-            }
-          ] : [],
-          people: includeDemos ? [
-            {
-              id: 'demo-client',
-              name: 'Cliente demonstração',
-              role: 'Cliente',
-              type: 'pj',
-              company: 'Buffet Exemplo Ltda',
-              tradeName: 'Buffet Exemplo',
-              cnpj: '11.222.333/0001-81',
-              email: 'cliente.exemplo@invalid.local',
-              phone: '(11) 98888-0000',
-              birthday: '',
-              allergies: 'Glúten, Castanhas / Nozes',
-              creditLimit: 2500,
-              invoiceDays: 0,
-              city: 'São Paulo',
-              representative: {
-                name: 'Mariana Souza (Representante)',
-                cpf: '000.000.000-00',
-                role: 'Compras / Eventos',
-                phone: '(11) 97777-0000',
-                email: 'mariana.rep@invalid.local',
-                birthday: ''
-              }
-            },
-            {
-              id: 'demo-supplier',
-              name: 'Distribuidora Cacau & Cia',
-              role: 'Fornecedor',
-              type: 'pj',
-              company: 'Cacau & Cia Alimentos Ltda',
-              cnpj: '11.222.333/0001-81',
-              category: 'Chocolates e cacau',
-              repName: 'Carlos Mendes',
-              email: 'pedidos.cacau@invalid.local',
-              phone: '(11) 96666-0000',
-              leadTimeDays: 2,
-              paymentTerms: 'À vista / PIX',
-              city: 'São Paulo'
-            }
-          ] : [],
-          products: includeDemos ? [
-            { id: 'ingredient-milk', name: 'Leite condensado', kind: 'ingredient', stock: 4740, unit: 'g', purchaseUnit: 'caixa', conversion: 4740, purchasePrice: 42 },
-            { id: 'ingredient-cocoa', name: 'Cacau em pó', kind: 'ingredient', stock: 1000, unit: 'g', purchaseUnit: 'pacote', conversion: 1000, purchasePrice: 28 },
-            { id: 'packaging-cups', name: 'Forminhas', kind: 'ingredient', stock: 200, unit: 'un', purchaseUnit: 'pacote', conversion: 100, purchasePrice: 9 },
-            { id: 'finished-brigadeiro', name: 'Brigadeiro tradicional', kind: 'finished', stock: 60, unit: 'un', purchaseUnit: 'unidade', conversion: 1, purchasePrice: 0 }
-          ] : [],
-          recipes: includeDemos ? [
-            { id: 'recipe-brigadeiro', name: 'Brigadeiro tradicional', productId: 'finished-brigadeiro', yieldQty: 10, items: [{ productId: 'ingredient-milk', qty: 395 }, { productId: 'ingredient-cocoa', qty: 30 }, { productId: 'packaging-cups', qty: 10 }] }
-          ] : [],
-          orders: includeDemos ? [
-            { id: 'demo-order-1', customer: 'Cliente demonstração', productId: 'finished-brigadeiro', qty: 12, total: 36, date: isoToday(), deliveryDate: isoToday(), status: 'kitchen', channel: 'Encomenda', allergy: '' },
-            { id: 'demo-order-2', customer: 'Pedido teste', productId: 'finished-brigadeiro', qty: 6, total: 18, date: isoToday(), deliveryDate: isoToday(), status: 'ready', channel: 'Balcão', allergy: '' }
-          ] : [],
-          ledger: includeDemos ? [
-            { id: 'demo-revenue', kind: 'income', description: 'Venda de demonstração', amount: 18, dueDate: isoToday(), paid: true, source: 'Venda' },
-            { id: 'demo-expense', kind: 'expense', description: 'Compra teste de embalagens', amount: 9, dueDate: isoToday(), paid: true, source: 'Despesa' }
-          ] : [],
-          losses: [],
-          inventoryMovements: [],
-          productionOrders: [],
-          quotes: [],
-          partnerships: [],
-          settings: { taxRate: 6, cardRate: 2.5, cardSettlementDays: 1, dailyCapacity: 30 }
-        };
-      }
+  <template id="tpl-kitchen-ui-row-card">
+    <div class="row-card">
+      <div class="row-main">
+        <strong class="row-title" data-slot="title"></strong>
+        <span class="row-meta" data-slot="meta"></span>
+      </div>
+      <div data-slot="badge"></div>
+    </div>
+  </template>
 
-      function validData(data) {
-        const collections = ['people', 'products', 'recipes', 'orders', 'ledger', 'losses', 'quotes', 'partnerships'];
-        return data && typeof data === 'object' && collections.every((key) => Array.isArray(data[key])) &&
-          data.settings && typeof data.settings === 'object';
-      }
+  <template id="tpl-kitchen-ui-table">
+    <div class="table-wrap">
+      <table>
+        <thead><tr data-slot="headers"></tr></thead>
+        <tbody data-slot="rows"></tbody>
+      </table>
+    </div>
+  </template>
 
-      function showNotice(message, isError = false) {
-        notice.textContent = message;
-        notice.classList.toggle('error', isError);
-        notice.hidden = false;
-        window.clearTimeout(showNotice.timer);
-        showNotice.timer = window.setTimeout(() => { notice.hidden = true; }, 5000);
-      }
+  <template id="tpl-kitchen-ui-empty">
+    <div class="empty" data-slot="message"></div>
+  </template>
 
-      function saveData() {
-        try {
-          const localState = cloudInventory
-            ? {
-              ...state,
-              products: localInventorySnapshot?.products || [],
-              recipes: localInventorySnapshot?.recipes || [],
-              losses: localInventorySnapshot?.losses || [],
-              inventoryMovements: localInventorySnapshot?.inventoryMovements || [],
-              productionOrders: localInventorySnapshot?.productionOrders || []
-            }
-            : state;
-          localStorage.setItem(storageKey, JSON.stringify(localState));
-          return true;
-        } catch (error) {
-          const localFailure = error?.name === 'QuotaExceededError'
-            ? 'O armazenamento deste navegador está cheio.'
-            : 'Não foi possível salvar os dados locais.';
-          showNotice(cloudInventory
-            ? `${localFailure} O estoque sincronizado permanece no servidor; os demais dados locais podem não ter sido salvos.`
-            : `${localFailure} Os dados não foram alterados.`, true);
-          return false;
-        }
-      }
+  <!-- Template: Visão Geral e Fila da Cozinha -->
+  <template id="tpl-kitchen-dashboard">
+    <section class="kitchen-view" data-kitchen-view="dashboard" aria-label="Visão Geral e Fila da Cozinha">
+      <div data-template-slot="dashboard"></div>
+    </section>
+  </template>
 
-      async function apiRequest(path, options = {}) {
-        const headers = new Headers(options.headers || {});
-        if (options.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
-        for (const [name, value] of Object.entries(masterOrganizationHeaders(user))) {
-          headers.set(name, value);
-        }
-        const response = await fetch(path, {
-          ...options,
-          headers,
-          credentials: 'same-origin',
-          cache: 'no-store'
-        }).catch(() => {
-          throw new Error('Não foi possível contactar o servidor de estoque. Tente novamente; as operações usam uma chave para evitar duplicidade.');
-        });
-        const contentType = response.headers.get('content-type') || '';
-        const payload = contentType.includes('application/json')
-          ? await response.json()
-          : { message: await response.text() };
-        if (!response.ok) {
-          throw new Error(payload.message || `A API de estoque respondeu com HTTP ${response.status}.`);
-        }
-        return payload;
-      }
+  <!-- Template: Cadastros · Usuários Vinculados ao Titular -->
+  <template id="tpl-kitchen-users">
+    <section class="kitchen-view" data-kitchen-view="users" aria-label="Cadastros · Usuários Vinculados ao Titular">
+      <div data-template-slot="users"></div>
+    </section>
+  </template>
 
-      async function refreshCloudInventory() {
-        const inventory = await apiRequest('/api/kitchen/inventory');
-        if (!inventory || !Array.isArray(inventory.products) || !Array.isArray(inventory.recipes) ||
-            !Array.isArray(inventory.movements) || !Array.isArray(inventory.losses) ||
-            !Array.isArray(inventory.productionOrders)) {
-          throw new Error('A resposta do estoque no servidor está incompleta. Os dados locais não foram usados como substituto.');
-        }
-        state.products = inventory.products;
-        state.recipes = inventory.recipes;
-        state.inventoryMovements = inventory.movements;
-        state.losses = inventory.losses;
-        state.productionOrders = inventory.productionOrders;
-      }
+  <!-- Template: Cadastros · Clientes PF/PJ e Alergias -->
+  <template id="tpl-kitchen-clients">
+    <section class="kitchen-view" data-kitchen-view="clients" aria-label="Cadastros · Clientes PF/PJ e Alergias">
+      <div data-template-slot="clients"></div>
+    </section>
+  </template>
 
-      function requestIdFor(form) {
-        if (!form.dataset.idempotencyKey) form.dataset.idempotencyKey = makeRequestId();
-        return form.dataset.idempotencyKey;
-      }
+  <!-- Template: Cadastros · Fornecedores Homologados -->
+  <template id="tpl-kitchen-suppliers">
+    <section class="kitchen-view" data-kitchen-view="suppliers" aria-label="Cadastros · Fornecedores Homologados">
+      <div data-template-slot="suppliers"></div>
+    </section>
+  </template>
 
-      function currentProduct(id) { return state.products.find((product) => product.id === id); }
-      function finishedProducts() { return state.products.filter((product) => product.kind === 'finished'); }
-      function ingredients() { return state.products.filter((product) => product.kind === 'ingredient'); }
-      function productName(id) { return currentProduct(id)?.name || 'Produto removido'; }
-      function personOptions(role = 'Cliente') {
-        return state.people.filter((person) => person.role === role || role === 'any')
-          .map((person) => `<option value="${escapeHtml(person.name)}">${escapeHtml(person.name)}</option>`).join('');
-      }
-      function productOptions(kind = 'finished') {
-        return state.products.filter((product) => kind === 'any' || product.kind === kind)
-          .map((product) => `<option value="${escapeHtml(product.id)}">${escapeHtml(product.name)} · estoque ${number(product.stock)} ${escapeHtml(product.unit)}</option>`).join('');
-      }
-      function pageHeading(kicker, title, description, action = '') {
-        return `<div class="page-heading"><div><p class="eyebrow">${escapeHtml(kicker)}</p><h1>${escapeHtml(title)}</h1><p class="subheading">${escapeHtml(description)}</p></div>${action ? `<span class="date-chip">${action}</span>` : ''}</div>`;
-      }
-      function metric(label, value, foot) {
-        return `<article class="metric"><div class="metric-label">${escapeHtml(label)}</div><p class="metric-value">${escapeHtml(value)}</p><p class="metric-foot">${escapeHtml(foot)}</p></article>`;
-      }
-      function empty(message) { return `<div class="empty">${escapeHtml(message)}</div>`; }
-      function rowCard(title, meta, badge = '') {
-        return `<div class="row-card"><div class="row-main"><strong class="row-title">${escapeHtml(title)}</strong><span class="row-meta">${escapeHtml(meta)}</span></div>${badge}</div>`;
-      }
-      function table(headers, rows, emptyMessage = 'Nenhum registro por aqui.') {
-        if (!rows.length) return empty(emptyMessage);
-        return `<div class="table-wrap"><table><thead><tr>${headers.map((header) => `<th>${escapeHtml(header)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
-      }
-      function field(label, name, input, full = false) {
-        return `<div class="field${full ? ' full' : ''}"><label for="${escapeHtml(name)}">${escapeHtml(label)}</label>${input}</div>`;
-      }
-      function selectOptions(items, selected) {
-        return items.map(([value, label]) => `<option value="${escapeHtml(value)}"${value === selected ? ' selected' : ''}>${escapeHtml(label)}</option>`).join('');
-      }
-      function panel(title, subtitle, content, action = '') {
-        return `<section class="panel"><div class="panel-heading"><div><h2>${escapeHtml(title)}</h2><p>${escapeHtml(subtitle)}</p></div>${action}</div>${content}</section>`;
-      }
+  <!-- Template: Cadastros · Produtos, Insumos (9 Dígitos XX.XX.XXXXX) e Matriz de Validação -->
+  <template id="tpl-kitchen-products">
+    <section class="kitchen-view" data-kitchen-view="products" aria-label="Cadastros · Produtos, Insumos (9 Dígitos XX.XX.XXXXX) e Matriz de Validação">
+      <div data-template-slot="products"></div>
+    </section>
+  </template>
 
-      function renderDashboard() {
-        const todayOrders = state.orders.filter((order) => order.date === isoToday());
-        const revenue = todayOrders.reduce((sum, order) => sum + Number(order.total || 0), 0);
-        const production = todayOrders.filter((order) => order.status === 'kitchen').reduce((sum, order) => sum + Number(order.qty || 0), 0);
-        const lowStock = state.products.filter((product) => product.kind === 'ingredient' && product.stock < 500);
-        const alerts = [
-          ...lowStock.map((product) => rowCard(`Estoque baixo: ${product.name}`, `${number(product.stock)} ${product.unit} disponíveis`, '<span class="tag red">Repor</span>')),
-          ...state.orders.filter((order) => order.status === 'kitchen').slice(0, 3).map((order) => rowCard(order.customer, `${order.qty} × ${productName(order.productId)} · entrega ${friendlyDate(order.deliveryDate)}`, '<span class="tag orange">Produção</span>'))
-        ];
-        return `${pageHeading('Visão geral', 'Bom dia, sua cozinha está pronta.', 'Acompanhe pedidos, produção e resultado da operação.', new Date().toLocaleDateString('pt-BR', { dateStyle: 'full' }))}
-          <div class="grid metrics">
-            ${metric('Pedidos de hoje', String(todayOrders.length), 'Balcão e encomendas')}
-            ${metric('Produção em aberto', `${production} un.`, 'Itens aguardando produção')}
-            ${metric('Vendas registradas hoje', money(revenue), cloudInventory ? 'Agenda local/protótipo' : 'Valores de demonstração')}
-            ${metric('Itens cadastrados', String(state.products.length), 'Insumos e produtos acabados')}
-          </div>
-          <div class="grid dashboard-grid">
-            ${panel('Fila da cozinha', 'Pedidos que ainda precisam de atenção.', `<div class="stack">${todayOrders.length ? todayOrders.map((order) => rowCard(order.customer, `${order.qty} × ${productName(order.productId)} · ${friendlyDate(order.deliveryDate)}`, `<span class="tag ${statusClass[order.status] || ''}">${statusLabel[order.status] || 'Pedido'}</span>`)).join('') : empty('Nenhum pedido para hoje.')}</div>`, '<button class="btn small" data-page="orders">Ver agenda</button>')}
-            ${panel('Alertas da operação', 'Estoque e prazos para olhar agora.', `<div class="stack">${alerts.length ? alerts.slice(0, 5).join('') : empty('Tudo certo: sem alertas no momento.')}</div>`)}
-          </div>`;
-      }
+  <!-- Template: Cadastros · Governança Fiscal e Recebimentos -->
+  <template id="tpl-kitchen-settings">
+    <section class="kitchen-view" data-kitchen-view="settings" aria-label="Cadastros · Governança Fiscal e Recebimentos">
+      <div data-template-slot="settings"></div>
+    </section>
+  </template>
 
-      function renderAllergyTags(allergies) {
-        if (!allergies) return '<span class="tag">Não informado</span>';
-        const list = String(allergies).split(',').map((item) => item.trim()).filter(Boolean);
-        if (!list.length) return '<span class="tag">Não informado</span>';
-        return `<div class="tag-list">${list.map((item) => `<span class="tag red">⚠ ${escapeHtml(item)}</span>`).join('')}</div>`;
-      }
+  <!-- Template: Produção e Estoque · Lista de Compras Orientada por Demanda (MRP) -->
+  <template id="tpl-kitchen-mrp">
+    <section class="kitchen-view" data-kitchen-view="mrp" aria-label="Produção e Estoque · Lista de Compras Orientada por Demanda (MRP)">
+      <div data-template-slot="mrp"></div>
+    </section>
+  </template>
 
-      function renderUsers() {
-        const titularName = user?.name || user?.email || 'Titular da conta';
-        const titularEmail = user?.email || 'titular@conta.local';
-        const orgLabel = user?.organizationName || user?.organizationId || 'Conta da prateleira';
-        const usersList = Array.isArray(state.users) ? state.users : [];
-        const titularRow = `<tr>
-          <td><strong>${escapeHtml(titularName)}</strong><br><span class="row-meta">${escapeHtml(titularEmail)}</span></td>
-          <td><span class="tag green">Titular da conta</span><br><span class="row-meta">Prateleira: ${escapeHtml(orgLabel)}</span></td>
-          <td>Gestão total (Prateleira + Kitchen)</td>
-          <td><span class="tag green">Ativo</span></td>
-          <td>Titular</td>
-        </tr>`;
-        const memberRows = usersList.map((member) => {
-          const isActive = member.status !== 'Inativo';
-          return `<tr>
-            <td><strong>${escapeHtml(member.name)}</strong><br><span class="row-meta">${escapeHtml(member.email)}${member.phone ? ` · ${escapeHtml(member.phone)}` : ''}</span></td>
-            <td>${escapeHtml(member.jobTitle || 'Operação Kitchen')}<br><span class="row-meta">Vinculado a: ${escapeHtml(member.linkedOwner || titularName)}</span></td>
-            <td>
-              <select aria-label="Nível de acesso de ${escapeHtml(member.name)}" data-user-access="${escapeHtml(member.id)}">
-                ${selectOptions([
-                  ['user', 'Usuário (consultar e alterar)'],
-                  ['reader', 'Leitor (somente consulta)'],
-                  ['manager', 'Gestor (administrar usuários e dados)']
-                ], member.accessLevel || 'user')}
-              </select>
-            </td>
-            <td><span class="tag ${isActive ? 'green' : 'red'}">${escapeHtml(member.status || 'Ativo')}</span>${member.invitationUrl ? `<br><a href="${escapeHtml(member.invitationUrl)}" target="_blank" rel="noopener noreferrer" class="row-meta" style="text-decoration:underline">Link de convite ↗</a>` : ''}</td>
-            <td><button type="button" class="btn small secondary" data-action="toggle-user-status" data-id="${escapeHtml(member.id)}">${isActive ? 'Desativar' : 'Reativar'}</button></td>
-          </tr>`;
-        });
-        return `${pageHeading('Cadastros · Acesso ao sistema', 'Usuários da conta', 'Cadastre pessoas que podem acessar o sistema adquirido na prateleira, vinculadas ao titular da conta.', `Titular: ${titularName}`)}
-          <div class="grid section-grid">
-            ${panel('Novo usuário vinculado ao titular', `O acesso fica vinculado ao titular (${titularName}) e à organização ${orgLabel}.`, `<form id="user-form"><div class="form-grid">
-              ${field('Titular responsável (Prateleira)', 'user-owner', `<input id="user-owner" name="linkedOwner" value="${escapeHtml(titularName)} (${escapeHtml(orgLabel)})" readonly>`, true)}
-              ${field('Nome completo do usuário', 'user-full-name', '<input id="user-full-name" name="name" required maxlength="100" placeholder="Nome completo">')}
-              ${field('CPF do usuário', 'user-cpf', '<input id="user-cpf" name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required><span class="inline-hint" id="user-cpf-hint">Validação de dígitos ao sair do campo.</span>')}
-              ${field('E-mail de acesso ao sistema', 'user-email', '<input id="user-email" name="email" type="email" required maxlength="120" placeholder="usuario@empresa.com.br">')}
-              ${field('Telefone / WhatsApp', 'user-phone', '<input id="user-phone" name="phone" type="tel" maxlength="20" placeholder="(11) 90000-0000">')}
-              ${field('Função na operação', 'user-job', `<select id="user-job" name="jobTitle">${selectOptions([
-                ['Confeitaria / Produção', 'Confeitaria / Produção'],
-                ['Atendimento / Comercial', 'Atendimento / Comercial'],
-                ['Estoque e Compras', 'Estoque e Compras'],
-                ['Expedição / Delivery', 'Expedição / Delivery'],
-                ['Financeiro / Administrativo', 'Financeiro / Administrativo'],
-                ['Gerência Geral', 'Gerência Geral']
-              ], 'Confeitaria / Produção')}</select>`)}
-              ${field('Nível de acesso ao sistema', 'user-access-level', `<select id="user-access-level" name="accessLevel">${selectOptions([
-                ['user', 'Usuário — consultar e registrar operações'],
-                ['reader', 'Leitor — somente consulta'],
-                ['manager', 'Gestor — administrar usuários e operação']
-              ], 'user')}</select>`)}
-            </div><p class="inline-hint" style="margin-top:8px">Usuários cadastrados acessam o módulo adquirido pelo titular conforme o nível de permissão definido.</p><div class="form-actions"><button class="btn" type="submit">Vincular usuário à conta</button></div></form>`)}
-            ${panel('Usuários vinculados à conta', 'Gerencie quem possui permissão para acessar o sistema adquirido pelo titular.', table(['Usuário','Função / Vínculo','Nível de acesso','Status','Ação'], [titularRow, ...memberRows], 'Nenhum usuário vinculado.'))}
-          </div>`;
-      }
+  <!-- Template: Produção e Estoque · Compras e Recebimento -->
+  <template id="tpl-kitchen-purchases">
+    <section class="kitchen-view" data-kitchen-view="purchases" aria-label="Produção e Estoque · Compras e Recebimento">
+      <div data-template-slot="purchases"></div>
+    </section>
+  </template>
 
-      function renderClients() {
-        const clients = state.people.filter((person) => person.role === 'Cliente');
-        const clientRows = clients.map((client) => {
-          const isPj = client.type === 'pj';
-          const rep = client.representative;
-          const docInfo = isPj
-            ? `CNPJ: ${client.cnpj || '—'}${client.company ? ` · ${client.company}` : ''}`
-            : `CPF: ${client.cpf || '—'}`;
-          const repHtml = isPj && rep?.name
-            ? `<span class="tag">PJ</span><br><span class="row-meta"><strong>Rep.:</strong> ${escapeHtml(rep.name)}${rep.role ? ` (${escapeHtml(rep.role)})` : ''}${rep.cpf ? ` · CPF ${escapeHtml(rep.cpf)}` : ''}${rep.phone ? ` · ${escapeHtml(rep.phone)}` : ''}</span>`
-            : `<span class="tag">${isPj ? 'PJ' : 'PF'}</span>`;
-          const defaultLimit = Number.isFinite(Number(client.creditLimit)) && Number(client.creditLimit) > 0
-            ? Number(client.creditLimit)
-            : (isPj ? 2500 : 1000);
-          const days = Number(client.invoiceDays) || 0;
-          return `<tr>
-            <td><strong>${escapeHtml(client.name)}</strong><br><span class="row-meta">${escapeHtml(docInfo)}</span></td>
-            <td>${repHtml}</td>
-            <td>${escapeHtml(client.city || '—')}<br><span class="row-meta">${escapeHtml(client.phone || client.email || '')}</span></td>
-            <td>${renderAllergyTags(client.allergies)}</td>
-            <td><strong>${money(defaultLimit)}</strong><br><span class="row-meta">${days === 0 ? 'À vista (0 dias)' : `${days} dias`}</span></td>
-          </tr>`;
-        });
-        const allergyCheckboxes = COMMON_ALLERGIES.map((allergy) => `
-          <label class="check-pill">
-            <input type="checkbox" name="allergyPreset" value="${escapeHtml(allergy)}">
-            <span>${escapeHtml(allergy)}</span>
-          </label>
-        `).join('');
-        return `${pageHeading('Cadastros · Comercial', 'Clientes', 'Cadastre clientes PF (limite padrão R$ 1.000,00 à vista) e PJ com representante legal (limite padrão R$ 2.500,00 à vista).')}
-          <div class="grid section-grid">
-            ${panel('Novo cliente', 'Vendas operam sempre à vista (0 dias); prazos específicos poderão ser liberados futuramente por venda.', `<form id="client-form"><div class="form-grid">
-              ${field('Tipo de cliente', 'client-type', `<select name="type" id="client-type">${selectOptions([['pf','Pessoa Física (PF)'],['pj','Pessoa Jurídica (PJ)']],'pf')}</select>`)}
-              ${field('Nome do cliente / Nome fantasia', 'client-name', '<input id="client-name" name="name" required maxlength="100" placeholder="Nome completo ou Nome Fantasia">')}
-              <div id="client-pf" class="field full"><div class="form-grid">
-                ${field('CPF do cliente', 'cpf', '<input id="cpf" name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required><span class="inline-hint" id="cpf-hint">Validação de dígitos acontece ao sair do campo.</span>')}
-                ${field('Data de nascimento / aniversário', 'client-birthday', '<input id="client-birthday" name="birthday" type="date">')}
-              </div></div>
-              <div id="client-pj" class="field full" hidden><div class="form-grid">
-                ${field('CNPJ da empresa', 'cnpj', '<input id="cnpj" name="cnpj" maxlength="18" placeholder="00.000.000/0000-00"><span class="inline-hint" id="cnpj-hint">Validação de dígitos acontece ao sair do campo.</span>')}
-                ${field('Razão social', 'client-company', '<input id="client-company" name="company" maxlength="120" placeholder="Razão social da empresa">')}
-              </div></div>
-              ${field('E-mail do cliente', 'client-email', '<input id="client-email" name="email" type="email" maxlength="100" placeholder="cliente@exemplo.com">')}
-              ${field('Telefone / WhatsApp', 'client-phone', '<input id="client-phone" name="phone" type="tel" maxlength="20" placeholder="(11) 90000-0000">')}
-              ${field('CEP', 'cep', '<input name="cep" id="cep" inputmode="numeric" maxlength="9" placeholder="00000-000">')}
-              ${field('Cidade', 'city', '<input name="city" id="city" maxlength="60" placeholder="Ex.: São Paulo">')}
-              ${field('Endereço completo', 'address', '<input name="address" id="address" maxlength="120" placeholder="Rua, número, bairro, complemento">', true)}
+  <!-- Template: Produção e Estoque · Etiquetas ANVISA, Fracionamento e Movimentação -->
+  <template id="tpl-kitchen-labels">
+    <section class="kitchen-view" data-kitchen-view="labels" aria-label="Produção e Estoque · Etiquetas ANVISA e Fracionamento">
+      <div data-template-slot="labels"></div>
+    </section>
+  </template>
 
-              <div id="client-pj-rep" class="subpanel" hidden>
-                <h3 class="subpanel-title">Representante da empresa (Pessoa Jurídica)</h3>
-                <p class="subpanel-subtitle">Dados obrigatórios do representante responsável pelos pedidos e relacionamento da empresa.</p>
-                <div class="form-grid">
-                  ${field('Nome completo do representante', 'rep-name', '<input id="rep-name" name="repName" maxlength="100" placeholder="Nome do representante legal ou comprador">')}
-                  ${field('CPF do representante', 'rep-cpf', '<input id="rep-cpf" name="repCpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"><span class="inline-hint" id="rep-cpf-hint">Validação de dígitos ao sair do campo.</span>')}
-                  ${field('Cargo / função na empresa', 'rep-role', '<input id="rep-role" name="repRole" maxlength="60" placeholder="Ex.: Sócio, Comprador, Eventos">')}
-                  ${field('Celular / WhatsApp do representante', 'rep-phone', '<input id="rep-phone" name="repPhone" type="tel" maxlength="20" placeholder="(11) 90000-0000">')}
-                  ${field('E-mail do representante', 'rep-email', '<input id="rep-email" name="repEmail" type="email" maxlength="100" placeholder="representante@empresa.com">')}
-                  ${field('Aniversário do representante', 'rep-birthday', '<input id="rep-birthday" name="repBirthday" type="date">')}
-                </div>
-              </div>
+  <!-- Template: Produção e Estoque · Movimentações de Estoque (Kardex com Snapshot) -->
+  <template id="tpl-kitchen-movements">
+    <section class="kitchen-view" data-kitchen-view="movements" aria-label="Produção e Estoque · Movimentações de Estoque (Kardex com Snapshot)">
+      <div data-template-slot="movements"></div>
+    </section>
+  </template>
 
-              ${field('Limite padrão (R$)', 'credit-limit', '<input id="credit-limit" name="creditLimit" type="number" min="0" step="0.01" value="1000.00" readonly><span class="inline-hint" id="credit-limit-hint">Padrão PF: R$ 1.000,00 · Padrão PJ: R$ 2.500,00.</span>')}
-              ${field('Prazo padrão (dias)', 'invoice-days', '<input id="invoice-days" name="invoiceDays" type="number" min="0" max="0" value="0" readonly><span class="inline-hint">Sempre à vista (0 dias). Prazos futuros apenas em vendas específicas.</span>')}
+  <!-- Template: Produção e Estoque · Fichas Técnicas e Substituição Assistida -->
+  <template id="tpl-kitchen-recipes">
+    <section class="kitchen-view" data-kitchen-view="recipes" aria-label="Produção e Estoque · Fichas Técnicas e Substituição Assistida">
+      <div data-template-slot="recipes"></div>
+    </section>
+  </template>
 
-              <div class="subpanel">
-                <h3 class="subpanel-title">Alergias e restrições alimentares</h3>
-                <p class="subpanel-subtitle">Marque os alérgenos conhecidos na lista pré-estabelecida e informe outros separados por vírgula.</p>
-                <div class="allergy-grid">${allergyCheckboxes}</div>
-                <div style="margin-top:10px">
-                  ${field('Outros alérgenos / restrições (separados por vírgula)', 'allergies-other', '<input id="allergies-other" name="allergiesOther" maxlength="160" placeholder="Ex.: gergelim, canela, mel, coco">', true)}
-                </div>
-              </div>
-            </div><div class="form-actions"><button class="btn" type="submit">Salvar cliente</button></div></form>`)}
-            ${panel('Clientes cadastrados', 'Alergias aparecem como alerta de segurança nos pedidos e no PDV.', table(['Cliente','Tipo / Representante','Cidade / Contato','Alergias','Limite / Prazo'], clientRows, 'Cadastre o primeiro cliente.'))}
-          </div>`;
-      }
+  <!-- Template: Produção e Estoque · Ordem de Produção (OP) -->
+  <template id="tpl-kitchen-production">
+    <section class="kitchen-view" data-kitchen-view="production" aria-label="Produção e Estoque · Ordem de Produção (OP)">
+      <div data-template-slot="production"></div>
+    </section>
+  </template>
 
-      function renderSuppliers() {
-        const suppliers = state.people.filter((person) => person.role === 'Fornecedor');
-        const supplierRows = suppliers.map((supplier) => {
-          const doc = supplier.type === 'pf' ? `CPF: ${supplier.cpf || '—'}` : `CNPJ: ${supplier.cnpj || '—'}`;
-          return `<tr>
-            <td><strong>${escapeHtml(supplier.name)}</strong><br><span class="row-meta">${escapeHtml(supplier.company ? `${supplier.company} · ${doc}` : doc)}</span></td>
-            <td><span class="tag">${escapeHtml(supplier.category || 'Insumos gerais')}</span></td>
-            <td>${escapeHtml(supplier.repName || '—')}<br><span class="row-meta">${escapeHtml(supplier.phone || supplier.email || '')}</span></td>
-            <td>Entrega: ${number(supplier.leadTimeDays || 0, 0)} dia(s)<br><span class="row-meta">${escapeHtml(supplier.paymentTerms || 'À vista')}</span></td>
-            <td>${escapeHtml(supplier.city || '—')}</td>
-          </tr>`;
-        });
-        return `${pageHeading('Cadastros · Suprimentos', 'Fornecedores', 'Cadastre fornecedores de matéria-prima, embalagens e serviços da operação.')}
-          <div class="grid section-grid">
-            ${panel('Novo fornecedor', 'Mantenha contatos, categorias de insumos e prazos de entrega organizados.', `<form id="supplier-form"><div class="form-grid">
-              ${field('Tipo de pessoa', 'supplier-type', `<select name="type" id="supplier-type">${selectOptions([['pj','Pessoa Jurídica (PJ)'],['pf','Pessoa Física / Produtor (PF)']],'pj')}</select>`)}
-              ${field('Categoria de fornecimento', 'supplier-category', `<select name="category" id="supplier-category">${selectOptions([
-                ['Laticínios e secos','Laticínios e secos'],
-                ['Chocolates e cacau','Chocolates e cacau'],
-                ['Embalagens e descartáveis','Embalagens e descartáveis'],
-                ['Frutas e perecíveis','Frutas e perecíveis'],
-                ['Confeitos e decoração','Confeitos e decoração'],
-                ['Equipamentos e utensílios','Equipamentos e utensílios'],
-                ['Serviços e logística','Serviços e logística']
-              ],'Laticínios e secos')}</select>`)}
-              <div id="supplier-pj" class="field full">${field('CNPJ do fornecedor', 'supplier-cnpj', '<input id="supplier-cnpj" name="cnpj" maxlength="18" placeholder="00.000.000/0000-00" required><span class="inline-hint" id="supplier-cnpj-hint">Validação de dígitos ao sair do campo.</span>')}</div>
-              <div id="supplier-pf" class="field full" hidden>${field('CPF do fornecedor', 'supplier-cpf', '<input id="supplier-cpf" name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"><span class="inline-hint" id="supplier-cpf-hint">Validação de dígitos ao sair do campo.</span>')}</div>
-              ${field('Nome fantasia / fornecedor', 'supplier-name', '<input id="supplier-name" name="name" required maxlength="100" placeholder="Ex.: Distribuidora Doce Lar">')}
-              ${field('Razão social', 'supplier-company', '<input id="supplier-company" name="company" maxlength="120" placeholder="Razão social">')}
-              ${field('Representante / vendedor', 'supplier-rep', '<input id="supplier-rep" name="repName" maxlength="100" placeholder="Nome do contato comercial">')}
-              ${field('Telefone / WhatsApp comercial', 'supplier-phone', '<input id="supplier-phone" name="phone" type="tel" maxlength="20" placeholder="(11) 90000-0000">')}
-              ${field('E-mail para pedidos', 'supplier-email', '<input id="supplier-email" name="email" type="email" maxlength="100" placeholder="pedidos@fornecedor.com">')}
-              ${field('Prazo médio de entrega (dias)', 'supplier-lead-time', '<input id="supplier-lead-time" name="leadTimeDays" type="number" min="0" max="90" value="2">')}
-              ${field('Condição de pagamento', 'supplier-payment-terms', `<select id="supplier-payment-terms" name="paymentTerms">${selectOptions([
-                ['À vista / PIX','À vista / PIX'],
-                ['Boleto 7 dias','Boleto 7 dias'],
-                ['Boleto 14 dias','Boleto 14 dias'],
-                ['Boleto 28 dias','Boleto 28 dias'],
-                ['Cartão de crédito','Cartão de crédito']
-              ],'À vista / PIX')}</select>`)}
-              ${field('CEP', 'supplier-cep', '<input name="cep" id="supplier-cep" inputmode="numeric" maxlength="9" placeholder="00000-000">')}
-              ${field('Cidade', 'supplier-city', '<input name="city" id="supplier-city" maxlength="60" placeholder="Ex.: São Paulo">')}
-              ${field('Endereço', 'supplier-address', '<input name="address" id="supplier-address" maxlength="120" placeholder="Logradouro, número, bairro">', true)}
-            </div><div class="form-actions"><button class="btn" type="submit">Salvar fornecedor</button></div></form>`)}
-            ${panel('Fornecedores cadastrados', 'Parceiros homologados para compra de insumos e embalagens.', table(['Fornecedor','Categoria','Contato comercial','Entrega / Pagamento','Cidade'], supplierRows, 'Cadastre o primeiro fornecedor.'))}
-          </div>`;
-      }
-      const renderPeople = renderClients;
+  <!-- Template: Produção e Estoque · Perdas e Quebras -->
+  <template id="tpl-kitchen-losses">
+    <section class="kitchen-view" data-kitchen-view="losses" aria-label="Produção e Estoque · Perdas e Quebras">
+      <div data-template-slot="losses"></div>
+    </section>
+  </template>
 
-      function renderProducts() {
-        const rows = state.products.map((product) => `<tr><td><strong>${escapeHtml(product.name)}</strong><br><span class="row-meta">${escapeHtml(product.kind === 'finished' ? 'Produto acabado' : 'Matéria-prima / embalagem')}</span></td><td>${number(product.stock)} ${escapeHtml(product.unit)}</td><td>${escapeHtml(product.purchaseUnit)} → ${number(product.conversion)} ${escapeHtml(product.unit)}</td><td>${money(product.purchasePrice)}</td><td><span class="tag ${product.stock <= 100 ? 'red' : 'green'}">${product.stock <= 100 ? 'Repor' : 'Disponível'}</span></td></tr>`);
-        const movementRows = state.inventoryMovements.slice(0, 100).map((movement) => {
-          const delta = Number(movement.quantityDelta);
-          return `<tr><td>${escapeHtml(new Date(movement.createdAt).toLocaleString('pt-BR'))}</td><td><strong>${escapeHtml(movement.productName || productName(movement.productId))}</strong></td><td>${escapeHtml(movementLabels[movement.type] || movement.type)}</td><td><span class="tag ${delta < 0 ? 'orange' : 'green'}">${delta > 0 ? '+' : ''}${number(delta)} ${escapeHtml(movement.unit || '')}</span></td><td>${number(movement.balanceAfter)} ${escapeHtml(movement.unit || '')}</td><td>${escapeHtml(movement.reason || '—')}</td></tr>`;
-        });
-        const productForm = inventoryReadOnly ? '' : panel('Novo item', 'Informe o fator que converte a compra para a unidade controlada no estoque.', `<form id="product-form"><div class="form-grid">
-              ${field('Nome', 'product-name', '<input name="name" required maxlength="80" placeholder="Ex.: Chocolate em gotas">', true)}
-              ${field('Classificação', 'product-kind', `<select name="kind">${selectOptions([['ingredient','Matéria-prima / embalagem'],['finished','Produto acabado']],'ingredient')}</select>`)}
-              ${field('Unidade de estoque', 'product-unit', `<select name="unit">${selectOptions([['g','Gramas (g)'],['ml','Mililitros (ml)'],['un','Unidades (un)'],['kg','Quilogramas (kg)'],['l','Litros (l)']],'g')}</select>`)}
-              ${field('Compra em', 'purchase-unit', '<input name="purchaseUnit" required maxlength="25" placeholder="Caixa, fardo, pacote...">')}
-              ${field('Conversão para estoque', 'conversion', '<input name="conversion" type="number" min="0.001" step="0.001" required placeholder="Ex.: 3950">')}
-              ${field('Saldo inicial (unidade de estoque)', 'stock', '<input name="stock" type="number" min="0" step="0.001" value="0" required>')}
-              ${field('Custo da unidade de compra (R$)', 'purchase-price', '<input name="purchasePrice" type="number" min="0" step="0.01" value="0">')}
-            </div><p class="inline-hint">Exemplo: 1 caixa com 12 latas de 395 g = 4.740 g de estoque.</p><div class="form-actions"><button class="btn" type="submit">Salvar item</button></div></form>`);
-        const movementForm = inventoryReadOnly ? '' : panel('Recebimentos e ajustes', 'Recebimentos convertem a unidade de compra; ajustes registram contagens físicas em unidade de estoque.', `<form id="movement-form"><div class="form-grid">
-              ${field('Item', 'movement-product', `<select name="productId" required>${productOptions('any')}</select>`, true)}
-              ${field('Operação', 'movement-type', `<select id="movement-type" name="type">${selectOptions([['receipt','Recebimento de compra'],['adjustment','Ajuste físico']],'receipt')}</select>`)}
-              <div id="receipt-fields" class="field full"><div class="form-grid">
-                ${field('Quantidade comprada', 'purchase-quantity', '<input name="purchaseQuantity" type="number" min="0.001" step="0.001" required>')}
-                ${field('Custo por unidade de compra (R$)', 'movement-purchase-price', '<input name="purchasePrice" type="number" min="0" step="0.01" placeholder="Opcional">')}
-              </div></div>
-              <div id="adjustment-fields" class="field full" hidden><div class="form-grid">
-                ${field('Direção', 'movement-direction', `<select name="direction">${selectOptions([['in','Adicionar ao saldo'],['out','Retirar do saldo']],'in')}</select>`)}
-                ${field('Quantidade na unidade de estoque', 'movement-quantity', '<input name="qty" type="number" min="0.001" step="0.001">')}
-              </div></div>
-              ${field('Motivo / documento', 'movement-reason', '<input name="reason" required maxlength="160" placeholder="Ex.: compra, contagem física">', true)}
-            </div><div class="form-actions"><button class="btn" type="submit">Registrar movimentação</button></div></form>`);
-        return `${pageHeading('Cadastros · Fundação', 'Produtos e insumos', 'Separe o que sua cozinha consome do que ela vende e controle conversões de compra.')}
-          <div class="grid section-grid">
-            ${productForm}
-            ${movementForm}
-            ${panel('Catálogo e estoque', 'O custo unitário é calculado pela conversão informada.', table(['Item','Estoque','Conversão','Custo compra','Situação'], rows, 'Cadastre insumos e produtos.'))}
-            ${panel('Movimentações recentes', 'Histórico de entradas, ajustes, consumo, perdas e vendas no estoque.', table(['Data','Item','Operação','Variação','Saldo','Motivo'], movementRows, 'Nenhuma movimentação registrada.'))}
-          </div>`;
-      }
+  <!-- Template: Comercial · Frente de Caixa (PDV) -->
+  <template id="tpl-kitchen-pos">
+    <section class="kitchen-view" data-kitchen-view="pos" aria-label="Comercial · Frente de Caixa (PDV)">
+      <div data-template-slot="pos"></div>
+    </section>
+  </template>
 
-      function renderSettings() {
-        return `${pageHeading('Cadastros · Fundação', 'Fiscal e recebimentos', 'Parâmetros simples usados apenas nos simuladores deste protótipo.')}
-          <div class="grid section-grid">
-            ${panel('Taxas e prazos', 'Use percentuais ilustrativos; consulte seu contador para valores fiscais reais.', `<form id="settings-form"><div class="form-grid">
-              ${field('Impostos estimados (%)', 'tax-rate', `<input name="taxRate" type="number" min="0" max="40" step="0.01" value="${Number(state.settings.taxRate)}" required>`)}
-              ${field('Taxa média de cartão (%)', 'card-rate', `<input name="cardRate" type="number" min="0" max="20" step="0.01" value="${Number(state.settings.cardRate)}" required>`)}
-              ${field('Recebimento no cartão (D+ dias)', 'settlement-days', `<input name="cardSettlementDays" type="number" min="0" max="90" value="${Number(state.settings.cardSettlementDays)}" required>`)}
-              ${field('Capacidade de encomendas / dia', 'daily-capacity', `<input name="dailyCapacity" type="number" min="1" max="1000" value="${Number(state.settings.dailyCapacity)}" required>`)}
-            </div><div class="form-actions"><button class="btn" type="submit">Salvar parâmetros</button></div></form>`)}
-            ${panel('Importante', 'Este cadastro não substitui parametrização fiscal ou integração bancária.', `<div class="stack">${rowCard('Fiscal', 'Alíquota ilustrativa; não gera guia nem apuração fiscal.', '<span class="tag orange">Demonstração</span>')}${rowCard('Cartão', `Previsão de recebimento D+${state.settings.cardSettlementDays}.`, '<span class="tag">Sem gateway</span>')}${rowCard('Integrações externas', 'Maquininhas, bancos e gateways não estão conectados.', '<span class="tag">Não integrado</span>')}</div>`)}
-          </div>`;
-      }
+  <!-- Template: Comercial · Agenda de Encomendas e Entregas -->
+  <template id="tpl-kitchen-orders">
+    <section class="kitchen-view" data-kitchen-view="orders" aria-label="Comercial · Agenda de Encomendas e Entregas">
+      <div data-template-slot="orders"></div>
+    </section>
+  </template>
 
-      function renderRecipes() {
-        const rows = state.recipes.map((recipe) => {
-          const items = recipe.items.map((item) => `${number(item.qty)} ${currentProduct(item.productId)?.unit || ''} ${productName(item.productId)}`).join(' + ');
-          return `<tr><td><strong>${escapeHtml(recipe.name)}</strong></td><td>${number(recipe.yieldQty)} un.</td><td>${escapeHtml(items)}</td><td>${money(recipeCost(recipe))}</td></tr>`;
-        });
-        const recipeForm = inventoryReadOnly ? '' : panel('Nova ficha técnica', 'Adicione um ou mais insumos por lote produzido.', `<form id="recipe-form"><div class="form-grid">
-              ${field('Produto acabado', 'recipe-product', `<select name="productId" required>${productOptions('finished')}</select>`, true)}
-              ${field('Nome da receita', 'recipe-name', '<input name="name" required maxlength="80" placeholder="Ex.: Bolo de chocolate">')}
-              ${field('Rendimento por lote (un.)', 'recipe-yield', '<input name="yieldQty" type="number" min="1" step="1" value="10" required>')}
-            </div><div class="panel-heading" style="margin:15px 0 8px"><div><h3>Insumos e embalagens</h3><p>Quantidades consumidas por lote.</p></div><button class="btn small secondary" type="button" data-action="add-recipe-line">＋ Insumo</button></div><div class="recipe-lines" id="recipe-lines">${recipeLine()}</div><div class="form-actions"><button class="btn" type="submit">Salvar ficha</button></div></form>`);
-        return `${pageHeading('Produção e estoque', 'Fichas técnicas', 'Calcule o custo de cada receita incluindo embalagem e rendimento.')}
-          <div class="grid section-grid">
-            ${recipeForm}
-            ${panel('Receitas cadastradas', 'O custo do lote considera o custo proporcional à conversão.', table(['Produto','Rendimento','Composição','Custo/lote'], rows, 'Ainda não há fichas técnicas.'))}
-          </div>`;
-      }
+  <!-- Template: Comercial · Orçamentos para Eventos -->
+  <template id="tpl-kitchen-quotes">
+    <section class="kitchen-view" data-kitchen-view="quotes" aria-label="Comercial · Orçamentos para Eventos">
+      <div data-template-slot="quotes"></div>
+    </section>
+  </template>
 
-      function recipeLine() {
-        const options = ingredients().map((product) => `<option value="${escapeHtml(product.id)}">${escapeHtml(product.name)} (${escapeHtml(product.unit)})</option>`).join('');
-        return `<div class="recipe-line"><select name="ingredientId" required aria-label="Insumo">${options || '<option value="">Cadastre um insumo primeiro</option>'}</select><input name="ingredientQty" aria-label="Quantidade por lote" type="number" min="0.001" step="0.001" placeholder="Qtd." required><button type="button" data-action="remove-recipe-line" aria-label="Remover insumo">×</button></div>`;
-      }
+  <!-- Template: Financeiro · Precificação Inteligente -->
+  <template id="tpl-kitchen-pricing">
+    <section class="kitchen-view" data-kitchen-view="pricing" aria-label="Financeiro · Precificação Inteligente">
+      <div data-template-slot="pricing"></div>
+    </section>
+  </template>
 
-      function recipeCost(recipe) {
-        return recipe.items.reduce((sum, item) => {
-          const product = currentProduct(item.productId);
-          if (!product || !product.conversion) return sum;
-          return sum + Number(item.qty) * Number(product.purchasePrice || 0) / Number(product.conversion);
-        }, 0);
-      }
+  <!-- Template: Financeiro · Contas a Pagar e Receber -->
+  <template id="tpl-kitchen-payables">
+    <section class="kitchen-view" data-kitchen-view="payables" aria-label="Financeiro · Contas a Pagar e Receber">
+      <div data-template-slot="payables"></div>
+    </section>
+  </template>
 
-      function renderProduction() {
-        const rows = state.products.filter((product) => product.kind === 'finished').map((product) => `<tr><td><strong>${escapeHtml(product.name)}</strong></td><td>${number(product.stock)} ${escapeHtml(product.unit)}</td><td>${state.recipes.some((recipe) => recipe.productId === product.id) ? '<span class="tag green">Ficha pronta</span>' : '<span class="tag orange">Sem ficha técnica</span>'}</td></tr>`);
-        const orderRows = state.productionOrders.map((order) => `<tr><td>${escapeHtml(new Date(order.createdAt).toLocaleString('pt-BR'))}</td><td>${escapeHtml(order.recipeName || state.recipes.find((recipe) => recipe.id === order.recipeId)?.name || 'Ficha')}</td><td>${number(order.batches, 0)}</td><td>${number(order.outputQty)}</td></tr>`);
-        const productionForm = inventoryReadOnly ? '' : panel('Abrir ordem', 'Informe quantos lotes da ficha deseja produzir.', `<form id="production-form"><div class="form-grid">
-              ${field('Ficha técnica', 'production-recipe', `<select name="recipeId" required>${state.recipes.map((recipe) => `<option value="${escapeHtml(recipe.id)}">${escapeHtml(recipe.name)} · lote de ${number(recipe.yieldQty)}</option>`).join('')}</select>`, true)}
-              ${field('Número de lotes', 'production-batches', '<input name="batches" type="number" min="1" step="1" value="1" required>')}
-            </div><div class="form-actions"><button class="btn" type="submit">Verificar e produzir</button></div></form>
-            <p class="inline-hint">A baixa dos insumos e a entrada do produto acabado são confirmadas juntas no servidor.</p>`);
-        return `${pageHeading('Produção e estoque', 'Ordem de produção', 'A baixa dos ingredientes só acontece quando toda a quantidade está disponível.')}
-          <div class="grid section-grid">
-            ${productionForm}
-            ${panel('Produtos acabados', 'Saldo disponível para vendas e encomendas.', table(['Produto','Saldo','Ficha'], rows, 'Cadastre produtos acabados.'))}
-            ${panel('Ordens concluídas', cloudInventory ? 'Produções confirmadas e persistidas no servidor.' : 'Produções registradas neste navegador.', table(['Data','Ficha técnica','Lotes','Saída'], orderRows, 'Nenhuma ordem de produção registrada.'))}
-          </div>`;
-      }
+  <!-- Template: Financeiro · Fluxo de Caixa e DRE -->
+  <template id="tpl-kitchen-reports">
+    <section class="kitchen-view" data-kitchen-view="reports" aria-label="Financeiro · Fluxo de Caixa e DRE">
+      <div data-template-slot="reports"></div>
+    </section>
+  </template>
 
-      function renderLosses() {
-        const rows = state.losses.slice().reverse().map((loss) => `<tr><td>${friendlyDate(loss.date)}</td><td>${escapeHtml(productName(loss.productId))}</td><td>${number(loss.qty)} ${escapeHtml(currentProduct(loss.productId)?.unit || '')}</td><td>${escapeHtml(loss.reason)}</td><td>${money(loss.cost)}</td></tr>`);
-        const lossForm = inventoryReadOnly ? '' : panel('Apontar perda', 'A quantidade sai do estoque e o custo é calculado pela ficha ou pelo custo unitário do item.', `<form id="loss-form"><div class="form-grid">
-              ${field('Insumo ou produto', 'loss-product', `<select name="productId" required>${productOptions('any')}</select>`, true)}
-              ${field('Quantidade perdida', 'loss-qty', '<input name="qty" type="number" min="0.001" step="0.001" required>')}
-              ${field('Motivo', 'loss-reason', `<select name="reason">${selectOptions([['validade','Validade vencida'],['avaria','Avaria / queda'],['producao','Falha de produção'],['outro','Outro']],'validade')}</select>`)}
-            </div><div class="form-actions"><button class="btn danger" type="submit">Registrar perda</button></div></form>`);
-        return `${pageHeading('Produção e estoque', 'Perdas e quebras', 'Registre descarte por validade, acidente ou falha de produção.')}
-          <div class="grid section-grid">
-            ${lossForm}
-            ${panel('Histórico de perdas', 'Custo estimado com base no cadastro do produto.', table(['Data','Item','Quantidade','Motivo','Custo'], rows, 'Nenhuma perda registrada.'))}
-          </div>`;
-      }
+  <!-- Template: Clientes e CRM · Relacionamento e Segmentação RFM -->
+  <template id="tpl-kitchen-crm">
+    <section class="kitchen-view" data-kitchen-view="crm" aria-label="Clientes e CRM · Relacionamento e Segmentação RFM">
+      <div data-template-slot="crm"></div>
+    </section>
+  </template>
 
-      function renderPos() {
-        const products = finishedProducts();
-        const saleForm = inventoryReadOnly ? '' : panel('Nova venda', cloudInventory ? 'Uma venda retira o saldo do produto acabado no servidor.' : 'Uma venda retira o saldo do produto acabado neste navegador.', `<form id="pos-form"><div class="form-grid">
-              ${field('Produto acabado', 'pos-product', `<select name="productId" required>${productOptions('finished')}</select>`, true)}
-              ${field('Quantidade', 'pos-qty', '<input name="qty" type="number" min="1" step="1" value="1" required>')}
-              ${field('Preço por unidade (R$)', 'pos-price', '<input name="price" type="number" min="0" step="0.01" placeholder="Ex.: 6.00" required>')}
-              ${field('Cliente (opcional)', 'pos-customer', `<select name="customer"><option value="">Venda balcão</option>${personOptions('Cliente')}</select>`)}
-              ${field('Pagamento', 'pos-payment', `<select name="payment">${selectOptions([['pix','PIX'],['cash','Dinheiro'],['debit','Cartão de débito'],['credit','Cartão de crédito']],'pix')}</select>`)}
-            </div><p id="allergy-warning" class="notice error" hidden></p><div class="form-actions"><button class="btn" type="submit">Concluir venda</button></div></form>`);
-        return `${pageHeading('Comercial e operação', 'Frente de caixa', 'Registre vendas rápidas de pronta-entrega; o estoque baixa na confirmação.')}
-          <div class="grid section-grid">
-            ${saleForm}
-            ${panel('Pronta-entrega', 'Saldo atual de produtos acabados.', `<div class="stack">${products.length ? products.map((product) => rowCard(product.name, `${number(product.stock)} ${product.unit} no estoque`, `<span class="tag ${product.stock ? 'green' : 'red'}">${product.stock ? 'Disponível' : 'Sem estoque'}</span>`)).join('') : empty('Cadastre produtos acabados.')}</div>`)}
-          </div>`;
-      }
+  <!-- Template: Clientes e CRM · Funil de Parcerias B2B -->
+  <template id="tpl-kitchen-partnerships">
+    <section class="kitchen-view" data-kitchen-view="partnerships" aria-label="Clientes e CRM · Funil de Parcerias B2B">
+      <div data-template-slot="partnerships"></div>
+    </section>
+  </template>
 
-      function renderOrders() {
-        const capacity = Number(state.settings.dailyCapacity) || 0;
-        const todaysOrders = state.orders.filter((order) => order.deliveryDate === isoToday()).length;
-        const statuses = ['kitchen', 'ready', 'delivery', 'delivered'];
-        const columns = statuses.map((status) => {
-          const orders = state.orders.filter((order) => order.status === status);
-          return `<section class="kanban-column"><div class="kanban-title"><span>${statusLabel[status]}</span><span class="tag">${orders.length}</span></div>${orders.length ? orders.map((order) => `<article class="row-card"><div class="row-main"><strong class="row-title">${escapeHtml(order.customer)}</strong><span class="row-meta">${number(order.qty)} × ${escapeHtml(productName(order.productId))}<br>Entrega ${friendlyDate(order.deliveryDate)} · ${money(order.total)}</span>${order.allergy ? `<span class="tag red" style="margin-top:7px">⚠ ${escapeHtml(order.allergy)}</span>` : ''}<div style="margin-top:9px"><select aria-label="Status do pedido" data-order-status="${escapeHtml(order.id)}">${selectOptions(statuses.map((item) => [item, statusLabel[item]]), status)}</select></div></div></article>`).join('') : '<p class="inline-hint">Sem pedidos</p>'}</section>`;
-        }).join('');
-        return `${pageHeading('Comercial e operação', 'Encomendas e entregas', 'Veja prazos, capacidade diária e andamento de cada pedido.', `${todaysOrders}/${capacity} pedidos hoje`)}
-          <div class="grid section-grid" style="margin-bottom:16px">
-            ${panel('Nova encomenda', 'A agenda bloqueia novas encomendas acima da capacidade configurada.', `<form id="order-form"><div class="form-grid">
-              ${field('Cliente', 'order-customer', `<select name="customer" required>${personOptions('Cliente') || '<option value="">Cadastre uma pessoa antes</option>'}</select>`)}
-              ${field('Produto', 'order-product', `<select name="productId" required>${productOptions('finished')}</select>`)}
-              ${field('Quantidade', 'order-qty', '<input name="qty" type="number" min="1" step="1" required>')}
-              ${field('Total do pedido (R$)', 'order-total', '<input name="total" type="number" min="0" step="0.01" required>')}
-              ${field('Data de entrega', 'order-date', `<input name="deliveryDate" type="date" min="${isoToday()}" value="${isoToday()}" required>`)}
-            </div><div class="form-actions"><button class="btn" type="submit">Adicionar à agenda</button></div></form>`)}
-            ${panel('Capacidade da cozinha', 'Pedidos de encomenda por dia, conforme a capacidade cadastrada.', `<div class="metric"><div class="metric-label">Hoje · ${friendlyDate(isoToday())}</div><p class="metric-value">${todaysOrders} / ${capacity}</p><p class="metric-foot">${capacity - todaysOrders > 0 ? `${capacity - todaysOrders} vagas disponíveis` : 'Capacidade atingida'}</p></div>`)}
-          </div>
-          <div class="grid orders-grid">${columns}</div>`;
-      }
-
-      function renderQuotes() {
-        const rows = state.quotes.slice().reverse().map((quote) => `<tr><td><strong>${escapeHtml(quote.event)}</strong><br><span class="row-meta">${escapeHtml(quote.customer)}</span></td><td>${number(quote.qty)} un.</td><td>${money(quote.price)}</td><td>${money(quote.cost)}</td><td><span class="tag ${quote.price < quote.cost ? 'red' : 'green'}">${quote.price < quote.cost ? 'Prejuízo' : `Margem ${number(quote.margin)}%`}</span></td></tr>`);
-        return `${pageHeading('Comercial e operação', 'Orçamentos para eventos', 'Simule custos, preço e margem antes de enviar uma proposta.')}
-          <div class="grid section-grid">
-            ${panel('Nova proposta', 'O custo usa a ficha técnica; sem ficha, é usada uma estimativa de 0.', `<form id="quote-form"><div class="form-grid">
-              ${field('Cliente / empresa', 'quote-customer', `<select name="customer" required>${personOptions('Cliente') || '<option value="">Cadastre um cliente</option>'}</select>`)}
-              ${field('Evento', 'quote-event', '<input name="event" required maxlength="80" placeholder="Ex.: Festa de aniversário">')}
-              ${field('Produto', 'quote-product', `<select name="productId" required>${productOptions('finished')}</select>`)}
-              ${field('Quantidade total', 'quote-qty', '<input name="qty" type="number" min="1" step="1" required>')}
-              ${field('Preço proposto (R$)', 'quote-price', '<input name="price" type="number" min="0" step="0.01" required>')}
-            </div><div class="form-actions"><button class="btn" type="submit">Calcular e salvar</button></div></form>`)}
-            ${panel('Propostas registradas', 'Compare o preço proposto com o custo estimado.', table(['Evento','Qtd.','Preço','Custo','Margem'], rows, 'Nenhuma proposta cadastrada.'))}
-          </div>`;
-      }
-
-      function unitCost(product) {
-        return product && Number(product.conversion) > 0 ? Number(product.purchasePrice || 0) / Number(product.conversion) : 0;
-      }
-
-      function costPerUnit(productId) {
-        const recipe = state.recipes.find((item) => item.productId === productId);
-        return recipe && Number(recipe.yieldQty) > 0 ? recipeCost(recipe) / Number(recipe.yieldQty) : 0;
-      }
-
-      function renderPricing() {
-        const rows = finishedProducts().map((product) => `<tr><td><strong>${escapeHtml(product.name)}</strong></td><td>${money(costPerUnit(product.id))}</td><td>${money(product.suggestedPrice || 0)}</td><td>${number(product.stock)} ${escapeHtml(product.unit)}</td></tr>`);
-        return `${pageHeading('Faturamento e financeiro', 'Precificação inteligente', 'Simule preço a partir do custo, impostos, taxa de cartão e margem desejada.')}
-          <div class="grid section-grid">
-            ${panel('Simulador de markup', 'Fórmula: custo ÷ (1 − impostos − cartão − margem).', `<form id="pricing-form"><div class="form-grid">
-              ${field('Produto acabado', 'pricing-product', `<select name="productId" required>${productOptions('finished')}</select>`)}
-              ${field('Margem desejada (%)', 'margin', '<input name="margin" type="number" min="0" max="80" step="0.1" value="25" required>')}
-              ${field('Taxas fiscais (%)', 'pricing-tax', `<input name="tax" type="number" min="0" max="40" step="0.01" value="${Number(state.settings.taxRate)}" required>`)}
-              ${field('Cartão / gateway (%)', 'pricing-card', `<input name="card" type="number" min="0" max="20" step="0.01" value="${Number(state.settings.cardRate)}" required>`)}
-            </div><div class="form-actions"><button class="btn" type="submit">Calcular preço sugerido</button></div><div id="pricing-result" class="calc-result" hidden><span>Preço sugerido / unidade</span><strong></strong></div></form>`)}
-            ${panel('Custo estimado dos produtos', 'Sem ficha técnica, o custo aparece como zero.', table(['Produto','Custo un.','Preço simulado','Estoque'], rows, 'Cadastre produtos acabados.'))}
-          </div>`;
-      }
-
-      function renderPayables() {
-        const rows = state.ledger.slice().reverse().map((item) => `<tr><td>${friendlyDate(item.dueDate)}</td><td><span class="tag ${item.kind === 'income' ? 'green' : 'orange'}">${item.kind === 'income' ? 'A receber' : 'A pagar'}</span></td><td>${escapeHtml(item.description)}</td><td>${money(item.amount)}</td><td>${item.paid ? '<span class="tag green">Pago/recebido</span>' : '<span class="tag orange">Em aberto</span>'}</td><td>${item.source === 'Venda' ? 'Venda' : `<button class="btn small secondary" data-action="toggle-ledger" data-id="${escapeHtml(item.id)}">${item.paid ? 'Reabrir' : 'Liquidar'}</button>`}</td></tr>`);
-        return `${pageHeading('Faturamento e financeiro', 'Contas a pagar e receber', 'Organize compromissos e previsão de recebimento.')}
-          <div class="grid section-grid">
-            ${panel('Novo lançamento', 'Lançamentos são locais e não geram boleto ou cobrança.', `<form id="ledger-form"><div class="form-grid">
-              ${field('Tipo', 'ledger-kind', `<select name="kind">${selectOptions([['expense','Conta a pagar'],['income','Conta a receber']],'expense')}</select>`)}
-              ${field('Descrição', 'ledger-description', '<input name="description" required maxlength="80" placeholder="Ex.: Fornecedor ou conta de energia">')}
-              ${field('Valor (R$)', 'ledger-amount', '<input name="amount" type="number" min="0.01" step="0.01" required>')}
-              ${field('Vencimento / previsão', 'ledger-date', `<input name="dueDate" type="date" value="${isoToday()}" required>`)}
-              ${field('Prazo cartão (D+ dias)', 'ledger-settlement', `<input name="settlement" type="number" min="0" max="90" value="${Number(state.settings.cardSettlementDays)}">`)}
-            </div><div class="form-actions"><button class="btn" type="submit">Adicionar lançamento</button></div></form>`)}
-            ${panel('Lançamentos', 'Marque pagamentos e recebimentos para atualizar o fluxo.', table(['Data','Tipo','Descrição','Valor','Situação','Ação'], rows, 'Nenhum lançamento registrado.'))}
-          </div>`;
-      }
-
-      function renderReports() {
-        const paid = state.ledger.filter((item) => item.paid);
-        const income = paid.filter((item) => item.kind === 'income').reduce((sum, item) => sum + Number(item.amount), 0);
-        const expense = paid.filter((item) => item.kind === 'expense').reduce((sum, item) => sum + Number(item.amount), 0);
-        const pending = state.ledger.filter((item) => !item.paid).reduce((sum, item) => sum + (item.kind === 'income' ? 1 : -1) * Number(item.amount), 0);
-        const lossCost = state.losses.reduce((sum, loss) => sum + Number(loss.cost), 0);
-        const rows = [
-          `<tr><td>Entradas recebidas</td><td>${money(income)}</td></tr>`,
-          `<tr><td>Saídas pagas</td><td>${money(expense)}</td></tr>`,
-          `<tr><td>Perdas registradas</td><td>${money(lossCost)}</td></tr>`,
-          `<tr><td><strong>Resultado demonstrativo</strong></td><td><strong>${money(income - expense - lossCost)}</strong></td></tr>`,
-          `<tr><td>Saldo previsto em aberto</td><td>${money(pending)}</td></tr>`
-        ];
-        return `${pageHeading('Faturamento e financeiro', 'Fluxo de caixa e DRE', 'Resumo simples dos lançamentos marcados como pagos/recebidos.')}
-          <div class="grid metrics">${metric('Entradas realizadas', money(income), 'Valores demonstrativos')}${metric('Saídas realizadas', money(expense), 'Contas liquidadas')}${metric('Perdas e quebras', money(lossCost), 'Custo estimado')}${metric('Resultado do período', money(income - expense - lossCost), 'Não é DRE contábil')}</div>
-          ${panel('Resumo gerencial', 'Não substitui escrituração contábil nem extrato bancário.', table(['Indicador','Valor'], rows, 'Sem movimentos.'))}`;
-      }
-
-      function recencyDays(personName) {
-        const dates = state.orders.filter((order) => order.customer === personName).map((order) => new Date(`${order.date}T12:00:00`).getTime());
-        if (!dates.length) return null;
-        return Math.floor((Date.now() - Math.max(...dates)) / 86400000);
-      }
-
-      function rfm(person) {
-        const purchases = state.orders.filter((order) => order.customer === person.name);
-        const days = recencyDays(person.name);
-        const value = purchases.reduce((sum, order) => sum + Number(order.total), 0);
-        const tier = purchases.length >= 5 && value >= 200 ? 'Ouro' : purchases.length >= 2 || value >= 60 ? 'Prata' : 'Bronze';
-        return { purchases, days, value, tier };
-      }
-
-      function renderCrm() {
-        const people = state.people.filter((person) => person.role === 'Cliente');
-        const rows = people.map((person) => {
-          const stats = rfm(person);
-          const badge = stats.days !== null && stats.days >= 90 ? '<span class="tag orange">Reativar</span>' : `<span class="tag ${stats.tier === 'Ouro' ? 'green' : ''}">${stats.tier}</span>`;
-          return `<tr><td><strong>${escapeHtml(person.name)}</strong><br><span class="row-meta">${escapeHtml(person.company || 'Cliente')}</span></td><td>${stats.purchases.length}</td><td>${stats.days === null ? '—' : `${stats.days} dias`}</td><td>${money(stats.value)}</td><td>${badge}</td><td>${person.allergies ? `<span class="tag red">⚠ ${escapeHtml(person.allergies)}</span>` : '<span class="tag">Não informado</span>'}</td></tr>`;
-        });
-        const upcoming = people.filter((person) => {
-          if (!person.birthday) return false;
-          const birthday = new Date(`${person.birthday}T12:00:00`);
-          birthday.setFullYear(today.getFullYear());
-          const days = Math.ceil((birthday - today) / 86400000);
-          return days >= 0 && days <= 15;
-        });
-        return `${pageHeading('CRM e retenção', 'Relacionamento com clientes', 'Acompanhe recorrência, datas comemorativas e alertas de restrições.')}
-          <div class="grid section-grid" style="margin-bottom:16px">
-            ${panel('Aniversários próximos', 'Lembretes locais para os próximos 15 dias.', `<div class="stack">${upcoming.length ? upcoming.map((person) => rowCard(person.name, `Data: ${friendlyDate(person.birthday)} · lembrete para contato`, '<span class="tag orange">Lembrar</span>')).join('') : empty('Nenhum aniversário próximo cadastrado.')}</div>`)}
-            ${panel('Atenção a restrições', 'Confira os dados diretamente com o cliente antes de produzir.', `<div class="stack">${people.filter((person) => person.allergies).length ? people.filter((person) => person.allergies).map((person) => rowCard(person.name, person.allergies, '<span class="tag red">Confirmar</span>')).join('') : empty('Não há observações de alergia registradas.')}</div>`)}
-          </div>
-          ${panel('Segmentação RFM demonstrativa', 'Classificação baseada nos pedidos locais deste protótipo.', table(['Cliente','Pedidos','Recência','Valor total','Segmento','Alergias'], rows, 'Cadastre clientes e registre pedidos para formar segmentos.'))}
-          <p class="inline-hint" style="margin-top:10px">Esta classificação é ilustrativa, não dispara mensagens nem campanhas.</p>`;
-      }
-
-      function renderPartnerships() {
-        const stages = ['Lead', 'Contato feito', 'Proposta enviada', 'Negociação', 'Fechado'];
-        const rows = state.partnerships.map((item) => `<tr><td><strong>${escapeHtml(item.company)}</strong></td><td>${escapeHtml(item.contact)}</td><td>${escapeHtml(item.type)}</td><td><select aria-label="Etapa do funil" data-partnership-stage="${escapeHtml(item.id)}">${selectOptions(stages.map((stage) => [stage, stage]), item.stage)}</select></td><td>${friendlyDate(item.followUp)}</td></tr>`);
-        return `${pageHeading('CRM e retenção', 'Parcerias B2B', 'Organize buffets, cerimonialistas e empresas em um funil simples.')}
-          <div class="grid section-grid">
-            ${panel('Nova oportunidade', 'Use nomes fictícios neste protótipo local.', `<form id="partnership-form"><div class="form-grid">
-              ${field('Empresa / parceiro', 'partner-company', '<input name="company" required maxlength="80">')}
-              ${field('Contato fictício', 'partner-contact', '<input name="contact" required maxlength="80">')}
-              ${field('Tipo de parceria', 'partner-type', `<select name="type">${selectOptions([['Buffet','Buffet'],['Cerimonial','Cerimonialista'],['Empresa','Empresa / RH'],['Outro','Outro']],'Buffet')}</select>`)}
-              ${field('Próximo follow-up', 'partner-date', `<input name="followUp" type="date" value="${isoToday()}">`)}
-            </div><div class="form-actions"><button class="btn" type="submit">Adicionar oportunidade</button></div></form>`)}
-            ${panel('Funil de oportunidades', 'Altere a etapa conforme a conversa avança.', table(['Empresa','Contato','Tipo','Etapa','Follow-up'], rows, 'Nenhuma parceria cadastrada.'))}
-          </div>`;
-      }
-
-      const renderers = {
-        dashboard: renderDashboard,
-        users: renderUsers,
-        clients: renderClients,
-        suppliers: renderSuppliers,
-        people: renderClients,
-        products: renderProducts,
-        settings: renderSettings,
-        recipes: renderRecipes,
-        production: renderProduction,
-        losses: renderLosses,
-        pos: renderPos,
-        orders: renderOrders,
-        quotes: renderQuotes,
-        pricing: renderPricing,
-        payables: renderPayables,
-        reports: renderReports,
-        crm: renderCrm,
-        partnerships: renderPartnerships
-      };
-      let state;
-      let storageKey;
-      let user;
-      let cloudInventory = false;
-      let inventoryReadOnly = false;
-      let localInventorySnapshot = null;
-      let activePage = 'dashboard';
-
-      function render(page = activePage) {
-        activePage = renderers[page] ? page : 'dashboard';
-        workspace.innerHTML = renderers[activePage]();
-        document.querySelectorAll('[data-page]').forEach((button) => {
-          button.setAttribute('aria-current', button.dataset.page === activePage ? 'page' : 'false');
-        });
-      }
-
-      function closeMenus(except) {
-        document.querySelectorAll('.module-menu').forEach((menu) => {
-          if (menu === except) return;
-          const toggle = menu.querySelector('.module-toggle');
-          const dropdown = menu.querySelector('.dropdown');
-          toggle.setAttribute('aria-expanded', 'false');
-          dropdown.hidden = true;
-        });
-      }
-
-      function validateCpf(value) {
-        const cpf = String(value).replace(/\D/g, '');
-        if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
-        let sum = 0;
-        for (let i = 0; i < 9; i++) sum += Number(cpf[i]) * (10 - i);
-        let digit = (sum * 10) % 11;
-        if (digit === 10) digit = 0;
-        if (digit !== Number(cpf[9])) return false;
-        sum = 0;
-        for (let i = 0; i < 10; i++) sum += Number(cpf[i]) * (11 - i);
-        digit = (sum * 10) % 11;
-        if (digit === 10) digit = 0;
-        return digit === Number(cpf[10]);
-      }
-
-      function validateCnpj(value) {
-        const cnpj = /^[a-z0-9./\-\s]+$/i.test(String(value))
-          ? String(value).replace(/[^a-z0-9]/gi, '').toUpperCase()
-          : '';
-        if (!/^[A-Z0-9]{12}\d{2}$/.test(cnpj) || /^([A-Z0-9])\1{13}$/.test(cnpj)) return false;
-        const check = (base, weights) => {
-          const sum = [...base].reduce((total, character, index) =>
-            total + (character.charCodeAt(0) - 48) * weights[index], 0);
-          const remainder = sum % 11;
-          return remainder < 2 ? 0 : 11 - remainder;
-        };
-        const first = check(cnpj.slice(0, 12), [5,4,3,2,9,8,7,6,5,4,3,2]);
-        const second = check(cnpj.slice(0, 12) + first, [6,5,4,3,2,9,8,7,6,5,4,3,2]);
-        return first === Number(cnpj[12]) && second === Number(cnpj[13]);
-      }
-
-      async function handleFocusOut(target) {
-        const cpfHints = {
-          'cpf': 'cpf-hint',
-          'rep-cpf': 'rep-cpf-hint',
-          'user-cpf': 'user-cpf-hint',
-          'supplier-cpf': 'supplier-cpf-hint'
-        };
-        const cnpjHints = {
-          'cnpj': 'cnpj-hint',
-          'supplier-cnpj': 'supplier-cnpj-hint'
-        };
-        if (cpfHints[target.id]) {
-          const valid = !target.value || validateCpf(target.value);
-          target.setAttribute('aria-invalid', String(!valid));
-          const hint = document.getElementById(cpfHints[target.id]);
-          if (hint) hint.textContent = valid ? 'CPF válido.' : 'CPF inválido: confira os dígitos.';
-        } else if (cnpjHints[target.id]) {
-          const valid = !target.value || validateCnpj(target.value);
-          target.setAttribute('aria-invalid', String(!valid));
-          const hint = document.getElementById(cnpjHints[target.id]);
-          if (hint) hint.textContent = valid ? 'CNPJ válido.' : 'CNPJ inválido: confira os dígitos.';
-        } else if (target.id === 'cep' || target.id === 'supplier-cep') {
-          const postalCode = target.value.replace(/\D/g, '');
-          if (postalCode.length !== 8) return;
-          const response = await fetch(`https://viacep.com.br/ws/${postalCode}/json/`, { cache: 'no-store' });
-          if (!response.ok) throw new Error('Serviço de CEP indisponível.');
-          const result = await response.json();
-          if (result.erro) throw new Error('CEP não encontrado.');
-          const cityId = target.id === 'supplier-cep' ? 'supplier-city' : 'city';
-          const addressId = target.id === 'supplier-cep' ? 'supplier-address' : 'address';
-          const cityEl = document.getElementById(cityId);
-          const addressEl = document.getElementById(addressId);
-          if (cityEl) cityEl.value = result.localidade || '';
-          if (addressEl) addressEl.value = [result.logradouro, result.bairro].filter(Boolean).join(', ');
-          showNotice('Endereço preenchido pelo ViaCEP.', false);
-        }
-      }
-
-      function collectClientAllergies(form) {
-        const checked = [...form.querySelectorAll('input[name="allergyPreset"]:checked')]
-          .map((input) => input.value.trim())
-          .filter(Boolean);
-        const otherRaw = form.querySelector('[name="allergiesOther"]')?.value || '';
-        const others = otherRaw
-          .split(',')
-          .map((item) => item.trim())
-          .filter(Boolean);
-        const seen = new Set();
-        const combined = [];
-        for (const item of [...checked, ...others]) {
-          const key = item.toLowerCase();
-          if (!seen.has(key)) {
-            seen.add(key);
-            combined.push(item);
-          }
-        }
-        return combined.join(', ');
-      }
-
-      function recordLocalMovement(product, delta, type, reason, purchaseQuantity = null) {
-        state.inventoryMovements.unshift({
-          id: makeId(),
-          productId: product.id,
-          productName: product.name,
-          type,
-          quantityDelta: delta,
-          unit: product.unit,
-          purchaseQuantity,
-          balanceAfter: Number(product.stock),
-          reason,
-          createdAt: new Date().toISOString()
-        });
-      }
-
-      function updateProductStock(productId, delta, type = 'adjustment_in', reason = 'Ajuste local') {
-        const product = currentProduct(productId);
-        if (!product) throw new Error('Produto não encontrado.');
-        const next = Number(product.stock) + Number(delta);
-        if (next < 0) throw new Error(`Estoque insuficiente de ${product.name}. Disponível: ${number(product.stock)} ${product.unit}.`);
-        product.stock = next;
-        recordLocalMovement(product, Number(delta), type, reason);
-      }
-
-      async function handleCloudInventorySubmit(form, value) {
-        const inventoryForms = new Set([
-          'product-form', 'movement-form', 'recipe-form', 'production-form',
-          'loss-form', 'pos-form'
-        ]);
-        if (!inventoryForms.has(form.id)) return false;
-        if (inventoryReadOnly) throw new Error('A assinatura não está vigente. O estoque na nuvem está disponível somente para consulta.');
-
-        const idempotencyKey = requestIdFor(form);
-        if (form.id === 'product-form') {
-          await apiRequest('/api/kitchen/inventory/products', {
-            method: 'POST',
-            body: JSON.stringify({
-              idempotencyKey,
-              name: value('name'),
-              kind: value('kind'),
-              unit: value('unit'),
-              purchaseUnit: value('purchaseUnit'),
-              conversion: Number(value('conversion')),
-              stock: Number(value('stock')),
-              purchasePrice: Number(value('purchasePrice'))
-            })
-          });
-          activePage = 'products';
-        } else if (form.id === 'movement-form') {
-          const type = value('type');
-          const movement = {
-            idempotencyKey,
-            productId: value('productId'),
-            type,
-            direction: type === 'receipt' ? 'in' : value('direction'),
-            reason: value('reason')
-          };
-          if (type === 'receipt') {
-            movement.purchaseQuantity = Number(value('purchaseQuantity'));
-            if (value('purchasePrice')) movement.purchasePrice = Number(value('purchasePrice'));
-          } else {
-            movement.qty = Number(value('qty'));
-          }
-          await apiRequest('/api/kitchen/inventory/movements', {
-            method: 'POST',
-            body: JSON.stringify(movement)
-          });
-          activePage = 'products';
-        } else if (form.id === 'recipe-form') {
-          const items = [...form.querySelectorAll('.recipe-line')].map((line) => ({
-            productId: line.querySelector('[name="ingredientId"]').value,
-            qty: Number(line.querySelector('[name="ingredientQty"]').value)
-          }));
-          await apiRequest('/api/kitchen/inventory/recipes', {
-            method: 'POST',
-            body: JSON.stringify({
-              idempotencyKey,
-              productId: value('productId'),
-              name: value('name'),
-              yieldQty: Number(value('yieldQty')),
-              items
-            })
-          });
-          activePage = 'recipes';
-        } else if (form.id === 'production-form') {
-          const recipe = state.recipes.find((item) => item.id === value('recipeId'));
-          const batches = Number(value('batches'));
-          if (!recipe || !Number.isInteger(batches) || batches < 1) throw new Error('Selecione uma ficha e uma quantidade de lotes válida.');
-          await apiRequest('/api/kitchen/inventory/production', {
-            method: 'POST',
-            body: JSON.stringify({
-              idempotencyKey,
-              recipeId: recipe.id,
-              batches
-            })
-          });
-          state.ledger.push({
-            id: makeId(), kind: 'expense', description: `Custo de produção: ${recipe.name}`,
-            amount: recipeCost(recipe) * batches, dueDate: isoToday(), paid: true, source: 'Produção local'
-          });
-          activePage = 'production';
-        } else if (form.id === 'loss-form') {
-          const response = await apiRequest('/api/kitchen/inventory/losses', {
-            method: 'POST',
-            body: JSON.stringify({
-              idempotencyKey,
-              productId: value('productId'),
-              qty: Number(value('qty')),
-              reason: value('reason')
-            })
-          });
-          if (response.loss) {
-            state.ledger.push({
-              id: makeId(), kind: 'expense', description: `Perda: ${productName(response.loss.productId)}`,
-              amount: Number(response.loss.cost) || 0, dueDate: isoToday(), paid: true, source: 'Perda local'
-            });
-          }
-          activePage = 'losses';
-        } else if (form.id === 'pos-form') {
-          const product = currentProduct(value('productId'));
-          const qty = Number(value('qty'));
-          const price = Number(value('price'));
-          if (!product || qty < 1 || !Number.isInteger(qty) || price < 0) throw new Error('Confira o produto, a quantidade e o preço.');
-          const customer = value('customer') || 'Venda balcão';
-          const person = state.people.find((item) => item.name === customer);
-          const total = qty * price;
-          await apiRequest('/api/kitchen/inventory/sales', {
-            method: 'POST',
-            body: JSON.stringify({
-              idempotencyKey,
-              productId: product.id,
-              qty
-            })
-          });
-          state.orders.push({
-            id: makeId(), customer, productId: product.id, qty, total,
-            date: isoToday(), deliveryDate: isoToday(), status: 'delivered',
-            channel: 'Balcão', allergy: person?.allergies || ''
-          });
-          state.ledger.push({
-            id: makeId(), kind: 'income', description: `Venda balcão · ${product.name}`, amount: total,
-            dueDate: value('payment') === 'credit' ? addDays(isoToday(), state.settings.cardSettlementDays) : isoToday(),
-            paid: value('payment') !== 'credit', source: 'Venda local'
-          });
-          activePage = 'pos';
-        }
-        await refreshCloudInventory();
-        return true;
-      }
-
-      async function handleSubmit(form) {
-        const formData = new FormData(form);
-        const value = (key) => formData.get(key)?.toString().trim() || '';
-        if (cloudInventory && await handleCloudInventorySubmit(form, value)) {
-          if (saveData()) {
-            showNotice('Estoque salvo no servidor. As demais telas do Kitchen continuam locais neste protótipo.');
-            render(activePage);
-          }
-          return;
-        }
-        if (form.id === 'user-form') {
-          if (!validateCpf(value('cpf'))) throw new Error('Informe um CPF válido para o usuário.');
-          if (!value('name') || !value('email')) throw new Error('Informe o nome completo e o e-mail de acesso do usuário.');
-          const titularName = user?.name || user?.email || 'Titular da conta';
-          const newUser = {
-            id: makeId(),
-            name: value('name'),
-            cpf: value('cpf'),
-            email: value('email').toLowerCase(),
-            phone: value('phone'),
-            jobTitle: value('jobTitle') || 'Confeitaria / Produção',
-            accessLevel: value('accessLevel') || 'user',
-            status: 'Ativo',
-            linkedOwner: titularName,
-            organizationId: user?.organizationId || user?.id || 'local'
-          };
-          if (!demoMode && (user?.accessRole === 'master' || user?.organizationRole === 'owner' ||
-              (user?.accessLevel === 'manager' && user?.subscription?.active === true))) {
-            try {
-              const inviteResponse = await apiRequest('/api/organization/invitations', {
-                method: 'POST',
-                body: JSON.stringify({
-                  nome: newUser.name,
-                  email: newUser.email,
-                  accessLevel: newUser.accessLevel
-                })
-              });
-              if (inviteResponse?.invitationUrl) {
-                newUser.invitationUrl = inviteResponse.invitationUrl;
-                newUser.status = 'Convite ativo';
-              }
-            } catch (inviteError) {
-              console.warn('Convite na nuvem não gerado, mantendo vínculo local:', inviteError.message);
-            }
-          }
-          if (!Array.isArray(state.users)) state.users = [];
-          state.users.push(newUser);
-          activePage = 'users';
-        } else if (form.id === 'client-form' || form.id === 'person-form') {
-          const type = value('type');
-          if (type === 'pf' && !validateCpf(value('cpf'))) throw new Error('Informe um CPF válido para o cliente.');
-          if (type === 'pj') {
-            if (!value('cnpj') || !validateCnpj(value('cnpj'))) throw new Error('Informe um CNPJ válido para a empresa.');
-            if (!value('company')) throw new Error('Informe a razão social da empresa.');
-            if (!value('repName')) throw new Error('Informe o nome completo do representante da empresa.');
-            if (!value('repCpf') || !validateCpf(value('repCpf'))) throw new Error('Informe um CPF válido para o representante da empresa.');
-            if (!value('repPhone')) throw new Error('Informe o telefone ou WhatsApp do representante da empresa.');
-          }
-          const defaultCreditLimit = type === 'pj' ? 2500 : 1000;
-          const allergies = form.id === 'client-form' ? collectClientAllergies(form) : value('allergies');
-          state.people.push({
-            id: makeId(),
-            name: value('name'),
-            role: 'Cliente',
-            type,
-            cpf: type === 'pf' ? value('cpf') : '',
-            cnpj: type === 'pj' ? value('cnpj') : '',
-            company: type === 'pj' ? value('company') : '',
-            email: value('email'),
-            phone: value('phone'),
-            birthday: type === 'pf' ? value('birthday') : value('repBirthday'),
-            allergies,
-            creditLimit: defaultCreditLimit,
-            invoiceDays: 0,
-            cep: value('cep'),
-            city: value('city'),
-            address: value('address'),
-            representative: type === 'pj' ? {
-              name: value('repName'),
-              cpf: value('repCpf'),
-              role: value('repRole'),
-              phone: value('repPhone'),
-              email: value('repEmail'),
-              birthday: value('repBirthday')
-            } : null
-          });
-          activePage = 'clients';
-        } else if (form.id === 'supplier-form') {
-          const type = value('type');
-          if (type === 'pj' && (!value('cnpj') || !validateCnpj(value('cnpj')))) {
-            throw new Error('Informe um CNPJ válido para o fornecedor.');
-          }
-          if (type === 'pf' && (!value('cpf') || !validateCpf(value('cpf')))) {
-            throw new Error('Informe um CPF válido para o fornecedor.');
-          }
-          state.people.push({
-            id: makeId(),
-            name: value('name'),
-            role: 'Fornecedor',
-            type,
-            cnpj: type === 'pj' ? value('cnpj') : '',
-            cpf: type === 'pf' ? value('cpf') : '',
-            company: value('company'),
-            category: value('category'),
-            repName: value('repName'),
-            phone: value('phone'),
-            email: value('email'),
-            leadTimeDays: Number(value('leadTimeDays')) || 0,
-            paymentTerms: value('paymentTerms') || 'À vista / PIX',
-            cep: value('cep'),
-            city: value('city'),
-            address: value('address')
-          });
-          activePage = 'suppliers';
-        } else if (form.id === 'product-form') {
-          const product = {
-            id: makeId(), name: value('name'), kind: value('kind'), unit: value('unit'), purchaseUnit: value('purchaseUnit'),
-            conversion: Number(value('conversion')), stock: Number(value('stock')), purchasePrice: Number(value('purchasePrice')) || 0
-          };
-          state.products.push(product);
-          if (product.stock > 0) recordLocalMovement(product, product.stock, 'opening', 'Saldo inicial do cadastro');
-          activePage = 'products';
-        } else if (form.id === 'settings-form') {
-          state.settings = {
-            taxRate: Number(value('taxRate')), cardRate: Number(value('cardRate')),
-            cardSettlementDays: Number(value('cardSettlementDays')), dailyCapacity: Number(value('dailyCapacity'))
-          };
-          activePage = 'settings';
-        } else if (form.id === 'recipe-form') {
-          const lineElements = [...form.querySelectorAll('.recipe-line')];
-          const items = lineElements.map((line) => ({
-            productId: line.querySelector('[name="ingredientId"]').value,
-            qty: Number(line.querySelector('[name="ingredientQty"]').value)
-          }));
-          if (!items.length || items.some((item) => !item.productId || item.qty <= 0)) throw new Error('Informe pelo menos um insumo e uma quantidade válida.');
-          state.recipes.push({ id: makeId(), name: value('name'), productId: value('productId'), yieldQty: Number(value('yieldQty')), items });
-          activePage = 'recipes';
-        } else if (form.id === 'production-form') {
-          const recipe = state.recipes.find((item) => item.id === value('recipeId'));
-          const batches = Number(value('batches'));
-          if (!recipe || !Number.isInteger(batches) || batches < 1) throw new Error('Selecione uma ficha e uma quantidade de lotes válida.');
-          const requirements = new Map();
-          recipe.items.forEach((item) => {
-            requirements.set(item.productId, (requirements.get(item.productId) || 0) + Number(item.qty) * batches);
-          });
-          requirements.forEach((requiredQty, productId) => {
-            const product = currentProduct(productId);
-            if (!product || Number(product.stock) < requiredQty) {
-              throw new Error(`Estoque insuficiente de ${product?.name || 'insumo'}. Necessário: ${number(requiredQty)} ${product?.unit || ''}; disponível: ${number(product?.stock || 0)} ${product?.unit || ''}.`);
-            }
-          });
-          requirements.forEach((requiredQty, productId) => updateProductStock(productId, -requiredQty, 'production_out', `Consumo da ordem ${recipe.name}`));
-          updateProductStock(recipe.productId, Number(recipe.yieldQty) * batches, 'production_in', `Produção da ordem ${recipe.name}`);
-          state.productionOrders.unshift({
-            id: makeId(), recipeId: recipe.id, recipeName: recipe.name,
-            batches, outputQty: Number(recipe.yieldQty) * batches, createdAt: new Date().toISOString()
-          });
-          state.ledger.push({ id: makeId(), kind: 'expense', description: `Custo de produção: ${recipe.name}`, amount: recipeCost(recipe) * batches, dueDate: isoToday(), paid: true, source: 'Produção' });
-          activePage = 'production';
-        } else if (form.id === 'loss-form') {
-          const product = currentProduct(value('productId'));
-          const qty = Number(value('qty'));
-          if (!product || qty <= 0) throw new Error('Selecione o item e informe uma quantidade válida.');
-          updateProductStock(product.id, -qty, 'loss', value('reason'));
-          const cost = (product.kind === 'finished' ? costPerUnit(product.id) : unitCost(product)) * qty;
-          state.losses.push({ id: makeId(), productId: product.id, qty, reason: value('reason'), cost, date: isoToday() });
-          state.ledger.push({ id: makeId(), kind: 'expense', description: `Perda: ${product.name}`, amount: cost, dueDate: isoToday(), paid: true, source: 'Perda' });
-          activePage = 'losses';
-        } else if (form.id === 'pos-form') {
-          const product = currentProduct(value('productId'));
-          const qty = Number(value('qty'));
-          const price = Number(value('price'));
-          if (!product || qty < 1 || !Number.isInteger(qty) || price < 0) throw new Error('Confira o produto, a quantidade e o preço.');
-          updateProductStock(product.id, -qty, 'sale', 'Venda no PDV');
-          const customer = value('customer') || 'Venda balcão';
-          const person = state.people.find((item) => item.name === customer);
-          const total = qty * price;
-          state.orders.push({ id: makeId(), customer, productId: product.id, qty, total, date: isoToday(), deliveryDate: isoToday(), status: 'delivered', channel: 'Balcão', allergy: person?.allergies || '' });
-          state.ledger.push({ id: makeId(), kind: 'income', description: `Venda balcão · ${product.name}`, amount: total, dueDate: value('payment') === 'credit' ? addDays(isoToday(), state.settings.cardSettlementDays) : isoToday(), paid: value('payment') !== 'credit', source: 'Venda' });
-          activePage = 'pos';
-        } else if (form.id === 'movement-form') {
-          const product = currentProduct(value('productId'));
-          if (!product) throw new Error('Produto não encontrado.');
-          const type = value('type');
-          let delta;
-          let movementType;
-          let purchaseQuantity = null;
-          if (type === 'receipt') {
-            purchaseQuantity = Number(value('purchaseQuantity'));
-            if (!Number.isFinite(purchaseQuantity) || purchaseQuantity <= 0) throw new Error('Informe uma quantidade comprada válida.');
-            delta = purchaseQuantity * Number(product.conversion);
-            if (value('purchasePrice')) product.purchasePrice = Number(value('purchasePrice'));
-            movementType = 'receipt';
-          } else {
-            const qty = Number(value('qty'));
-            if (!Number.isFinite(qty) || qty <= 0) throw new Error('Informe uma quantidade de ajuste válida.');
-            delta = value('direction') === 'out' ? -qty : qty;
-            movementType = delta < 0 ? 'adjustment_out' : 'adjustment_in';
-          }
-          updateProductStock(product.id, delta, movementType, value('reason'));
-          const lastMovement = state.inventoryMovements[0];
-          if (lastMovement && purchaseQuantity !== null) lastMovement.purchaseQuantity = purchaseQuantity;
-          activePage = 'products';
-        } else if (form.id === 'order-form') {
-          const deliveryDate = value('deliveryDate');
-          const dateCount = state.orders.filter((order) => order.deliveryDate === deliveryDate && order.channel === 'Encomenda').length;
-          if (dateCount >= Number(state.settings.dailyCapacity)) throw new Error('Capacidade da cozinha atingida para essa data.');
-          const qty = Number(value('qty'));
-          if (!Number.isInteger(qty) || qty < 1) throw new Error('Informe uma quantidade válida.');
-          const customer = value('customer');
-          const person = state.people.find((item) => item.name === customer);
-          state.orders.push({
-            id: makeId(), customer, productId: value('productId'), qty, total: Number(value('total')),
-            date: isoToday(), deliveryDate, status: 'kitchen', channel: 'Encomenda', allergy: person?.allergies || ''
-          });
-          activePage = 'orders';
-        } else if (form.id === 'quote-form') {
-          const productId = value('productId');
-          const qty = Number(value('qty'));
-          const cost = costPerUnit(productId) * qty;
-          const price = Number(value('price'));
-          state.quotes.push({ id: makeId(), event: value('event'), customer: value('customer'), productId, qty, cost, price, margin: price > 0 ? ((price - cost) / price) * 100 : 0 });
-          activePage = 'quotes';
-        } else if (form.id === 'pricing-form') {
-          const productId = value('productId');
-          const cost = costPerUnit(productId);
-          const tax = Number(value('tax')) / 100;
-          const card = Number(value('card')) / 100;
-          const margin = Number(value('margin')) / 100;
-          const denominator = 1 - tax - card - margin;
-          if (cost <= 0) throw new Error('Cadastre uma ficha técnica antes de calcular o preço.');
-          if (denominator <= 0) throw new Error('A soma de impostos, taxa e margem deve ser menor que 100%.');
-          const price = cost / denominator;
-          const result = document.getElementById('pricing-result');
-          result.querySelector('strong').textContent = money(price);
-          result.hidden = false;
-          const product = currentProduct(productId);
-          product.suggestedPrice = price;
-          saveData();
-          return;
-        } else if (form.id === 'ledger-form') {
-          const date = value('dueDate');
-          state.ledger.push({
-            id: makeId(), kind: value('kind'), description: value('description'), amount: Number(value('amount')),
-            dueDate: date, paid: false, source: value('kind') === 'income' && Number(value('settlement')) ? `Cartão D+${value('settlement')}` : 'Manual'
-          });
-          activePage = 'payables';
-        } else if (form.id === 'partnership-form') {
-          state.partnerships.push({ id: makeId(), company: value('company'), contact: value('contact'), type: value('type'), followUp: value('followUp'), stage: 'Lead' });
-          activePage = 'partnerships';
-        } else {
-          return;
-        }
-        if (saveData()) {
-          showNotice('Alterações salvas somente neste navegador.');
-          render(activePage);
-        }
-      }
-
-      function addDays(date, days) {
-        const result = new Date(`${date}T12:00:00`);
-        result.setDate(result.getDate() + Number(days || 0));
-        return result.toISOString().slice(0, 10);
-      }
-
-      function handleChange(target) {
-        if (target.id === 'client-type' || target.id === 'person-type') {
-          const isCompany = target.value === 'pj';
-          const pfBox = document.getElementById('client-pf') || document.getElementById('person-pf');
-          const pjBox = document.getElementById('client-pj') || document.getElementById('person-pj');
-          const repBox = document.getElementById('client-pj-rep');
-          if (pfBox) pfBox.hidden = isCompany;
-          if (pjBox) pjBox.hidden = !isCompany;
-          if (repBox) repBox.hidden = !isCompany;
-          const cpfInput = document.getElementById('cpf');
-          const cnpjInput = document.getElementById('cnpj');
-          const companyInput = document.getElementById('client-company');
-          const repNameInput = document.getElementById('rep-name');
-          const repCpfInput = document.getElementById('rep-cpf');
-          const repPhoneInput = document.getElementById('rep-phone');
-          if (cpfInput) cpfInput.required = !isCompany;
-          if (cnpjInput) cnpjInput.required = isCompany;
-          if (companyInput) companyInput.required = isCompany;
-          if (repNameInput) repNameInput.required = isCompany;
-          if (repCpfInput) repCpfInput.required = isCompany;
-          if (repPhoneInput) repPhoneInput.required = isCompany;
-          const creditLimitInput = document.getElementById('credit-limit');
-          const invoiceDaysInput = document.getElementById('invoice-days');
-          if (creditLimitInput) creditLimitInput.value = isCompany ? '2500.00' : '1000.00';
-          if (invoiceDaysInput) invoiceDaysInput.value = '0';
-        } else if (target.id === 'supplier-type') {
-          const isCompany = target.value === 'pj';
-          const pjBox = document.getElementById('supplier-pj');
-          const pfBox = document.getElementById('supplier-pf');
-          const cnpjInput = document.getElementById('supplier-cnpj');
-          const cpfInput = document.getElementById('supplier-cpf');
-          if (pjBox) pjBox.hidden = !isCompany;
-          if (pfBox) pfBox.hidden = isCompany;
-          if (cnpjInput) cnpjInput.required = isCompany;
-          if (cpfInput) cpfInput.required = !isCompany;
-        } else if (target.matches('[data-user-access]')) {
-          if (!Array.isArray(state.users)) state.users = [];
-          const member = state.users.find((item) => item.id === target.dataset.userAccess);
-          if (!member) throw new Error('Usuário não encontrado.');
-          member.accessLevel = target.value;
-          if (saveData()) {
-            showNotice('Nível de acesso do usuário atualizado.');
-            render('users');
-          }
-        } else if (target.id === 'movement-type') {
-          const isReceipt = target.value === 'receipt';
-          document.getElementById('receipt-fields').hidden = !isReceipt;
-          document.getElementById('adjustment-fields').hidden = isReceipt;
-          document.querySelector('#receipt-fields [name="purchaseQuantity"]').required = isReceipt;
-          document.querySelector('#adjustment-fields [name="qty"]').required = !isReceipt;
-        } else if (target.matches('#pos-form [name="customer"]')) {
-          const person = state.people.find((item) => item.name === target.value);
-          const warning = document.getElementById('allergy-warning');
-          warning.hidden = !person?.allergies;
-          warning.textContent = person?.allergies ? `Atenção: observação registrada para este cliente: ${person.allergies}. Confirme diretamente antes do pedido.` : '';
-        } else if (target.matches('[data-order-status]')) {
-          const order = state.orders.find((item) => item.id === target.dataset.orderStatus);
-          if (!order) throw new Error('Pedido não encontrado.');
-          order.status = target.value;
-          if (saveData()) render('orders');
-        } else if (target.matches('[data-partnership-stage]')) {
-          const partner = state.partnerships.find((item) => item.id === target.dataset.partnershipStage);
-          if (!partner) throw new Error('Oportunidade não encontrada.');
-          partner.stage = target.value;
-          if (saveData()) render('partnerships');
-        }
-      }
-
-      function handleClick(target) {
-        const toggle = target.closest('.module-toggle');
-        if (toggle) {
-          const menu = toggle.closest('.module-menu');
-          const dropdown = menu.querySelector('.dropdown');
-          const shouldOpen = toggle.getAttribute('aria-expanded') !== 'true';
-          closeMenus(menu);
-          toggle.setAttribute('aria-expanded', String(shouldOpen));
-          dropdown.hidden = !shouldOpen;
-          return;
-        }
-        const pageButton = target.closest('[data-page]');
-        if (pageButton) {
-          render(pageButton.dataset.page);
-          closeMenus();
-          return;
-        }
-        const action = target.closest('[data-action]');
-        if (!action) return;
-        if (action.dataset.action === 'add-recipe-line') {
-          document.getElementById('recipe-lines')?.insertAdjacentHTML('beforeend', recipeLine());
-        } else if (action.dataset.action === 'remove-recipe-line') {
-          const lines = document.querySelectorAll('.recipe-line');
-          if (lines.length > 1) action.closest('.recipe-line').remove();
-          else showNotice('A ficha técnica precisa ter ao menos um insumo.', true);
-        } else if (action.dataset.action === 'toggle-ledger') {
-          const item = state.ledger.find((entry) => entry.id === action.dataset.id);
-          if (!item) throw new Error('Lançamento não encontrado.');
-          item.paid = !item.paid;
-          if (saveData()) render('payables');
-        } else if (action.dataset.action === 'toggle-user-status') {
-          if (!Array.isArray(state.users)) state.users = [];
-          const member = state.users.find((entry) => entry.id === action.dataset.id);
-          if (!member) throw new Error('Usuário não encontrado.');
-          member.status = member.status === 'Inativo' ? 'Ativo' : 'Inativo';
-          if (saveData()) {
-            showNotice(`Acesso do usuário ${member.status === 'Ativo' ? 'reativado' : 'desativado'}.`);
-            render('users');
-          }
-        }
-      }
-
-      function showFatal(message) {
-        workspace.innerHTML = `<section class="panel"><h1>Não foi possível abrir o Kitchen</h1><p>${escapeHtml(message)}</p><a class="btn" href="/">Voltar à prateleira</a></section>`;
-      }
-
-      function kitchenLoginUrl() {
-        return typeof loginUrlForCurrentPage === 'function'
-          ? loginUrlForCurrentPage()
-          : '/login?next=%2Fkitchen';
-      }
-
-      document.addEventListener('click', (event) => {
-        try {
-          if (!event.target.closest('.module-menu')) closeMenus();
-          handleClick(event.target);
-        } catch (error) {
-          showNotice(error.message || 'Não foi possível concluir a operação.', true);
-        }
-      });
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') closeMenus();
-      });
-      document.addEventListener('submit', async (event) => {
-        if (!event.target.matches('form')) return;
-        event.preventDefault();
-        const form = event.target;
-        const submitButton = form.querySelector('button[type="submit"]');
-        if (submitButton?.disabled) return;
-        if (submitButton) submitButton.disabled = true;
-        try {
-          await handleSubmit(form);
-        } catch (error) {
-          showNotice(error.message || 'Confira os dados e tente novamente.', true);
-        } finally {
-          if (submitButton?.isConnected) submitButton.disabled = false;
-        }
-      });
-      document.addEventListener('change', (event) => {
-        try { handleChange(event.target); }
-        catch (error) { showNotice(error.message || 'Não foi possível atualizar o registro.', true); }
-      });
-      document.addEventListener('focusout', (event) => {
-        handleFocusOut(event.target).catch((error) => {
-          showNotice(error.message || 'Não foi possível validar o campo.', true);
-        });
-      });
-
-      async function initialize() {
-        try {
-          if (demoMode) {
-            user = {
-              id: 'demo-kitchen',
-              organizationId: 'demo-kitchen',
-              name: 'Demonstração',
-              accessRole: 'demo',
-              organizationRole: 'owner',
-              accessLevel: 'manager',
-              subscription: { plan: 'basic', active: false, modules: [] }
-            };
-          } else {
-            const storedSession = getActiveSession();
-            if (!storedSession) {
-              window.location.replace(kitchenLoginUrl());
-              return;
-            }
-            const response = await fetch('/api/auth/session', {
-              credentials: 'same-origin',
-              cache: 'no-store',
-              headers: masterOrganizationHeaders(storedSession.user)
-            });
-            if (response.status === 401 || response.status === 403) {
-              clearStoredSession();
-              window.location.replace(kitchenLoginUrl());
-              return;
-            }
-            if (!response.ok) throw new Error(`Não foi possível validar a sessão (HTTP ${response.status}).`);
-            user = await response.json();
-            if (!user || typeof user !== 'object') throw new Error('Resposta de sessão inválida.');
-          }
-
-          document.getElementById('user-name').textContent = user.name || user.email || 'Conta';
-          if (demoMode) {
-            const storageNote = document.getElementById('storage-note');
-            storageNote.textContent =
-              'Modo demonstração: dados fictícios ficam somente neste navegador. Não use informações reais de clientes ou da empresa; nenhuma operação é enviada ao servidor.';
-            document.querySelector('.footer-note').textContent =
-              'Kitchen · Demonstração local; os dados podem ser apagados pelo navegador.';
-          }
-          cloudInventory = !demoMode && (user.accessRole === 'master' ||
-            (user.subscription?.plan === 'pro' &&
-             Array.isArray(user.subscription.modules) &&
-             user.subscription.modules.includes('kitchen')));
-          inventoryReadOnly = cloudInventory &&
-            user.accessRole !== 'master' &&
-            user.subscription.active !== true;
-          if (cloudInventory) {
-            const storageNote = document.getElementById('storage-note');
-            if (user.accessRole === 'master') {
-              storageNote.textContent =
-                `Acesso master à organização ${user.organizationName || user.organizationId}. As operações são registradas na auditoria. `;
-              const switchOrganization = document.createElement('a');
-              switchOrganization.href = '/admin';
-              switchOrganization.textContent = 'Selecionar outra organização';
-              storageNote.appendChild(switchOrganization);
-            } else {
-              storageNote.innerHTML = inventoryReadOnly
-                ? '<span aria-hidden="true">ⓘ</span><span><strong>Estoque em modo de consulta:</strong> a assinatura não está vigente. Produtos, fichas, produção, perdas e movimentações estão no PostgreSQL; ações de escrita exigem uma assinatura ativa. As demais telas continuam locais neste protótipo.</span>'
-                : '<span aria-hidden="true">ⓘ</span><span><strong>Estoque sincronizado:</strong> produtos, fichas, produção, perdas e movimentações estão no PostgreSQL da organização. Os dados locais anteriores não são importados e permanecem neste navegador; as demais telas também continuam locais neste protótipo.</span>';
-            }
-            document.getElementById('storage-note').classList.add('cloud-note');
-            document.querySelector('.footer-note').textContent = 'Kitchen · Estoque sincronizado por organização; demais rotinas ainda demonstrativas.';
-          }
-          storageKey = dataKeyFor(user);
-          const stored = localStorage.getItem(storageKey);
-          if (stored === null) {
-            state = initialData(!cloudInventory);
-          } else {
-            try { state = JSON.parse(stored); }
-            catch { throw new Error('Os dados locais do Kitchen estão corrompidos. Não foram sobrescritos.'); }
-            if (!validData(state)) throw new Error('Os dados locais do Kitchen têm formato inválido. Não foram sobrescritos.');
-            state = { ...initialData(!cloudInventory), ...state };
-          }
-          if (!Array.isArray(state.users)) state.users = initialData(true).users;
-          if (!Array.isArray(state.inventoryMovements)) state.inventoryMovements = [];
-          if (!Array.isArray(state.productionOrders)) state.productionOrders = [];
-          if (!demoMode && (user.accessRole === 'master' || user.organizationRole === 'owner' ||
-              (user.accessLevel === 'manager' && user.subscription?.active === true))) {
-            try {
-              const members = await apiRequest('/api/organization/members');
-              if (Array.isArray(members)) {
-                const titularName = user.name || user.email || 'Titular da conta';
-                for (const member of members) {
-                  if (member.organization_role === 'owner' || member.id_usuario === user.id) continue;
-                  const existing = state.users.find((u) => u.email?.toLowerCase() === member.email?.toLowerCase());
-                  if (!existing) {
-                    state.users.push({
-                      id: member.id_usuario,
-                      name: member.nome,
-                      email: member.email,
-                      phone: '',
-                      jobTitle: 'Membro da organização',
-                      accessLevel: member.access_level || 'user',
-                      status: member.status_conta === 'ativo' && !member.deleted_at ? 'Ativo' : 'Inativo',
-                      linkedOwner: titularName,
-                      organizationId: user.organizationId
-                    });
-                  }
-                }
-              }
-            } catch {
-              // Mantém lista local de usuários caso a consulta de membros não esteja disponível
-            }
-          }
-          if (cloudInventory) {
-            localInventorySnapshot = {
-              products: state.products,
-              recipes: state.recipes,
-              losses: state.losses,
-              inventoryMovements: state.inventoryMovements,
-              productionOrders: state.productionOrders
-            };
-            state.products = [];
-            state.recipes = [];
-            state.losses = [];
-            state.inventoryMovements = [];
-            state.productionOrders = [];
-            try {
-              await refreshCloudInventory();
-            } catch (cloudError) {
-              console.warn('Estoque na nuvem indisponível, ativando modo local:', cloudError.message);
-              cloudInventory = false;
-              const fallback = initialData(true);
-              state.products = localInventorySnapshot.products?.length ? localInventorySnapshot.products : fallback.products;
-              state.recipes = localInventorySnapshot.recipes?.length ? localInventorySnapshot.recipes : fallback.recipes;
-              state.losses = localInventorySnapshot.losses || [];
-              state.inventoryMovements = localInventorySnapshot.inventoryMovements || [];
-              state.productionOrders = localInventorySnapshot.productionOrders || [];
-              if (!state.people?.length) state.people = fallback.people;
-              if (!state.orders?.length) state.orders = fallback.orders;
-              if (!state.ledger?.length) state.ledger = fallback.ledger;
-              showNotice('Tabelas de estoque na nuvem ainda não inicializadas no banco; operando com armazenamento local.', false);
-            }
-          }
-          if (stored === null || cloudInventory) {
-            if (!saveData()) return;
-          }
-          render('dashboard');
-        } catch (error) {
-          console.error('Não foi possível inicializar o Kitchen:', error);
-          showFatal(error.message || 'Erro ao validar a conta.');
-        }
-      }
-
-      initialize();
-    })();
-  </script>
+  <script src="js/kitchen.js?v=39"></script>
 </body>
 </html>
