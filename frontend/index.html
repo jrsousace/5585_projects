@@ -1705,9 +1705,17 @@
         });
       });
 
+      let currentAuthenticatedUser = null;
+
       accessButtons.forEach((button) => {
         button.addEventListener('click', () => {
-          if (!button.disabled) window.location.assign(button.dataset.access);
+          const targetModule = button.dataset.access;
+          if (!targetModule) return;
+          if (currentAuthenticatedUser) {
+            window.location.assign(targetModule);
+          } else {
+            window.location.assign(`/login?next=${encodeURIComponent(targetModule)}`);
+          }
         });
       });
 
@@ -1739,6 +1747,7 @@
       });
 
       function renderSession(user = null) {
+        currentAuthenticatedUser = user;
         if (accountName) {
           accountName.hidden = !user;
           accountName.textContent = user ? (user.name || user.email || 'Minha conta') : '';
@@ -1747,8 +1756,9 @@
         if (loginLink) loginLink.hidden = Boolean(user);
         if (adminLink) adminLink.hidden = user?.accessRole !== 'master';
         accessButtons.forEach((button) => {
-          button.disabled = !user;
-          button.title = user ? 'Abrir este módulo com sua conta' : 'Entre para ativar o acesso';
+          button.disabled = false;
+          button.textContent = user ? 'Acessar' : 'Entrar e acessar';
+          button.title = user ? 'Abrir este módulo com sua conta' : 'Fazer login e abrir este módulo diretamente';
         });
         if (financeStatus) {
           financeStatus.textContent = user ? 'Disponível para sua conta' : 'Cadastro gratuito';

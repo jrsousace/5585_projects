@@ -4,6 +4,7 @@ require('dotenv').config();
 
 const authRoutes = require('./src/routes/authRoutes');
 const budgetRoutes = require('./src/routes/budgetRoutes');
+const db = require('./src/config/db');
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -29,8 +30,23 @@ app.use(cors({
 app.use(express.json()); // Parseia body em JSON
 
 // Rotas Base
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', message: 'API SaaS Financeiro rodando!' });
+app.get('/api/health', async (req, res) => {
+  try {
+    await db.query('SELECT 1');
+    return res.set('Cache-Control', 'no-store').json({
+      status: 'ok',
+      database: 'ok',
+      message: 'API SaaS Financeiro rodando!'
+    });
+  } catch (error) {
+    console.error('Healthcheck falhou ao consultar PostgreSQL:', error.message);
+    return res.status(503).set('Cache-Control', 'no-store').json({
+      status: 'degraded',
+      database: 'unavailable',
+      code: 'DATABASE_UNAVAILABLE',
+      message: 'API ativa, porém o banco de dados PostgreSQL está indisponível.'
+    });
+  }
 });
 
 // Registrar rotas

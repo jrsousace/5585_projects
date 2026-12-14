@@ -22,6 +22,11 @@ const isValidEmail = (email) =>
   email.length <= 254 &&
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
+const isDbUnavailable = (error) =>
+  typeof db.isDatabaseUnavailableError === 'function'
+    ? db.isDatabaseUnavailableError(error)
+    : ['ECONNREFUSED', 'ETIMEDOUT', 'ENOTFOUND', '57P01', '57P03', '08006'].includes(error?.code);
+
 exports.register = async (req, res) => {
   const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body)
     ? req.body
@@ -188,6 +193,13 @@ exports.register = async (req, res) => {
       console.error('Cadastro indisponível: configuração de e-mail incompleta.');
       return res.status(503).json({ message: 'O cadastro por e-mail está temporariamente indisponível.' });
     }
+    if (isDbUnavailable(error)) {
+      console.error('Cadastro indisponível por falha de conexão ao PostgreSQL:', error.message);
+      return res.status(503).json({
+        code: 'DATABASE_UNAVAILABLE',
+        message: 'O serviço de banco de dados está temporariamente indisponível. Tente novamente em instantes.'
+      });
+    }
     console.error('Erro no cadastro:', error);
     return res.status(500).json({ message: 'Não foi possível criar a conta. Tente novamente.' });
   } finally {
@@ -327,6 +339,13 @@ exports.acceptInvitation = async (req, res) => {
     if (error.code === '23505') {
       return res.status(409).json({ message: 'Este e-mail já possui uma conta ou convite ativo.' });
     }
+    if (isDbUnavailable(error)) {
+      console.error('Aceite de convite indisponível por falha de conexão ao PostgreSQL:', error.message);
+      return res.status(503).json({
+        code: 'DATABASE_UNAVAILABLE',
+        message: 'O serviço de banco de dados está temporariamente indisponível. Tente novamente em instantes.'
+      });
+    }
     console.error('Erro ao aceitar convite:', error);
     return res.status(500).json({ message: 'Não foi possível aceitar o convite. Tente novamente.' });
   } finally {
@@ -424,6 +443,13 @@ exports.login = async (req, res) => {
       expiresAt: new Date(Date.now() + sessionDurationMs).toISOString()
     });
   } catch (error) {
+    if (isDbUnavailable(error)) {
+      console.error('Login indisponível por falha de conexão ao PostgreSQL:', error.message);
+      return res.status(503).json({
+        code: 'DATABASE_UNAVAILABLE',
+        message: 'O serviço de banco de dados está temporariamente indisponível. Tente novamente em instantes.'
+      });
+    }
     console.error('Erro no login:', error);
     return res.status(500).json({ message: 'Erro interno no servidor.' });
   }
@@ -461,6 +487,13 @@ exports.getSession = async (req, res) => {
       subscription: buildSubscription(user)
     });
   } catch (error) {
+    if (isDbUnavailable(error)) {
+      console.error('Sessão indisponível por falha de conexão ao PostgreSQL:', error.message);
+      return res.status(503).json({
+        code: 'DATABASE_UNAVAILABLE',
+        message: 'O serviço de banco de dados está temporariamente indisponível.'
+      });
+    }
     console.error('Erro ao atualizar a sessão:', error);
     return res.status(500).json({ message: 'Não foi possível atualizar a sessão.' });
   }

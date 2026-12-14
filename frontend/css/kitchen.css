@@ -320,6 +320,70 @@ td strong { font-weight: 700; }
 .recipe-cost-box { padding: 15px 18px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); display: grid; gap: 9px; }
 .recipe-cost-row { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 13.5px; color: var(--ink); }
 .recipe-cost-total { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 10px; margin-top: 4px; border-top: 2px solid var(--line); font: 700 16px/1.3 "Space Grotesk", sans-serif; color: var(--ink); }
+
+/* Inventory Blind Count, Conciliation, Standardized Thermal Barcode/Allergens & Kitchen Express (Touch >= 48px) */
+.express-top-btn { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 6px 12px; border: 1.5px solid var(--caramel); border-radius: 999px; background: var(--accent-soft); color: var(--ink); font: 700 12px/1 "Space Grotesk", sans-serif; cursor: pointer; transition: background .15s ease, transform .1s ease; white-space: nowrap; }
+.express-top-btn:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.express-ops-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 10px; }
+.express-op-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 64px; padding: 12px 16px; border: 2px solid var(--input-border); border-radius: 14px; background: var(--surface); color: var(--ink); font: 700 15px/1.25 "Space Grotesk", sans-serif; cursor: pointer; transition: all .15s ease; text-align: center; }
+.express-op-btn small { font: 500 11.5px/1.2 "DM Sans", sans-serif; color: var(--muted); }
+.express-op-btn:hover { border-color: var(--caramel); background: var(--accent-soft); }
+.express-op-btn.is-active { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); box-shadow: 0 4px 12px rgba(74, 44, 26, .22); }
+.express-op-btn.is-active small { color: var(--accent-ink); opacity: .9; }
+.express-touch-field select, .express-touch-field input { min-height: 50px; font-size: 15px; font-weight: 600; }
+.express-confirm-btn { width: 100%; min-height: 56px; font-size: 16px; letter-spacing: .02em; border-radius: 12px; }
+.blind-count-card { padding: 16px; border: 1.5px solid var(--line); border-left: 5px solid var(--caramel); border-radius: 13px; background: var(--surface); display: grid; gap: 12px; }
+.blind-count-card.is-counted { border-left-color: #15803D; }
+.blind-count-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; padding: 12px; border-radius: 10px; background: var(--subpanel-bg); border: 1px solid var(--line); }
+.blind-count-total-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.lbl-allergen-bar { margin-top: 4px; padding: 5px 7px; border: 1.5px solid #111827; border-radius: 4px; background: #FEF2F2; color: #7F1D1D; font-size: 10.5px; font-weight: 700; line-height: 1.25; text-transform: uppercase; }
+.lbl-barcode-strip { margin-top: 3px; padding: 4px 6px; text-align: center; font-family: monospace; font-size: 11px; letter-spacing: .08em; color: #111827; border-top: 1px dashed #6B7280; }
+
+/* Commercial Suite: POS Quick Menu, Cart, PV 3-Track Orchestrator, Shift Treasury & KDS Expedition */
+.shift-banner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 11px 16px; margin-bottom: 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); }
+.pos-menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 10px; margin-top: 10px; }
+.pos-menu-card { padding: 13px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); display: flex; flex-direction: column; justify-content: space-between; gap: 8px; transition: border-color .15s ease, transform .1s ease; }
+.pos-menu-card:hover { border-color: var(--caramel); }
+.pos-cart-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.pos-qty-stepper { display: inline-flex; align-items: center; gap: 6px; }
+.pos-qty-stepper button { min-width: 34px; min-height: 34px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--input-border); background: var(--surface-elevated); color: var(--ink); font-weight: 700; cursor: pointer; }
+.pv-card { padding: 16px; border: 1.5px solid var(--line); border-left: 5px solid var(--accent); border-radius: 13px; background: var(--surface); display: grid; gap: 12px; }
+.pv-card.is-canceled { border-left-color: var(--red); opacity: .82; }
+.pv-tracks-box { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--subpanel-bg); display: grid; gap: 7px; font-size: 13px; }
+.pv-track-line { display: grid; grid-template-columns: 135px auto 1fr; align-items: center; gap: 8px; }
+@media (max-width: 680px) { .pv-track-line { grid-template-columns: 1fr; gap: 4px; } }
+.receipt-80mm-box { max-width: 390px; padding: 14px 16px; border: 2px dashed #1F2937; border-radius: 8px; background: #FFFDF9; color: #111827; font-family: "Space Grotesk", monospace; font-size: 12px; line-height: 1.45; display: grid; gap: 6px; }
+
+/* Financial 5 Pillars: Channel Margin Cards, DFC Horizon Windows, Break-even Progress & DRE Lines */
+.channel-sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 12px; }
+.channel-sim-card { padding: 15px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); display: grid; gap: 6px; }
+.channel-sim-card.is-warning { border-color: #D97706; background: rgba(217, 119, 6, .05); }
+.channel-sim-card.is-danger { border-color: var(--red); background: rgba(220, 38, 38, .06); }
+.breakeven-meter { height: 14px; width: 100%; border-radius: 999px; background: var(--surface-muted); overflow: hidden; border: 1px solid var(--line); }
+.breakeven-meter-fill { height: 100%; background: linear-gradient(90deg, var(--caramel), #16A34A); transition: width .25s ease; }
+.dre-table tr.dre-subtotal td { background: var(--subpanel-bg); font-weight: 700; }
+.dre-table tr.dre-net-profit td { background: var(--accent-soft); font-weight: 700; font-size: 14px; border-top: 2px solid var(--caramel); border-bottom: 2px solid var(--caramel); }
+
+/* Control Tower (4 Executive Quadrants), RBAC Switcher, PIN Guard, Offline PWA Pill & Monthly Lock */
+.rbac-top-select { height: 34px; padding: 0 10px; border: 1px solid rgba(246, 226, 161, .34); border-radius: 999px; background: rgba(255, 255, 255, .10); color: var(--topbar-text); font: 700 12px/1 "Space Grotesk", sans-serif; cursor: pointer; }
+.rbac-top-select option { background: var(--surface); color: var(--ink); }
+.offline-top-pill { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 11px; border-radius: 999px; border: 1px solid rgba(246, 226, 161, .30); background: rgba(22, 163, 74, .20); color: #DCFCE7; font: 700 11.5px/1 "Space Grotesk", sans-serif; cursor: pointer; white-space: nowrap; }
+.offline-top-pill.is-offline { background: rgba(217, 119, 6, .28); border-color: #F59E0B; color: #FEF3C7; }
+.control-tower-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 1020px) { .control-tower-grid { grid-template-columns: 1fr; } }
+.tower-quadrant { padding: 18px 20px; border: 1.5px solid var(--line); border-top: 5px solid var(--accent); border-radius: 16px; background: var(--surface); box-shadow: var(--card-shadow); display: grid; gap: 12px; align-content: start; }
+.tower-quadrant.is-fefo { border-top-color: #D97706; }
+.tower-quadrant.is-bottleneck { border-top-color: #DC2626; }
+.tower-quadrant.is-efficiency { border-top-color: #2563EB; }
+.tower-quadrant.is-finance { border-top-color: #16A34A; }
+.tower-quadrant-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.tower-quadrant-head h2 { margin: 0 0 3px; font-size: 18px; }
+.tower-quadrant-head p { margin: 0; font-size: 12.5px; color: var(--muted); }
+.tower-item-card { padding: 11px 13px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-elevated); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.pin-guard-banner { padding: 15px 18px; margin-bottom: 16px; border: 2px solid #B45309; border-left: 6px solid #D97706; border-radius: 13px; background: var(--surface); box-shadow: var(--shadow); display: grid; gap: 10px; }
+.comodato-overdue-banner { padding: 13px 15px; border: 1.5px solid #DC2626; border-left: 6px solid #B91C1C; border-radius: 11px; background: var(--red-soft); color: var(--red); font-size: 13px; line-height: 1.45; display: grid; gap: 6px; }
+.period-lock-card { padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.period-lock-card.is-locked { border-left: 5px solid #16A34A; background: var(--subpanel-bg); }
 @media (max-width: 1220px) {
   .orders-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .section-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

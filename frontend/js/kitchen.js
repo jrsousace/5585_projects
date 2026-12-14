@@ -734,6 +734,49 @@
           }
         },
         {
+          id: 'demo-client-mariana',
+          name: 'Mariana Silva',
+          role: 'Cliente',
+          type: 'pf',
+          cpf: '381.920.118-40',
+          email: 'mariana.silva@invalid.local',
+          phone: '(11) 99123-4400',
+          birthday: '1992-05-14',
+          allergies: 'Lactose (Prefere Linha 99 / Zero Lactose)',
+          creditLimit: 1000,
+          invoiceDays: 0,
+          cep: '04538-132',
+          city: 'São Paulo',
+          address: 'Rua Bandeira Paulista, 720, Apto 82 — Itaim Bibi',
+          representative: null
+        },
+        {
+          id: 'demo-client-carlos',
+          name: 'Carlos Eduardo',
+          role: 'Cliente',
+          type: 'pj',
+          company: 'CE Eventos & Corporativo Ltda',
+          tradeName: 'CE Eventos',
+          cnpj: '18.442.910/0001-55',
+          email: 'eventos@cecorporativo.invalid.local',
+          phone: '(11) 98440-2211',
+          birthday: '',
+          allergies: '',
+          creditLimit: 2500,
+          invoiceDays: 0,
+          cep: '01310-100',
+          city: 'São Paulo',
+          address: 'Av. Paulista, 1578, Conj. 41 — Bela Vista',
+          representative: {
+            name: 'Carlos Eduardo Almeida',
+            cpf: '229.410.888-09',
+            role: 'Diretor de Eventos',
+            phone: '(11) 98440-2211',
+            email: 'carlos@cecorporativo.invalid.local',
+            birthday: ''
+          }
+        },
+        {
           id: 'demo-supplier-atacadao',
           name: 'Atacadão Distribuidora de Alimentos Ltda',
           role: 'Fornecedor',
@@ -1276,7 +1319,7 @@
           purchaseUnit: 'UN',
           conversion: 1,
           purchasePrice: 185,
-          showInMenu: true,
+          showInMenu: false,
           movesStock: true,
           allowInRecipe: false,
           isReturnableLoan: true,
@@ -1668,6 +1711,158 @@
           taxProfileId: 'tax-produto-acabado'
         },
         {
+          id: 'resale-soda-can',
+          code: '050000002',
+          typeCode: '05',
+          flowCode: '00',
+          seqCode: '00002',
+          name: 'Refrigerante Lata 350ml',
+          shortAlias: 'Refri Lata 350ml',
+          technicalSpec: 'Bebida gelada pronta p/ revenda 1:1 (FEFO)',
+          kind: 'resale_finished',
+          unit: 'un',
+          stock: 24,
+          shelfLifeDays: 180,
+          suggestedPrice: 6.0,
+          baseUnitCost: 3.100000,
+          purchaseUnit: 'Fardo c/ 12 latas',
+          conversion: 12,
+          purchasePrice: 37.2,
+          showInMenu: true,
+          movesStock: true,
+          allowInRecipe: false,
+          controlsFefo: true,
+          purchasePackagings: [
+            { id: 'pkg-soda-fd12', unitId: 'unit-un-1', label: 'Fardo c/ 12 latas (12 UN)', factor: 12, supplierEan: '7894900010015', lastTotalValue: 37.2 }
+          ],
+          salePresentations: [
+            { id: 'pres-soda-un', label: 'Lata Gelada 350ml (1 UN)', factor: 1, suggestedPrice: 6.0, mode: 'direct' }
+          ],
+          taxProfileId: 'tax-revenda-st',
+          ncm: '2202.10.00',
+          cfop: '5405'
+        },
+        {
+          id: 'packaging-sacola-kraft',
+          code: '070000050',
+          typeCode: '07',
+          flowCode: '00',
+          seqCode: '00050',
+          name: 'Sacola Kraft M Despacho Delivery',
+          shortAlias: 'Sacola Kraft M',
+          technicalSpec: 'Embalagem de transporte e expedição · Baixada automaticamente no KDS ao despachar pedido',
+          kind: 'supply',
+          unit: 'un',
+          stock: 120,
+          baseUnitCost: 0.950000,
+          purchaseUnit: 'Pacote c/ 50 un',
+          conversion: 50,
+          purchasePrice: 47.5,
+          showInMenu: false,
+          movesStock: true,
+          allowInRecipe: true,
+          controlsFefo: false,
+          purchasePackagings: [
+            { id: 'pkg-sacola-50', unitId: 'unit-pct-50potes', label: 'Pacote c/ 50 Sacolas Kraft M (50 UN)', factor: 50, supplierEan: '7897000000503', lastTotalValue: 47.5 }
+          ],
+          salePresentations: [],
+          taxProfileId: 'tax-mp-insumo',
+          ncm: '4819.40.00',
+          cfop: '1101'
+        },
+        {
+          id: 'kit-festa-50-doces',
+          code: '060000003',
+          typeCode: '06',
+          flowCode: '00',
+          seqCode: '00003',
+          name: 'Kit Festa 50 Doces',
+          shortAlias: 'Kit Festa 50 Doces',
+          technicalSpec: 'Combo virtual sem estoque próprio: explode 50× Brigadeiro Gourmet + 1× Sacola Kraft M',
+          kind: 'virtual_kit',
+          unit: 'un',
+          stock: 0,
+          suggestedPrice: 85.0,
+          baseUnitCost: 34.950000,
+          purchaseUnit: 'KIT',
+          conversion: 1,
+          purchasePrice: 0,
+          showInMenu: true,
+          movesStock: false,
+          allowInRecipe: false,
+          controlsFefo: false,
+          isVirtualKit: true,
+          kitComponents: [
+            { productId: 'finished-brigadeiro', qty: 50 },
+            { productId: 'packaging-sacola-kraft', qty: 1 }
+          ],
+          purchasePackagings: [],
+          salePresentations: [
+            { id: 'pres-kit50-un', label: 'Kit Festa Completo (50 Doces + Embalagem)', factor: 1, suggestedPrice: 85.0, mode: 'virtual_kit' }
+          ],
+          taxProfileId: 'tax-produto-acabado',
+          ncm: '1806.90.00',
+          cfop: '5101'
+        },
+        {
+          id: 'service-delivery-fee',
+          code: '100000002',
+          typeCode: '10',
+          flowCode: '00',
+          seqCode: '00002',
+          name: 'Taxa de Entrega',
+          shortAlias: 'Taxa de Entrega',
+          technicalSpec: 'Serviço de entrega urbana · Compõe faturamento sem movimentar estoque físico',
+          kind: 'service',
+          unit: 'un',
+          stock: 0,
+          suggestedPrice: 10.0,
+          baseUnitCost: 0,
+          purchaseUnit: 'UN',
+          conversion: 1,
+          purchasePrice: 0,
+          showInMenu: true,
+          movesStock: false,
+          allowInRecipe: false,
+          controlsFefo: false,
+          purchasePackagings: [],
+          salePresentations: [
+            { id: 'pres-delivery-std', label: 'Taxa de Entrega Urbana', factor: 1, suggestedPrice: 10.0, mode: 'service' }
+          ],
+          taxProfileId: 'tax-servicos',
+          ncm: 'LC116-17.11',
+          cfop: '5933'
+        },
+        {
+          id: 'comodato-bandeja-espelhada',
+          code: '110000001',
+          typeCode: '11',
+          flowCode: '00',
+          seqCode: '00001',
+          name: 'Bandeja Espelhada G (Comodato Festa)',
+          shortAlias: 'Bandeja Espelhada G',
+          technicalSpec: 'Acervo retornável (Tipo 11 - Comodato) · Vinculado ao PV com Termo de Devolução',
+          kind: 'comodato',
+          unit: 'un',
+          stock: 6,
+          loanedOutQty: 2,
+          custodyStatus: '6 Disponíveis · 2 Emprestadas em Eventos',
+          baseUnitCost: 110.000000,
+          purchaseUnit: 'UN',
+          conversion: 1,
+          purchasePrice: 110,
+          showInMenu: false,
+          movesStock: true,
+          allowInRecipe: false,
+          controlsFefo: false,
+          isReturnableLoan: true,
+          purchasePackagings: [],
+          salePresentations: [],
+          taxProfileId: 'tax-ativos',
+          ncm: '7009.92.00',
+          cfop: '5908'
+        },
+        {
           id: 'ingredient-butter-aviacao',
           code: '010000022',
           typeCode: '01',
@@ -1829,12 +2024,235 @@
         }
       ] : [],
       orders: includeDemos ? [
-        { id: 'demo-order-1', customer: 'Cliente demonstração', productId: 'finished-brigadeiro', qty: 12, total: 36, date: isoToday(), deliveryDate: isoToday(), status: 'kitchen', channel: 'Encomenda', allergy: '' },
-        { id: 'demo-order-2', customer: 'Pedido teste', productId: 'finished-brigadeiro', qty: 6, total: 18, date: isoToday(), deliveryDate: isoToday(), status: 'ready', channel: 'Balcão', allergy: '' }
+        { id: 'demo-order-1', pvCode: 'PV-202612-0490', customer: 'Carlos Eduardo', productId: 'kit-festa-50-doces', qty: 1, total: 85, date: isoToday(), deliveryDate: addDays(isoToday(), 2), status: 'kitchen', channel: 'Encomenda', allergy: '' },
+        { id: 'demo-order-2', pvCode: 'PV-202612-0488', customer: 'Mariana Silva', productId: 'finished-brigadeiro-pote-3un', qty: 2, total: 40, date: isoToday(), deliveryDate: isoToday(), status: 'ready', channel: 'Delivery', allergy: '' }
+      ] : [],
+      cashShift: includeDemos ? {
+        shiftNumber: 18,
+        status: 'open',
+        operator: 'Ana Caixa',
+        openedAt: `${friendlyDate(isoToday())} às 08:00`,
+        openingFloat: 150.0,
+        baselineSales: [
+          { method: 'cash', withNf: 120.0, receiptOnly: 210.0, feeRate: 0 },
+          { method: 'pix', withNf: 300.0, receiptOnly: 368.5, feeRate: 0 },
+          { method: 'debit', withNf: 200.0, receiptOnly: 0.0, feeRate: 1.5 },
+          { method: 'credit_1x', withNf: 450.0, receiptOnly: 0.0, feeRate: 3.2 }
+        ],
+        drawerMovements: [
+          { id: 'dm-open', type: 'opening', amount: 150.0, note: 'Fundo de troco inicial na abertura do Turno #18', time: '08:00', operator: 'Ana Caixa' }
+        ],
+        closedHistory: []
+      } : {
+        shiftNumber: 1,
+        status: 'open',
+        operator: 'Operador',
+        openedAt: `${friendlyDate(isoToday())} às 08:00`,
+        openingFloat: 100.0,
+        baselineSales: [],
+        drawerMovements: [],
+        closedHistory: []
+      },
+      salesOrders: includeDemos ? [
+        {
+          id: 'pv-0489',
+          code: 'PV-202612-0489',
+          receiptNumber: 'R-0489',
+          createdAt: `${friendlyDate(isoToday())} - 12:55`,
+          dateIso: isoToday(),
+          channel: 'WhatsApp / Direto',
+          saleProfile: 'direct_no_nf',
+          isFutureOrder: false,
+          deliveryDateTime: `${friendlyDate(isoToday())} - Imediata`,
+          customerName: 'Mariana Silva',
+          customerDoc: '',
+          items: [
+            { productId: 'finished-brigadeiro-pote-3un', code9: '04.00.00015', name: 'Brigadeiro Pote 100g', typeCode: '04', qty: 2, unitPrice: 12.0, subtotal: 24.0, fefoLot: 'L-040000015-261205 (Venc: 10/12)' },
+            { productId: 'kit-festa-50-doces', code9: '06.00.00003', name: 'Kit Festa 50 Doces', typeCode: '06', qty: 1, unitPrice: 85.0, subtotal: 85.0, fefoLot: 'Combo Virtual Explodido (50× Brig. + 1× Sacola)' },
+            { productId: 'service-delivery-fee', code9: '10.00.00002', name: 'Taxa de Entrega', typeCode: '10', qty: 1, unitPrice: 10.0, subtotal: 10.0, fefoLot: 'Serviço (Sem Estoque)' }
+          ],
+          comodato: {
+            productId: 'comodato-bandeja-espelhada',
+            code9: '11.00.00001',
+            name: 'Bandeja Espelhada G (Comodato Festa)',
+            qty: 1,
+            returnDueDate: addDays(isoToday(), -2),
+            returned: false
+          },
+          subtotal: 119.0,
+          discount: 0,
+          total: 119.0,
+          paymentCondition: 'full',
+          paidAmount: 119.0,
+          remainingAmount: 0,
+          feeTotal: 1.60,
+          netAmount: 117.40,
+          payments: [
+            { method: 'pix', label: 'Pix Direto (Conta Loja)', amount: 69.0, feeRate: 0, feeAmount: 0, netAmount: 69.0, settlement: 'D+0' },
+            { method: 'credit_1x', label: 'Cartão Crédito 1x', amount: 50.0, feeRate: 3.2, feeAmount: 1.60, netAmount: 48.40, settlement: 'D+30' }
+          ],
+          stockProcessed: true,
+          financeProcessed: true,
+          stockTrackStatus: 'fefo_deducted',
+          stockTrackSummary: '2 potes baixados (FEFO); Kit 50 doces explodido; 1 Comodato em aberto',
+          linkedOpCode: '',
+          dispatchStatus: 'dispatched',
+          fiscalStatus: 'receipt_only', // 'receipt_only' | 'nfce_issued' | 'nfe_issued' | 'pending_nfe' | 'canceled'
+          fiscalKey: '',
+          fiscalDocLabel: 'Recibo #R-0489 gerado — Sem documento SEFAZ vinculado',
+          canceled: false
+        },
+        {
+          id: 'pv-0488',
+          code: 'PV-202612-0488',
+          receiptNumber: 'R-0488',
+          createdAt: `${friendlyDate(isoToday())} - 12:52`,
+          dateIso: isoToday(),
+          channel: 'Delivery',
+          saleProfile: 'standard',
+          isFutureOrder: false,
+          deliveryDateTime: `${friendlyDate(isoToday())} - 13:20`,
+          customerName: 'Mariana Silva',
+          customerDoc: '381.920.118-40',
+          items: [
+            { productId: 'finished-brigadeiro-pote-3un', code9: '04.00.00015', name: 'Brigadeiro Pote 100g', typeCode: '04', qty: 2, unitPrice: 12.0, subtotal: 24.0, fefoLot: 'L-040000015-261205 (Venc: 10/12)' },
+            { productId: 'resale-soda-can', code9: '05.00.00002', name: 'Refrigerante Lata 350ml', typeCode: '05', qty: 1, unitPrice: 6.0, subtotal: 6.0, fefoLot: 'L-REV-991 (Venc: 15/05)' },
+            { productId: 'service-delivery-fee', code9: '10.00.00002', name: 'Taxa de Entrega', typeCode: '10', qty: 1, unitPrice: 10.0, subtotal: 10.0, fefoLot: 'Serviço (Sem Estoque)' }
+          ],
+          comodato: null,
+          subtotal: 40.0,
+          discount: 0,
+          total: 40.0,
+          paymentCondition: 'full',
+          paidAmount: 40.0,
+          remainingAmount: 0,
+          feeTotal: 0,
+          netAmount: 40.0,
+          payments: [
+            { method: 'pix', label: 'Pix Direto (Conta Loja)', amount: 40.0, feeRate: 0, feeAmount: 0, netAmount: 40.0, settlement: 'D+0' }
+          ],
+          stockProcessed: true,
+          financeProcessed: true,
+          stockTrackStatus: 'fefo_deducted',
+          stockTrackSummary: '2 potes + 1 refri lata reservados p/ separação na Expedição KDS',
+          linkedOpCode: '',
+          dispatchStatus: 'separating', // 'separating' | 'dispatched' | 'scheduled'
+          dispatchPackProductId: 'packaging-sacola-kraft',
+          dispatchPackLabel: '1x Sacola Kraft M (07.00.00050)',
+          fiscalStatus: 'nfce_issued',
+          fiscalKey: '3526 1214 5585 0001 9065 0010 0000 0488 1928 3746 10',
+          fiscalDocLabel: 'NFC-e #000488 Autorizada SEFAZ (CPF na nota)',
+          canceled: false
+        },
+        {
+          id: 'pv-0490',
+          code: 'PV-202612-0490',
+          receiptNumber: 'R-0490',
+          createdAt: `${friendlyDate(isoToday())} - 11:10`,
+          dateIso: isoToday(),
+          channel: 'Encomenda Futura',
+          saleProfile: 'standard',
+          isFutureOrder: true,
+          deliveryDateIso: addDays(isoToday(), 2),
+          deliveryDateTime: `${friendlyDate(addDays(isoToday(), 2))} às 14:00`,
+          customerName: 'Carlos Eduardo',
+          customerDoc: '18.442.910/0001-55',
+          items: [
+            { productId: 'kit-festa-50-doces', code9: '06.00.00003', name: 'Kit Festa 50 Doces', typeCode: '06', qty: 1, unitPrice: 85.0, subtotal: 85.0, fefoLot: 'Produção sob Encomenda (OP-00134)' }
+          ],
+          comodato: {
+            productId: 'comodato-bandeja-espelhada',
+            code9: '11.00.00001',
+            name: 'Bandeja Espelhada G (Comodato Festa)',
+            qty: 1,
+            returnDueDate: addDays(isoToday(), 3),
+            returned: false
+          },
+          subtotal: 85.0,
+          discount: 0,
+          total: 85.0,
+          paymentCondition: 'deposit_50',
+          paidAmount: 42.50,
+          remainingAmount: 42.50,
+          feeTotal: 0,
+          netAmount: 42.50,
+          payments: [
+            { method: 'pix', label: 'Sinal 50% via Pix', amount: 42.50, feeRate: 0, feeAmount: 0, netAmount: 42.50, settlement: 'D+0' }
+          ],
+          stockProcessed: true,
+          financeProcessed: true,
+          stockTrackStatus: 'pcp_queued',
+          stockTrackSummary: 'OP-00134 gerada automaticamente na Fila do PCP (🟢 Insumos Prontos)',
+          linkedOpCode: 'OP-00134',
+          dispatchStatus: 'scheduled',
+          fiscalStatus: 'pending_nfe',
+          fiscalKey: '',
+          fiscalDocLabel: 'Aguardando Faturamento NF-e na Entrega (Cliente PJ)',
+          canceled: false
+        }
       ] : [],
       ledger: includeDemos ? [
-        { id: 'demo-revenue', kind: 'income', description: 'Venda de demonstração', amount: 18, dueDate: isoToday(), paid: true, source: 'Venda' },
-        { id: 'demo-expense', kind: 'expense', description: 'Compra teste de embalagens', amount: 9, dueDate: isoToday(), paid: true, source: 'Despesa' }
+        { id: 'demo-rev-shift', kind: 'income', dreCategory: 'revenue', description: 'Vendas Liquidadas Acumuladas no Mês (Balcão + Pix + Débito)', amount: 9850, dueDate: isoToday(), settlementDate: isoToday(), paid: true, source: 'Venda' },
+        { id: 'demo-rec-card-d30', kind: 'income', dreCategory: 'revenue', description: 'Recebíveis Cartão de Crédito Maquininha (Liquidação D+30)', amount: 1840, dueDate: addDays(isoToday(), 24), settlementDate: addDays(isoToday(), 24), paid: false, source: 'Cartão D+30' },
+        { id: 'demo-rec-pv0490', kind: 'income', pvCode: 'PV-202612-0490', dreCategory: 'revenue', description: 'Saldo a Receber PV-202612-0490 (Carlos Eduardo · 50% na Entrega)', amount: 42.5, dueDate: addDays(isoToday(), 2), settlementDate: addDays(isoToday(), 2), paid: false, source: 'Contas a Receber PV' },
+        { id: 'demo-exp-forn-7d', kind: 'expense', dreCategory: 'inventory_purchase', description: 'Boleto Atacadão Distribuidora — Reposição Lácteos e Sacaria (Vence em 5d)', amount: 1490, dueDate: addDays(isoToday(), 5), paid: false, source: 'Compra Estoque' },
+        { id: 'demo-exp-aluguel', kind: 'expense', dreCategory: 'fixed_expense', description: 'Aluguel + Água da Cozinha Comercial', amount: 1800, dueDate: isoToday(), paid: true, source: 'Custo Fixo' },
+        { id: 'demo-exp-energia', kind: 'expense', dreCategory: 'fixed_expense', description: 'Energia Elétrica Câmaras Frias + Gás GLP Industrial', amount: 420, dueDate: isoToday(), paid: true, source: 'Custo Fixo' },
+        { id: 'demo-exp-prolabore', kind: 'expense', dreCategory: 'pro_labore', description: 'Pró-Labore Fixo — Trabalho Operacional Chef/Sócia na Cozinha', amount: 2200, dueDate: isoToday(), paid: true, source: 'Pró-Labore Sócios' },
+        { id: 'demo-exp-lucro-socio', kind: 'expense', dreCategory: 'profit_distribution', description: 'Distribuição de Lucros aos Sócios (Retirada Pós-Resultado)', amount: 600, dueDate: isoToday(), paid: true, source: 'Retirada de Lucro' }
+      ] : [],
+      fixedCosts: includeDemos ? [
+        { id: 'fc-aluguel', name: 'Aluguel + IPTU Cozinha Comercial', monthlyAmount: 1800 },
+        { id: 'fc-energia-gas', name: 'Energia (Refrigeração 24h) + Gás GLP', monthlyAmount: 420 },
+        { id: 'fc-prolabore', name: 'Pró-Labore Fixo (Salário Operacional Sócios)', monthlyAmount: 2200 },
+        { id: 'fc-equipe', name: 'Auxiliar de Confeitaria + Encargos', monthlyAmount: 1680 },
+        { id: 'fc-contador', name: 'Contabilidade + Internet + Sistema', monthlyAmount: 350 }
+      ] : [],
+      bankReconciliations: includeDemos ? [
+        {
+          id: 'rec-stone-credit',
+          channelLabel: 'Adquirente Stone — Cartão Crédito (Antecipação D+2 vs D+30)',
+          periodLabel: '01/12 a 06/12',
+          grossSales: 500.0,
+          expectedFeeRate: 3.2,
+          expectedNet: 484.0,
+          actualBankCredited: 471.5,
+          status: 'divergent', // 'divergent' | 'reconciled'
+          divergenceNote: 'Cobrança automática de taxa de antecipação (+2,5% = -R$ 12,50) no extrato'
+        },
+        {
+          id: 'rec-ifood-app',
+          channelLabel: 'Repasse Plataforma Delivery / App (D+7)',
+          periodLabel: 'Semana 48',
+          grossSales: 640.0,
+          expectedFeeRate: 12.0,
+          expectedNet: 563.2,
+          actualBankCredited: 545.2,
+          status: 'divergent',
+          divergenceNote: 'Desconto de R$ 18,00 por cupom promocional / contestação (chargeback)'
+        },
+        {
+          id: 'rec-stone-debit',
+          channelLabel: 'Adquirente Stone — Cartão Débito (D+1)',
+          periodLabel: '01/12 a 06/12',
+          grossSales: 200.0,
+          expectedFeeRate: 1.5,
+          expectedNet: 197.0,
+          actualBankCredited: 197.0,
+          status: 'reconciled',
+          divergenceNote: 'Extrato bancário 100% conciliado com o PDV'
+        },
+        {
+          id: 'rec-pix-loja',
+          channelLabel: 'Pix Direto Conta Corrente Loja (D+0)',
+          periodLabel: '01/12 a 06/12',
+          grossSales: 820.0,
+          expectedFeeRate: 0,
+          expectedNet: 820.0,
+          actualBankCredited: 820.0,
+          status: 'reconciled',
+          divergenceNote: 'Crédito instantâneo integral sem tarifa'
+        }
       ] : [],
       purchaseOrders: includeDemos ? [
         {
@@ -2020,6 +2438,27 @@
       ],
       printedLabels: includeDemos ? [
         {
+          id: 'lbl-demo-prod-1',
+          layoutId: 'layout-anvisa-60x40',
+          sourceType: 'production',
+          productId: 'semi-brigadeiro-mass',
+          productCode9: '02.00.00001',
+          productName: 'Massa Brigadeiro Tradicional (Semi-Acabado)',
+          supplierLot: 'L-261201-04',
+          subLotCode: 'L-261201-04',
+          qtyFormatted: '450 g',
+          receivedDate: isoToday(),
+          openedDate: isoToday(),
+          originalExpiryDate: addDays(isoToday(), 5),
+          secondaryExpiryDate: addDays(isoToday(), 5),
+          temperatureBand: 'Refrig. 2°C-8°C',
+          allergensText: 'ALERGÊNICOS: CONTÉM DERIVADOS DE LEITE. NÃO CONTÉM GLÚTEN.',
+          conservationRule: 'Descanso refrigerado 2°C a 8°C (5 dias)',
+          storageLocation: 'Câmara Fria A',
+          operator: 'Maria Confeiteira',
+          copies: 1
+        },
+        {
           id: 'lbl-demo-1',
           layoutId: 'layout-anvisa-60x40',
           sourceType: 'fractioning',
@@ -2058,9 +2497,159 @@
           copies: 2
         }
       ] : [],
-      losses: [],
+      losses: includeDemos ? [
+        {
+          id: 'loss-demo-1',
+          productId: 'semi-brigadeiro-mass',
+          lotCode: 'L-MASSA-261130-01',
+          qty: 250,
+          reasonCode: '04',
+          reason: '04 - Queima na Panela / Desvio de Fogo / Erro de Produção',
+          notes: 'Massa passou do ponto na panela de cobre boca 2 e açucarou',
+          operator: 'Maria Confeiteira',
+          cost: 3.63,
+          date: isoToday()
+        }
+      ] : [],
+      inventorySessions: includeDemos ? [
+        {
+          id: 'inv-session-demo-01',
+          code: 'INV-20261201-01',
+          sectorId: 'seco',
+          sectorLabel: 'Almoxarifado Seco - Prateleira A (Lácteos e Doces)',
+          operator: 'Maria Confeiteira',
+          finishedAt: '01/12/2026 - 07:42',
+          status: 'pending_review', // 'pending_review' | 'homologated' | 'recount_requested'
+          lines: [
+            {
+              id: 'inv-line-1',
+              productId: 'ingredient-milk',
+              lotCode: 'L-NESTLE-9482B',
+              location: 'Almoxarifado Seco - Prateleira A',
+              theoreticalQty: 21725,
+              countedQty: 20935,
+              closedQty: 2,
+              closedLabel: 'Caixa c/ 24 Latas (CX24LT395)',
+              closedFactor: 9480,
+              looseQty: 5,
+              looseLabel: 'Lata avulsa 395g (LT395G)',
+              looseFactor: 395,
+              uep: 'g',
+              unitCost: 0.020025,
+              diffQty: -790,
+              diffCommercialHint: '2 latas de 395g',
+              financialImpact: -15.82,
+              adjusted: false,
+              reasonCode: '02',
+              reasonLabel: '02 - Avaria Física / Lata Furada no Estoque'
+            },
+            {
+              id: 'inv-line-2',
+              productId: 'packaging-pote-100ml',
+              lotCode: 'ISENTO-EMB',
+              location: 'Gaveteiro de Embalagens',
+              theoreticalQty: 62,
+              countedQty: 62,
+              closedQty: 1,
+              closedLabel: 'Pacote c/ 50 unidades (PCT50PT)',
+              closedFactor: 50,
+              looseQty: 12,
+              looseLabel: 'Unidade avulsa (UN)',
+              looseFactor: 1,
+              uep: 'un',
+              unitCost: 0.35,
+              diffQty: 0,
+              diffCommercialHint: '100% conforme',
+              financialImpact: 0,
+              adjusted: true,
+              reasonCode: '',
+              reasonLabel: ''
+            },
+            {
+              id: 'inv-line-3',
+              productId: 'packaging-adesivo-logo',
+              lotCode: 'ISENTO-EMB',
+              location: 'Pasta de Rótulos',
+              theoreticalQty: 600,
+              countedQty: 600,
+              closedQty: 20,
+              closedLabel: 'Folha c/ 30 adesivos (FL30AD)',
+              closedFactor: 30,
+              looseQty: 0,
+              looseLabel: 'Adesivo avulso (UN)',
+              looseFactor: 1,
+              uep: 'un',
+              unitCost: 0.12,
+              diffQty: 0,
+              diffCommercialHint: '100% conforme',
+              financialImpact: 0,
+              adjusted: true,
+              reasonCode: '',
+              reasonLabel: ''
+            },
+            {
+              id: 'inv-line-4',
+              productId: 'ingredient-cocoa',
+              lotCode: 'L-NESTLE-551',
+              location: 'Almoxarifado Seco - Prateleira A',
+              theoreticalQty: 1000,
+              countedQty: 1000,
+              closedQty: 1,
+              closedLabel: 'Pacote 1 kg (PCT1KG)',
+              closedFactor: 1000,
+              looseQty: 0,
+              looseLabel: 'Gramas pesados (g)',
+              looseFactor: 1,
+              uep: 'g',
+              unitCost: 0.028,
+              diffQty: 0,
+              diffCommercialHint: '100% conforme',
+              financialImpact: 0,
+              adjusted: true,
+              reasonCode: '',
+              reasonLabel: ''
+            },
+            {
+              id: 'inv-line-5',
+              productId: 'ingredient-sugar-25kg',
+              lotCode: 'LOTE-UNIAO-25K',
+              location: 'Almoxarifado Seco - Estrado B',
+              theoreticalQty: 25000,
+              countedQty: 25000,
+              closedQty: 1,
+              closedLabel: 'Saco Industrial 25kg (SC25KG)',
+              closedFactor: 25000,
+              looseQty: 0,
+              looseLabel: 'Gramas avulsos (g)',
+              looseFactor: 1,
+              uep: 'g',
+              unitCost: 0.0046,
+              diffQty: 0,
+              diffCommercialHint: '100% conforme',
+              financialImpact: 0,
+              adjusted: true,
+              reasonCode: '',
+              reasonLabel: ''
+            }
+          ],
+          extraConformCount: 13
+        }
+      ] : [],
       inventoryMovements: [],
       pcpQueue: includeDemos ? [
+        {
+          id: 'pcp-op-00134',
+          code: 'OP-00134',
+          recipeId: 'recipe-brigadeiro',
+          productId: 'finished-brigadeiro',
+          productName: 'Kit Festa 50 Doces — Encomenda PV-202612-0490 (Carlos Eduardo)',
+          demandUnits: 50,
+          originLabel: 'Encomenda PV-202612-0490',
+          deliveryLabel: `${friendlyDate(addDays(isoToday(), 2))} às 14:00`,
+          responsible: 'Equipe Confeitaria',
+          lotCode: 'L-ENC-0490',
+          status: 'open'
+        },
         {
           id: 'pcp-op-00128',
           code: 'OP-00128',
@@ -2185,8 +2774,190 @@
           totalCost: 68.5,
           unitCostAfterYield: 2.283333,
           createdAt: new Date().toISOString()
+        },
+        {
+          id: 'hist-op-103-dev',
+          opCode: 'OP-00127',
+          lotCode: 'L-020000001-261205',
+          recipeId: 'recipe-semi-mass',
+          recipeName: 'Cocção da Massa Base de Brigadeiro (Perda por evaporação)',
+          batches: 4,
+          theoreticalInputWeight: 2300,
+          outputQty: 4,
+          realCookedWeightG: 1255,
+          discardWeightG: 95,
+          cookingFactor: 0.5457,
+          expectedCookingFactor: 0.6087,
+          deviationPct: -6.30,
+          lossPercent: 45.43,
+          efficiencyStatus: 'Desvio -6,3% (Abaixo da média FC 0,6087 · Evaporação excessiva / fogo alto)',
+          deviationReason: 'Fogo alto além do tempo padrão (+4 min)',
+          storageLocation: 'Câmara de Resfriamento A',
+          productionDate: isoToday(),
+          expiryDate: addDays(isoToday(), 2),
+          totalCost: 46.2,
+          unitCostAfterYield: 11.55,
+          createdAt: new Date().toISOString()
         }
       ] : [],
+      rbac: {
+        activeRole: 'manager',
+        managerPin: '1234',
+        lastPinVerifiedAt: ''
+      },
+      auditLogs: includeDemos ? [
+        {
+          id: 'AUD-202612-0001',
+          timestamp: `${friendlyDate(addDays(isoToday(), -6))} 23:55:12`,
+          actor: 'Titular / Gestor',
+          role: 'manager',
+          module: 'Fechamento Contábil',
+          action: 'Trava Mensal de Competência',
+          detail: 'Competência 2026-11 encerrada (DRE Consolidado + Guia DAS Simples Nacional provisionada). Edições retroativas bloqueadas.',
+          pinVerified: true
+        },
+        {
+          id: 'AUD-202612-0002',
+          timestamp: `${friendlyDate(addDays(isoToday(), -1))} 16:20:04`,
+          actor: 'Titular / Gestor',
+          role: 'manager',
+          module: 'Fichas Técnicas',
+          action: 'Homologação de Receita',
+          detail: 'RT-00042 (Brigadeiro de Panela no Pote 100ml) homologada com FC 0,5825 e custo unitário R$ 3,12.',
+          pinVerified: false
+        },
+        {
+          id: 'AUD-202612-0003',
+          timestamp: `${friendlyDate(isoToday())} 08:45:30`,
+          actor: 'Ana Caixa',
+          role: 'cashier',
+          module: 'Tesouraria PDV',
+          action: 'Abertura de Turno #18',
+          detail: 'Fundo de troco inicial conferido na gaveta: R$ 150,00.',
+          pinVerified: false
+        }
+      ] : [],
+      supplierSkuMappings: includeDemos ? [
+        {
+          id: 'depara-atacadao-milk',
+          supplierName: 'Atacadão Distribuidora de Alimentos Ltda',
+          supplierCnpj: '22.333.444/0001-92',
+          supplierCode: 'FORN-LC395-CX24',
+          supplierEan: '7891000100103',
+          xmlUnit: 'CX24LT395',
+          productId: 'ingredient-milk',
+          conversionFactor: 9480,
+          note: '1 Caixa XML (CX24LT395) = 24 latas × 395g = 9.480 g (UEP)'
+        },
+        {
+          id: 'depara-atacadao-pote',
+          supplierName: 'Atacadão Distribuidora de Alimentos Ltda',
+          supplierCnpj: '22.333.444/0001-92',
+          supplierCode: 'EMB-PT100-50',
+          supplierEan: '7897000000121',
+          xmlUnit: 'PCT50PT',
+          productId: 'packaging-pote-100ml',
+          conversionFactor: 50,
+          note: '1 Pacote XML = 50 unidades de Pote 100ml'
+        },
+        {
+          id: 'depara-atacadao-adesivo',
+          supplierName: 'Atacadão Distribuidora de Alimentos Ltda',
+          supplierCnpj: '22.333.444/0001-92',
+          supplierCode: 'GRAF-AD30',
+          supplierEan: '7897000000152',
+          xmlUnit: 'FL30AD',
+          productId: 'packaging-adesivo-logo',
+          conversionFactor: 30,
+          note: '1 Folha XML = 30 unidades de Adesivo Logo'
+        },
+        {
+          id: 'depara-cacau-choc',
+          supplierName: 'Distribuidora Cacau & Cia',
+          supplierCnpj: '11.222.333/0001-81',
+          supplierCode: 'CALLEBAUT-2100',
+          supplierEan: '5410522512342',
+          xmlUnit: 'BAR2.1KG',
+          productId: 'ingredient-chocolate-nobre',
+          conversionFactor: 2100,
+          note: '1 Barra Industrial 2,1kg = 2.100 g (UEP)'
+        }
+      ] : [],
+      supplierPriceHistory: includeDemos ? [
+        {
+          id: 'sph-1',
+          date: addDays(isoToday(), -35),
+          supplierName: 'Atacadão Distribuidora de Alimentos Ltda',
+          invoiceNumber: 'NF-0046901',
+          productId: 'ingredient-milk',
+          unitLabel: 'CX c/ 24 Latas 395g (9.480g)',
+          unitPrice: 172.80,
+          prevUnitPrice: 168.00,
+          variationPct: 2.86
+        },
+        {
+          id: 'sph-2',
+          date: addDays(isoToday(), -5),
+          supplierName: 'Atacadão Distribuidora de Alimentos Ltda',
+          invoiceNumber: 'NF-0048112',
+          productId: 'ingredient-milk',
+          unitLabel: 'CX c/ 24 Latas 395g (9.480g)',
+          unitPrice: 190.00,
+          prevUnitPrice: 172.80,
+          variationPct: 9.95
+        },
+        {
+          id: 'sph-3',
+          date: addDays(isoToday(), -12),
+          supplierName: 'Distribuidora Cacau & Cia',
+          invoiceNumber: 'NF-0019204',
+          productId: 'ingredient-cocoa',
+          unitLabel: 'Pacote 1kg Cacau 50% (1.000g)',
+          unitPrice: 46.90,
+          prevUnitPrice: 41.50,
+          variationPct: 13.01
+        },
+        {
+          id: 'sph-4',
+          date: addDays(isoToday(), -8),
+          supplierName: 'Atacadão Distribuidora de Alimentos Ltda',
+          invoiceNumber: 'NF-0047990',
+          productId: 'packaging-pote-100ml',
+          unitLabel: 'Pacote c/ 50 Potes 100ml',
+          unitPrice: 21.00,
+          prevUnitPrice: 21.00,
+          variationPct: 0
+        }
+      ] : [],
+      offlineModeSimulated: false,
+      offlineSyncQueue: [],
+      hardwareIntegrations: {
+        sefazProvider: 'Focus NFe / Tecnospeed SEFAZ-SP',
+        sefazCscId: '000001',
+        certificateStatus: 'Certificado A1 Válido (Expira em 248 dias)',
+        lastSefazPing: 'Online · 118ms (SEFAZ-SP Autorizador 4.00)',
+        scaleModel: 'Toledo Prix 3 Fit (WebSerial 9600 bps · COM3)',
+        barcodeScannerMode: 'HID USB / Bluetooth Wedge (9 dígitos + EAN-13)',
+        lastScaleReading: '0,495 kg estável',
+        printer80mm: 'Elgin i9 ESC/POS 80mm (Recibos & KDS)',
+        printerLabels: 'Zebra ZD220 Térmica 60×40mm (Etiquetas RDC 216)',
+        deliveryIfoodEnabled: true,
+        deliveryWhatsappEnabled: true,
+        lastWebhookSync: 'Ativo · Escutando pedidos externos p/ KDS'
+      },
+      closedPeriods: [
+        {
+          period: '2026-11',
+          locked: true,
+          closedAt: '01/12/2026 09:15',
+          closedBy: 'Titular / Gestor',
+          grossWithNf: 14820.00,
+          grossReceiptOnly: 4350.00,
+          dasProvision: 889.20,
+          netEconomicProfit: 3940.50,
+          note: 'Competência Novembro/2026 encerrada e pacote exportado ao contador.'
+        }
+      ],
       quotes: [],
       partnerships: [],
       settings: {
@@ -2309,11 +3080,11 @@
     );
   }
   function menuProducts() {
-    return state.products.filter((product) =>
-      product.showInMenu !== undefined
-        ? Boolean(product.showInMenu)
-        : ['finished', 'finished_product', 'resale_finished', 'virtual_kit', 'service', 'asset'].includes(product.kind)
-    );
+    return state.products.filter((product) => {
+      const tCode = String(product.typeCode || productKindMeta(product.kind).code || '04').padStart(2, '0');
+      if (!['04', '05', '06', '10'].includes(tCode)) return false;
+      return product.showInMenu !== false;
+    });
   }
   function recipeTargetProducts() {
     return state.products.filter((product) =>
@@ -2495,25 +3266,529 @@
     }) || `<section class="panel"><div class="panel-heading"><div><h2>${escapeHtml(title)}</h2><p>${escapeHtml(subtitle)}</p></div>${action}</div>${content}</section>`;
   }
 
-  function renderDashboard() {
-    const todayOrders = state.orders.filter((order) => order.date === isoToday());
-    const revenue = todayOrders.reduce((sum, order) => sum + Number(order.total || 0), 0);
-    const production = todayOrders.filter((order) => order.status === 'kitchen').reduce((sum, order) => sum + Number(order.qty || 0), 0);
-    const lowStock = state.products.filter((product) => product.movesStock !== false && ['ingredient', 'raw_material', 'supply', 'semi_finished'].includes(product.kind) && product.stock < 500);
-    const alerts = [
-      ...lowStock.map((product) => rowCard(`Estoque baixo: ${product.name}`, `${formatComfortStock(product.stock, product.unit)} disponíveis`, '<span class="tag red">Repor</span>')),
-      ...state.orders.filter((order) => order.status === 'kitchen').slice(0, 3).map((order) => rowCard(order.customer, `${order.qty} × ${productName(order.productId)} · entrega ${friendlyDate(order.deliveryDate)}`, '<span class="tag orange">Produção</span>'))
-    ];
-    return `${pageHeading('Visão geral', 'Bom dia, sua cozinha está pronta.', 'Acompanhe pedidos, produção e resultado da operação.', new Date().toLocaleDateString('pt-BR', { dateStyle: 'full' }))}
-      <div class="grid metrics">
-        ${metric('Pedidos de hoje', String(todayOrders.length), 'Balcão e encomendas')}
-        ${metric('Produção em aberto', `${production} un.`, 'Itens aguardando produção')}
-        ${metric('Vendas registradas hoje', money(revenue), cloudInventory ? 'Agenda local/protótipo' : 'Valores de demonstração')}
-        ${metric('Itens cadastrados', String(state.products.length), 'Insumos e produtos acabados')}
+  // ============================================================================
+  // GOVERNANÇA, RBAC, PIN DE GESTOR, AUDITORIA IMUTÁVEL, TRAVA CONTÁBIL & OFFLINE
+  // ============================================================================
+  const usersUiState = {
+    activeTab: 'team', // 'team' | 'rbac_matrix' | 'audit_trail'
+    auditModuleFilter: 'all'
+  };
+  const clientsUiState = {
+    activeTab: 'portfolio', // 'portfolio' | 'new_client'
+    search: '',
+    filterComodato: 'all'
+  };
+  const suppliersUiState = {
+    activeTab: 'directory', // 'directory' | 'price_history' | 'de_para'
+    selectedSupplierName: ''
+  };
+  const settingsUiState = {
+    activeTab: 'fiscal', // 'fiscal' | 'hardware_offline' | 'accounting_close'
+    selectedPeriod: ''
+  };
+  const pinGuardUiState = {
+    pendingOp: null, // { type, label, payload }
+    errorMsg: ''
+  };
+
+  const RBAC_ROLES_META = {
+    manager: {
+      id: 'manager',
+      label: '👑 Gestor (Acesso Total)',
+      shortLabel: '👑 Gestor',
+      allowedPages: null, // all pages
+      canSeeFinancials: true,
+      description: 'Visão executiva completa, DRE, margens, retiradas de sócios, conciliação bancária, trava contábil e PIN de homologação.'
+    },
+    bench_operator: {
+      id: 'bench_operator',
+      label: '👩‍🍳 Operador de Bancada (Produção / Estoque)',
+      shortLabel: '👩‍🍳 Bancada',
+      allowedPages: new Set(['dashboard', 'express', 'production', 'recipes', 'losses', 'labels', 'movements', 'purchases', 'mrp', 'products', 'orders']),
+      canSeeFinancials: false,
+      description: 'Opera Kitchen Express, PCP, Fichas Técnicas, Etiquetas RDC 216 e Contagem Cega. Bloqueado para DRE, margens, retiradas de sócios e conciliação bancária.'
+    },
+    cashier: {
+      id: 'cashier',
+      label: '🧾 Operador de Caixa & Expedição',
+      shortLabel: '🧾 Caixa',
+      allowedPages: new Set(['dashboard', 'pos', 'orders', 'quotes', 'clients', 'express', 'crm']),
+      canSeeFinancials: false,
+      description: 'Opera Frente de Caixa (PDV), Tesouraria do Turno, Expedição KDS, Comodatos e Carteira de Clientes. Bloqueado para DRE, margens, pró-labore/lucros e conciliação bancária.'
+    }
+  };
+
+  function getActiveRbacRole() {
+    const r = state?.rbac?.activeRole || 'manager';
+    return RBAC_ROLES_META[r] ? r : 'manager';
+  }
+
+  function isPageAllowedForCurrentRole(pageKey) {
+    const role = getActiveRbacRole();
+    const meta = RBAC_ROLES_META[role];
+    if (!meta || !meta.allowedPages) return true;
+    const normalized = pageKey === 'people' ? 'clients' : pageKey;
+    return meta.allowedPages.has(normalized);
+  }
+
+  function canCurrentRoleSeeFinancials() {
+    const role = getActiveRbacRole();
+    return Boolean(RBAC_ROLES_META[role]?.canSeeFinancials);
+  }
+
+  function recordAuditLog(moduleName, actionName, detailText, pinVerified = false) {
+    if (!state) return;
+    if (!Array.isArray(state.auditLogs)) state.auditLogs = [];
+    const role = getActiveRbacRole();
+    const actorName = role === 'bench_operator'
+      ? (expressUiState?.operator || 'Maria Confeiteira (Bancada)')
+      : role === 'cashier'
+        ? (state.cashShift?.operator || 'Ana Caixa')
+        : (user?.name || user?.email || 'Titular / Gestor');
+    const now = new Date();
+    const ts = `${friendlyDate(isoToday())} ${now.toTimeString().slice(0, 8)}`;
+    const seq = String(state.auditLogs.length + 1).padStart(4, '0');
+    const entry = {
+      id: `AUD-${isoToday().slice(0, 7).replace('-', '')}-${seq}`,
+      timestamp: ts,
+      actor: actorName,
+      role,
+      module: moduleName,
+      action: actionName,
+      detail: detailText,
+      pinVerified: Boolean(pinVerified)
+    };
+    state.auditLogs.unshift(entry);
+    return entry;
+  }
+
+  function verifyManagerPinCode(inputPin) {
+    const expected = String(state?.rbac?.managerPin || '1234').trim();
+    return String(inputPin || '').trim() === expected;
+  }
+
+  function requestManagerPinGuard(opType, opLabel, payload = {}) {
+    pinGuardUiState.pendingOp = { type: opType, label: opLabel, payload };
+    pinGuardUiState.errorMsg = '';
+    showNotice(`🔒 Ação sensível ("${opLabel}"): confirme o PIN do Gestor no banner de segurança abaixo.`, false);
+    render(activePage);
+  }
+
+  function renderPinGuardBannerHtml() {
+    if (!pinGuardUiState.pendingOp) return '';
+    return `<div class="pin-guard-banner" role="dialog" aria-label="Autorização por PIN do Gestor">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+        <div>
+          <strong style="font-size:15px">🔐 AUTORIZAÇÃO DE SEGURANÇA DO GESTOR EXIGIDA (RBAC + AUDITORIA)</strong>
+          <div style="font-size:13px;color:var(--muted);margin-top:2px">Operação bloqueada: <strong>${escapeHtml(pinGuardUiState.pendingOp.label)}</strong> · Esta aprovação será gravada no Log Imutável de Auditoria.</div>
+        </div>
+        <button type="button" class="btn small secondary" data-action="pin-guard-cancel">Cancelar ×</button>
       </div>
-      <div class="grid dashboard-grid">
-        ${panel('Fila da cozinha', 'Pedidos que ainda precisam de atenção.', `<div class="stack">${todayOrders.length ? todayOrders.map((order) => rowCard(order.customer, `${order.qty} × ${productName(order.productId)} · ${friendlyDate(order.deliveryDate)}`, `<span class="tag ${statusClass[order.status] || ''}">${statusLabel[order.status] || 'Pedido'}</span>`)).join('') : empty('Nenhum pedido para hoje.')}</div>`, '<button class="btn small" data-page="orders">Ver agenda</button>')}
-        ${panel('Alertas da operação', 'Estoque e prazos para olhar agora.', `<div class="stack">${alerts.length ? alerts.slice(0, 5).join('') : empty('Tudo certo: sem alertas no momento.')}</div>`)}
+      <form id="manager-pin-authorize-form" style="display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap">
+        <div style="min-width:210px">
+          <label for="manager-pin-input" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px">Senha / PIN do Gestor (Padrão demo: 1234) *</label>
+          <input id="manager-pin-input" name="managerPin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" required autofocus>
+        </div>
+        <div style="min-width:240px;flex:1">
+          <label for="manager-pin-reason" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px">Justificativa p/ Trilha de Auditoria *</label>
+          <input id="manager-pin-reason" name="auditReason" maxlength="140" value="${escapeHtml(pinGuardUiState.pendingOp.payload?.defaultReason || 'Autorizado pela gerência na operação')}" required>
+        </div>
+        <button type="submit" class="btn">[ 🔓 Validar PIN e Executar ]</button>
+      </form>
+      ${pinGuardUiState.errorMsg ? `<div style="color:var(--red);font-size:12.5px;font-weight:700">${escapeHtml(pinGuardUiState.errorMsg)}</div>` : ''}
+    </div>`;
+  }
+
+  function isPeriodLocked(periodYm) {
+    if (!periodYm || !Array.isArray(state?.closedPeriods)) return false;
+    return state.closedPeriods.some((cp) => cp.period === periodYm && cp.locked);
+  }
+
+  function assertPeriodOpenForDate(isoDateStr, operationLabel = 'Lançamento') {
+    const ym = String(isoDateStr || isoToday()).slice(0, 7);
+    if (isPeriodLocked(ym)) {
+      throw new Error(`🔒 Trava Contábil Mensal: A competência ${ym} já foi fechada no DRE e teve provisão de DAS calculada. ${operationLabel} retroativo bloqueado! Reabra o período com PIN do Gestor em Configurações se necessário.`);
+    }
+  }
+
+  function isOfflineActive() {
+    const browserOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+    return Boolean(browserOffline || state?.offlineModeSimulated);
+  }
+
+  function enqueueOfflineOperation(opKind, codeLabel, summaryText) {
+    if (!Array.isArray(state.offlineSyncQueue)) state.offlineSyncQueue = [];
+    const item = {
+      id: makeId(),
+      kind: opKind,
+      code: codeLabel,
+      summary: summaryText,
+      queuedAt: `${friendlyDate(isoToday())} ${new Date().toTimeString().slice(0, 8)}`,
+      status: 'pending_sync'
+    };
+    state.offlineSyncQueue.unshift(item);
+    syncTopbarGovernanceChrome();
+    return item;
+  }
+
+  function syncTopbarGovernanceChrome() {
+    if (typeof document === 'undefined') return;
+    const role = getActiveRbacRole();
+    const roleSwitcher = document.getElementById('rbac-role-switcher');
+    if (roleSwitcher && roleSwitcher.value !== role) {
+      roleSwitcher.value = role;
+    }
+
+    const finMenu = document.getElementById('nav-menu-financeiro');
+    if (finMenu) finMenu.hidden = !canCurrentRoleSeeFinancials();
+
+    const crmMenu = document.getElementById('nav-menu-crm');
+    if (crmMenu) crmMenu.hidden = role === 'bench_operator';
+
+    const producaoMenu = document.getElementById('nav-menu-producao');
+    if (producaoMenu) producaoMenu.hidden = role === 'cashier';
+
+    document.querySelectorAll('#menu-cadastros [data-page]').forEach((btn) => {
+      btn.hidden = !isPageAllowedForCurrentRole(btn.dataset.page);
+    });
+
+    const pill = document.getElementById('offline-sync-pill');
+    if (pill) {
+      const offline = isOfflineActive();
+      const qCount = Array.isArray(state?.offlineSyncQueue) ? state.offlineSyncQueue.length : 0;
+      pill.classList.toggle('is-offline', offline || qCount > 0);
+      pill.classList.toggle('is-online', !offline && qCount === 0);
+      if (offline) {
+        pill.textContent = `🟠 Offline${qCount > 0 ? ` (${qCount} fila)` : ' (Contingência)'}`;
+      } else if (qCount > 0) {
+        pill.textContent = `🔄 Online (${qCount} p/ sincronizar)`;
+      } else {
+        pill.textContent = '🟢 Online';
+      }
+    }
+  }
+
+  function findClientOverdueComodatos(customerName) {
+    if (!customerName || customerName === 'Consumidor Final') return [];
+    const today = isoToday();
+    return (state.salesOrders || []).filter((pv) =>
+      !pv.canceled &&
+      pv.customerName === customerName &&
+      pv.comodato &&
+      !pv.comodato.returned &&
+      String(pv.comodato.returnDueDate || '') < today
+    );
+  }
+
+  function findClientActiveComodatos(customerName) {
+    if (!customerName || customerName === 'Consumidor Final') return [];
+    return (state.salesOrders || []).filter((pv) =>
+      !pv.canceled &&
+      pv.customerName === customerName &&
+      pv.comodato &&
+      !pv.comodato.returned
+    );
+  }
+
+  function findSupplierForProduct(product) {
+    const suppliers = (state.people || []).filter((p) => p.role === 'Fornecedor');
+    const mapping = (state.supplierSkuMappings || []).find((m) => m.productId === product?.id);
+    if (mapping) {
+      const matched = suppliers.find((s) => s.name === mapping.supplierName);
+      if (matched) return matched;
+    }
+    const isChoc = String(product?.name || '').toLowerCase().includes('cacau') || String(product?.name || '').toLowerCase().includes('chocolate');
+    return suppliers.find((s) => isChoc ? String(s.category || '').includes('Chocolates') : !String(s.category || '').includes('Chocolates')) || suppliers[0] || { name: 'Atacadão Distribuidora', leadTimeDays: 2 };
+  }
+
+  function renderRbacBlockedView(blockedPageKey) {
+    const roleMeta = RBAC_ROLES_META[getActiveRbacRole()];
+    return `${pageHeading('GOVERNANÇA & SEGREGAÇÃO DE FUNÇÕES (RBAC)', 'Acesso Restrito para o Perfil Atual', `O perfil ativo (${roleMeta.label}) não possui permissão para visualizar "${blockedPageKey}" (DRE, margens, conciliação bancária, configurações fiscais ou auditoria).`)}
+      <section class="panel">
+        <div class="alert-banner-amber">
+          <strong>🛡️ Segregação Operacional Ativa:</strong> Quem opera a bancada ou o caixa enxerga apenas suas rotinas operacionais, protegendo dados sensíveis (DRE, margens reais, retiradas de sócios e configurações fiscais).
+        </div>
+        <div class="form-actions" style="margin-top:14px">
+          <button type="button" class="btn" data-page="dashboard">[ 🗼 Ir para Torre de Controle ]</button>
+          <button type="button" class="btn secondary" data-page="express">[ ⚡ Abrir Kitchen Express ]</button>
+          <button type="button" class="btn secondary" data-action="rbac-switch-to-manager">[ 👑 Alternar Simulador p/ Gestor ]</button>
+        </div>
+      </section>`;
+  }
+
+  // ============================================================================
+  // TORRE DE CONTROLE (DASHBOARD EXECUTIVO — 4 QUADRANTES DE SÍNTESE)
+  // ============================================================================
+  function renderDashboard() {
+    const today = isoToday();
+    const canSeeFinance = canCurrentRoleSeeFinancials();
+    const roleMeta = RBAC_ROLES_META[getActiveRbacRole()];
+
+    const allLots = Array.isArray(state.stockLots) ? state.stockLots : [];
+    const criticalFefoLots = allLots
+      .filter((lot) => Number(lot.qtyBase) > 0 && lot.expiryDate)
+      .map((lot) => {
+        const prod = currentProduct(lot.productId);
+        const diffMs = new Date(`${lot.expiryDate}T12:00:00`) - new Date(`${today}T12:00:00`);
+        const daysLeft = Math.round(diffMs / 86400000);
+        return { lot, prod, daysLeft };
+      })
+      .filter((item) => item.daysLeft <= 10)
+      .sort((a, b) => a.daysLeft - b.daysLeft);
+
+    if (criticalFefoLots.length < 2) {
+      (state.productionOrders || []).forEach((po) => {
+        if (!po.expiryDate) return;
+        const rec = (state.recipes || []).find((r) => r.id === po.recipeId);
+        const prod = currentProduct(rec?.productId || 'finished-brigadeiro-pote-3un');
+        const diffMs = new Date(`${po.expiryDate}T12:00:00`) - new Date(`${today}T12:00:00`);
+        const daysLeft = Math.round(diffMs / 86400000);
+        if (daysLeft <= 7 && !criticalFefoLots.some((x) => x.lot.lotCode === po.lotCode)) {
+          criticalFefoLots.push({
+            lot: {
+              id: po.id,
+              lotCode: po.lotCode || po.opCode || 'L-PROD',
+              productId: prod?.id || 'finished-brigadeiro-pote-3un',
+              qtyBase: po.outputQty || 10,
+              baseUnit: prod?.unit || 'un',
+              expiryDate: po.expiryDate
+            },
+            prod,
+            daysLeft
+          });
+        }
+      });
+      criticalFefoLots.sort((a, b) => a.daysLeft - b.daysLeft);
+    }
+
+    const lowStockItems = (state.products || []).filter((p) => {
+      if (p.movesStock === false) return false;
+      const t = String(p.typeCode || '01').padStart(2, '0');
+      if (!['01', '02', '05', '07', '08'].includes(t)) return false;
+      const minThreshold = Number(p.minStock) > 0
+        ? Number(p.minStock)
+        : (p.unit === 'un' ? 35 : 600);
+      return Number(p.stock || 0) <= minThreshold;
+    }).map((p) => {
+      const sup = findSupplierForProduct(p);
+      return { prod: p, supplier: sup, leadDays: Number(sup?.leadTimeDays ?? 2) };
+    });
+
+    const pcpAlerts = (state.pcpQueue || [])
+      .filter((op) => op.status !== 'completed')
+      .map((op) => ({ op, evalRes: typeof evaluatePcpOrderMaterials === 'function' ? evaluatePcpOrderMaterials(op) : { semaphore: 'ready', missingItems: [] } }))
+      .filter((x) => x.evalRes.semaphore === 'blocked' || x.evalRes.semaphore === 'substitute');
+
+    const fcDeviations = (state.productionOrders || []).filter((po) => {
+      if (Math.abs(Number(po.deviationPct || 0)) > 3) return true;
+      const rec = (state.recipes || []).find((r) => r.id === po.recipeId);
+      if (rec && Number(rec.rawInputQty) > 0 && Number(rec.cookedExpectedWeightG) > 0 && Number(po.cookingFactor) > 0) {
+        const expectedFc = Number(rec.cookedExpectedWeightG) / Number(rec.rawInputQty);
+        return Math.abs((Number(po.cookingFactor) - expectedFc) * 100) > 3;
+      }
+      return false;
+    });
+
+    const pendingInvSessions = (state.inventorySessions || []).map((sess) => {
+      const pendingLines = (sess.lines || []).filter((l) => !l.adjusted && Math.abs(Number(l.diffQty || 0)) > 0.001);
+      const pendingImpact = pendingLines.reduce((s, l) => s + Number(l.financialImpact || 0), 0);
+      return { sess, pendingLines, pendingImpact };
+    }).filter((x) => x.pendingLines.length > 0 || x.sess.status !== 'homologated');
+
+    const fixedMonthly = (state.fixedCosts || []).reduce((s, f) => s + Number(f.monthlyAmount || 0), 0) || 6450;
+    const contribMarginRatio = (typeof computeCatalogWeightedContributionMarginPct === 'function' ? computeCatalogWeightedContributionMarginPct() : 48) / 100;
+    const monthlyBreakEvenRev = contribMarginRatio > 0 ? (fixedMonthly / contribMarginRatio) : 13437.5;
+    const dailyBreakEvenTarget = Number((monthlyBreakEvenRev / 26).toFixed(2));
+    const shiftMatrix = typeof computeShiftSummaryMatrix === 'function' ? computeShiftSummaryMatrix() : { totals: { gross: 1850, net: 1831 } };
+    const todayGrossSales = Number(shiftMatrix.totals?.gross || 0);
+    const dailyBePct = dailyBreakEvenTarget > 0 ? Math.min(100, Math.round((todayGrossSales / dailyBreakEvenTarget) * 100)) : 100;
+
+    const weekHorizonIso = addDays(today, 7);
+    const dfcDueThisWeek = (state.ledger || []).filter((l) =>
+      l.kind === 'expense' &&
+      !l.paid &&
+      String(l.dueDate || '') <= weekHorizonIso
+    );
+    const pendingReconciliations = (state.bankReconciliations || []).filter((r) => r.status !== 'reconciled');
+    const overdueComodatosAll = (state.salesOrders || []).filter((pv) =>
+      !pv.canceled && pv.comodato && !pv.comodato.returned && String(pv.comodato.returnDueDate || '') < today
+    );
+
+    const q1Html = criticalFefoLots.length ? criticalFefoLots.slice(0, 4).map(({ lot, prod, daysLeft }) => {
+      const isMenuProd = Boolean(prod?.showInMenu || prod?.typeCode === '04' || prod?.typeCode === '05');
+      const badgeClass = daysLeft <= 0 ? 'red' : daysLeft <= 3 ? 'red' : 'orange';
+      const statusText = daysLeft < 0 ? `VENCIDO (${Math.abs(daysLeft)}d)` : daysLeft === 0 ? 'VENCE HOJE' : `Vence em ${daysLeft}d`;
+      const actionBtn = isMenuProd
+        ? `<button type="button" class="btn small" data-action="tower-fefo-promo-pos" data-product-id="${escapeHtml(prod?.id || '')}">[ 🏷️ Promo PDV -15% ]</button>`
+        : `<button type="button" class="btn small" data-action="tower-fefo-open-pcp" data-product-id="${escapeHtml(prod?.id || '')}">[ 🥣 Priorizar PCP ]</button>`;
+      return `<div class="tower-item-card">
+        <div>
+          <span class="tag ${badgeClass}">${escapeHtml(statusText)}</span>
+          <strong style="margin-left:6px">${escapeHtml(prod?.shortAlias || prod?.name || 'Lote FEFO')}</strong>
+          <div class="row-meta">Lote <code>${escapeHtml(lot.lotCode)}</code> · Saldo: <strong>${escapeHtml(formatComfortStock(lot.qtyBase, lot.baseUnit || prod?.unit || 'un'))}</strong> · Val.: ${friendlyDate(lot.expiryDate)}</div>
+        </div>
+        <div>${actionBtn}</div>
+      </div>`;
+    }).join('') : empty('🟢 Nenhum lote crítico próximo do vencimento nos próximos 7 dias.');
+
+    const q2ItemsHtml = [
+      ...pcpAlerts.map(({ op, evalRes }) => {
+        const isBlocked = evalRes.semaphore === 'blocked';
+        const missingTxt = (evalRes.missingItems || []).map((m) => `${m.name} (faltam ${m.deficit} ${m.unit})`).join(', ') || 'Substituto homologado requerido';
+        return `<div class="tower-item-card">
+          <div>
+            <span class="tag ${isBlocked ? 'red' : 'orange'}">${isBlocked ? '🔴 OP Bloqueada' : '🟡 OP c/ Substituto'}</span>
+            <strong style="margin-left:6px">${escapeHtml(op.code)} · ${escapeHtml(op.productName)}</strong>
+            <div class="row-meta">${escapeHtml(missingTxt)} · Entrega: ${escapeHtml(op.deliveryLabel || 'Hoje')}</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            ${isBlocked ? '<button type="button" class="btn small" data-page="purchases">[ 🧾 Receber OC ]</button>' : ''}
+            <button type="button" class="btn small secondary" data-page="production">[ Abrir PCP ]</button>
+          </div>
+        </div>`;
+      }),
+      ...lowStockItems.slice(0, 4).map(({ prod, supplier, leadDays }) => `<div class="tower-item-card">
+        <div>
+          <span class="tag orange">⚠️ Estoque Mínimo</span>
+          <strong style="margin-left:6px">${escapeHtml(prod.shortAlias || prod.name)}</strong>
+          <div class="row-meta">Saldo: <strong>${escapeHtml(formatComfortStock(prod.stock, prod.unit))}</strong> · Fornecedor: ${escapeHtml(supplier?.name || 'Homologado')} (<strong>Lead Time: ${leadDays}d</strong> — pedir hoje)</div>
+        </div>
+        <button type="button" class="btn small secondary" data-page="mrp">[ 🛒 Lista MRP ]</button>
+      </div>`)
+    ].join('');
+
+    const q3ItemsHtml = [
+      ...fcDeviations.slice(0, 3).map((po) => `<div class="tower-item-card">
+        <div>
+          <span class="tag orange">🍳 Desvio FC &gt; 3%</span>
+          <strong style="margin-left:6px">${escapeHtml(po.opCode || 'OP')} · ${escapeHtml(po.recipeName)}</strong>
+          <div class="row-meta">FC Obtido: <strong>${Number(po.cookingFactor || 0).toLocaleString('pt-BR', { minimumFractionDigits: 4 })}</strong> · ${escapeHtml(po.efficiencyStatus || po.deviationReason || 'Verificar fogo/evaporação')}</div>
+        </div>
+        <button type="button" class="btn small secondary" data-page="recipes">[ 🧁 Ver Ficha ]</button>
+      </div>`),
+      ...pendingInvSessions.map(({ sess, pendingLines, pendingImpact }) => `<div class="tower-item-card">
+        <div>
+          <span class="tag red">📋 Divergência Inventário</span>
+          <strong style="margin-left:6px">${escapeHtml(sess.code)} · ${escapeHtml(sess.sectorLabel)}</strong>
+          <div class="row-meta">${pendingLines.length} SKU(s) aguardando homologação gerencial · Impacto: <strong>${money(pendingImpact)}</strong></div>
+        </div>
+        <button type="button" class="btn small" data-action="tower-open-conciliation">[ 🔍 Conciliar ]</button>
+      </div>`),
+      ...overdueComodatosAll.map((pv) => `<div class="tower-item-card">
+        <div>
+          <span class="tag red">⏳ Comodato (11) Atrasado</span>
+          <strong style="margin-left:6px">${escapeHtml(pv.customerName)} · ${escapeHtml(pv.comodato.name)}</strong>
+          <div class="row-meta">Pedido <code>${escapeHtml(pv.code)}</code> · Retorno previsto era <strong>${friendlyDate(pv.comodato.returnDueDate)}</strong></div>
+        </div>
+        <button type="button" class="btn small secondary" data-action="tower-open-comodatos">[ ↩️ Cobrar Retorno ]</button>
+      </div>`)
+    ].join('');
+
+    const q4Html = canSeeFinance
+      ? `<div class="stack" style="gap:10px">
+          <div style="padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--subpanel-bg)">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:6px">
+              <strong>🌡️ Termômetro Diário do Break-even</strong>
+              <span>Hoje: <strong>${money(todayGrossSales)}</strong> / Meta Diária: <strong>${money(dailyBreakEvenTarget)}</strong> (${dailyBePct}%)</span>
+            </div>
+            <div class="breakeven-meter"><div class="breakeven-meter-fill" style="width:${dailyBePct}%"></div></div>
+            <div class="row-meta" style="margin-top:5px">Custo Fixo Mensal: ${money(fixedMonthly)} · Ponto de Equilíbrio Mensal: ${money(monthlyBreakEvenRev)}</div>
+          </div>
+          ${dfcDueThisWeek.slice(0, 2).map((item) => `<div class="tower-item-card">
+            <div>
+              <span class="tag orange">📅 Vence na Semana (DFC)</span>
+              <strong style="margin-left:6px">${escapeHtml(item.description)}</strong>
+              <div class="row-meta">Vencimento: <strong>${friendlyDate(item.dueDate)}</strong> · Valor: <strong>${money(item.amount)}</strong></div>
+            </div>
+            <button type="button" class="btn small secondary" data-page="payables">[ 💳 Ver DFC ]</button>
+          </div>`).join('')}
+          ${pendingReconciliations.slice(0, 2).map((rec) => {
+            const diff = Number((rec.actualBankCredited - rec.expectedNet).toFixed(2));
+            return `<div class="tower-item-card">
+              <div>
+                <span class="tag red">🏦 Conciliação Pendente</span>
+                <strong style="margin-left:6px">${escapeHtml(rec.channelLabel)}</strong>
+                <div class="row-meta">Diferença extrato: <strong style="color:var(--red)">${money(diff)}</strong> · ${escapeHtml(rec.divergenceNote)}</div>
+              </div>
+              <button type="button" class="btn small" data-action="tower-open-reconciliation">[ Conciliar ]</button>
+            </div>`;
+          }).join('')}
+        </div>`
+      : `<div class="alert-banner-amber">
+          <strong>🔒 Quadrante Financeiro Oculto por Governança RBAC (${escapeHtml(roleMeta.shortLabel)}):</strong>
+          <span>Indicadores de Break-even, DRE, retiradas de sócios, DFC bancário e conciliação de adquirentes são exclusivos do perfil <strong>👑 Gestor</strong>.</span>
+        </div>`;
+
+    const qCount = Array.isArray(state.offlineSyncQueue) ? state.offlineSyncQueue.length : 0;
+    const offlineBannerHtml = (isOfflineActive() || qCount > 0)
+      ? `<div class="alert-banner-amber" style="margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <div><strong>📡 Contingência Offline PWA ${isOfflineActive() ? 'ATIVA' : 'com Fila Pendente'}:</strong> ${qCount} operação(ões) de PDV / Bancada gravadas localmente aguardando sincronização com servidor/SEFAZ.</div>
+            <button type="button" class="btn small" data-action="offline-sync-now">[ 🔄 Reconectar e Sincronizar Agora ]</button>
+          </div>
+        </div>`
+      : '';
+
+    return `${pageHeading(
+      'TORRE DE CONTROLE · SÍNTESE EXECUTIVA DIÁRIA',
+      'Torre de Controle da Operação',
+      'Visão única de início de turno: Semáforo FEFO, Rupturas & Gargalos do PCP, Eficiência de Cocção/Inventário e Pulso Financeiro.',
+      `${new Date().toLocaleDateString('pt-BR', { dateStyle: 'full' })} · Perfil: ${roleMeta.shortLabel}`
+    )}
+      ${offlineBannerHtml}
+      <div class="grid metrics">
+        ${metric('Lotes no Semáforo FEFO', `${criticalFefoLots.length} lote(s)`, 'Vencendo em ≤ 7 dias para ação imediata')}
+        ${metric('Gargalos PCP & Rupturas', `${pcpAlerts.length} OP(s) · ${lowStockItems.length} insumo(s)`, 'Cruzado com Lead Time de fornecedores')}
+        ${metric('Desvios Cocção / Inventário', `${fcDeviations.length} FC · ${pendingInvSessions.length} setor(es)`, 'Fator de cocção > 3% e contagem cega')}
+        ${canSeeFinance
+          ? metric('Meta Diária Break-even', `${dailyBePct}% atingida`, `${money(todayGrossSales)} hoje · ${pendingReconciliations.length} conciliação(ões)`)
+          : metric('Fila Expedição KDS', `${(state.salesOrders || []).filter((p) => !p.canceled && p.dispatchStatus === 'separating').length} pedido(s)`, 'Aguardando separação e despacho')}
+      </div>
+
+      <div class="control-tower-grid">
+        <section class="tower-quadrant is-fefo">
+          <div class="tower-quadrant-head">
+            <div>
+              <h2>1. Semáforo FEFO (Validades Críticas)</h2>
+              <p>Lotes próximos do vencimento para produção prioritária no PCP ou promoção imediata no PDV.</p>
+            </div>
+            <button type="button" class="btn small secondary" data-page="labels">Etiquetas RDC 216</button>
+          </div>
+          <div class="stack">${q1Html}</div>
+        </section>
+
+        <section class="tower-quadrant is-bottleneck">
+          <div class="tower-quadrant-head">
+            <div>
+              <h2>2. Rupturas, Lead Time &amp; Gargalos PCP</h2>
+              <p>Insumos abaixo do mínimo (com prazo de entrega do fornecedor) e OPs travadas na fila.</p>
+            </div>
+            <button type="button" class="btn small secondary" data-page="production">Fila PCP</button>
+          </div>
+          <div class="stack">${q2ItemsHtml || empty('🟢 Sem OPs bloqueadas ou insumos em ruptura.')}</div>
+        </section>
+
+        <section class="tower-quadrant is-efficiency">
+          <div class="tower-quadrant-head">
+            <div>
+              <h2>3. Eficiência de Cocção &amp; Acurácia</h2>
+              <p>Bateladas com desvio relevante no Fator de Cocção (&gt; 3%), divergências no inventário cego e comodatos.</p>
+            </div>
+            <button type="button" class="btn small secondary" data-page="losses">Auditar Estoque</button>
+          </div>
+          <div class="stack">${q3ItemsHtml || empty('🟢 Fator de cocção e inventário 100% alinhados.')}</div>
+        </section>
+
+        <section class="tower-quadrant is-finance">
+          <div class="tower-quadrant-head">
+            <div>
+              <h2>4. Pulso Financeiro &amp; Conciliação</h2>
+              <p>Termômetro diário do Break-even, vencimentos do DFC na semana e divergências de adquirentes.</p>
+            </div>
+            ${canSeeFinance ? '<button type="button" class="btn small secondary" data-page="reports">Abrir DRE</button>' : ''}
+          </div>
+          ${q4Html}
+        </section>
       </div>`;
   }
 
@@ -2524,113 +3799,199 @@
     return `<div class="tag-list">${list.map((item) => `<span class="tag red">⚠ ${escapeHtml(item)}</span>`).join('')}</div>`;
   }
 
+  // ============================================================================
+  // 1. PERFIS DE ACESSO, PERMISSÕES (RBAC), PIN DE GESTOR & TRILHA IMUTÁVEL
+  // ============================================================================
   function renderUsers() {
     const titularName = user?.name || user?.email || 'Titular da conta';
     const titularEmail = user?.email || 'titular@conta.local';
     const orgLabel = user?.organizationName || user?.organizationId || 'Conta da prateleira';
     const usersList = Array.isArray(state.users) ? state.users : [];
-    const titularRow = `<tr>
-      <td><strong>${escapeHtml(titularName)}</strong><br><span class="row-meta">${escapeHtml(titularEmail)}</span></td>
-      <td><span class="tag green">Titular da conta</span><br><span class="row-meta">Prateleira: ${escapeHtml(orgLabel)}</span></td>
-      <td>Gestão total (Prateleira + Kitchen)</td>
-      <td><span class="tag green">Ativo</span></td>
-      <td>Titular</td>
-    </tr>`;
-    const memberRows = usersList.map((member) => {
-      const isActive = member.status !== 'Inativo';
-      return `<tr>
-        <td><strong>${escapeHtml(member.name)}</strong><br><span class="row-meta">${escapeHtml(member.email)}${member.phone ? ` · ${escapeHtml(member.phone)}` : ''}</span></td>
-        <td>${escapeHtml(member.jobTitle || 'Operação Kitchen')}<br><span class="row-meta">Vinculado a: ${escapeHtml(member.linkedOwner || titularName)}</span></td>
-        <td>
-          <select aria-label="Nível de acesso de ${escapeHtml(member.name)}" data-user-access="${escapeHtml(member.id)}">
-            ${selectOptions([
-              ['user', 'Usuário (consultar e alterar)'],
-              ['reader', 'Leitor (somente consulta)'],
-              ['manager', 'Gestor (administrar usuários e dados)']
-            ], member.accessLevel || 'user')}
-          </select>
-        </td>
-        <td><span class="tag ${isActive ? 'green' : 'red'}">${escapeHtml(member.status || 'Ativo')}</span>${member.invitationUrl ? `<br><a href="${escapeHtml(member.invitationUrl)}" target="_blank" rel="noopener noreferrer" class="row-meta" style="text-decoration:underline">Link de convite ↗</a>` : ''}</td>
-        <td><button type="button" class="btn small secondary" data-action="toggle-user-status" data-id="${escapeHtml(member.id)}">${isActive ? 'Desativar' : 'Reativar'}</button></td>
+    const activeTab = usersUiState.activeTab || 'team';
+    const currentRole = getActiveRbacRole();
+    const logs = Array.isArray(state.auditLogs) ? state.auditLogs : [];
+
+    const tabsHtml = `<div class="products-tabs-bar" role="tablist" aria-label="Governança de Usuários, RBAC e Auditoria">
+      <button type="button" class="products-tab-btn ${activeTab === 'team' ? 'is-active' : ''}" data-action="switch-users-tab" data-tab="team">
+        <strong>1. Equipe &amp; PIN de Gestor</strong>
+        <small>${usersList.length + 1} acesso(s) vinculados</small>
+      </button>
+      <button type="button" class="products-tab-btn ${activeTab === 'rbac_matrix' ? 'is-active' : ''}" data-action="switch-users-tab" data-tab="rbac_matrix">
+        <strong>2. Segregação de Telas (RBAC)</strong>
+        <small>Ativo: ${escapeHtml(RBAC_ROLES_META[currentRole].shortLabel)}</small>
+      </button>
+      <button type="button" class="products-tab-btn ${activeTab === 'audit_trail' ? 'is-active' : ''}" data-action="switch-users-tab" data-tab="audit_trail">
+        <strong>3. Trilha de Auditoria Imutável</strong>
+        <small>${logs.length} registro(s) invioláveis</small>
+      </button>
+    </div>`;
+
+    let bodyHtml = '';
+    if (activeTab === 'team') {
+      const titularRow = `<tr>
+        <td><strong>${escapeHtml(titularName)}</strong><br><span class="row-meta">${escapeHtml(titularEmail)}</span></td>
+        <td><span class="tag green">Titular da conta</span><br><span class="row-meta">Prateleira: ${escapeHtml(orgLabel)}</span></td>
+        <td>👑 Gestor (Acesso Total + PIN Homologador)</td>
+        <td><span class="tag green">Ativo</span></td>
+        <td>Titular</td>
       </tr>`;
-    });
-    return `${pageHeading('Cadastros · Acesso ao sistema', 'Usuários da conta', 'Cadastre pessoas que podem acessar o sistema adquirido na prateleira, vinculadas ao titular da conta.', `Titular: ${titularName}`)}
-      <div class="grid section-grid">
-        ${panel('Novo usuário vinculado ao titular', `O acesso fica vinculado ao titular (${titularName}) e à organização ${orgLabel}.`, `<form id="user-form"><div class="form-grid">
-          ${field('Titular responsável (Prateleira)', 'user-owner', `<input id="user-owner" name="linkedOwner" value="${escapeHtml(titularName)} (${escapeHtml(orgLabel)})" readonly>`, true)}
-          ${field('Nome completo do usuário', 'user-full-name', '<input id="user-full-name" name="name" required maxlength="100" placeholder="Nome completo">')}
-          ${field('CPF do usuário', 'user-cpf', '<input id="user-cpf" name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required><span class="inline-hint" id="user-cpf-hint">Validação de dígitos ao sair do campo.</span>')}
-          ${field('E-mail de acesso ao sistema', 'user-email', '<input id="user-email" name="email" type="email" required maxlength="120" placeholder="usuario@empresa.com.br">')}
-          ${field('Telefone / WhatsApp', 'user-phone', '<input id="user-phone" name="phone" type="tel" maxlength="20" placeholder="(11) 90000-0000">')}
-          ${field('Função na operação', 'user-job', `<select id="user-job" name="jobTitle">${selectOptions([
-            ['Confeitaria / Produção', 'Confeitaria / Produção'],
-            ['Atendimento / Comercial', 'Atendimento / Comercial'],
-            ['Estoque e Compras', 'Estoque e Compras'],
-            ['Expedição / Delivery', 'Expedição / Delivery'],
-            ['Financeiro / Administrativo', 'Financeiro / Administrativo'],
-            ['Gerência Geral', 'Gerência Geral']
-          ], 'Confeitaria / Produção')}</select>`)}
-          ${field('Nível de acesso ao sistema', 'user-access-level', `<select id="user-access-level" name="accessLevel">${selectOptions([
-            ['user', 'Usuário — consultar e registrar operações'],
-            ['reader', 'Leitor — somente consulta'],
-            ['manager', 'Gestor — administrar usuários e operação']
-          ], 'user')}</select>`)}
-        </div><p class="inline-hint" style="margin-top:8px">Usuários cadastrados acessam o módulo adquirido pelo titular conforme o nível de permissão definido.</p><div class="form-actions"><button class="btn" type="submit">Vincular usuário à conta</button></div></form>`)}
-        ${panel('Usuários vinculados à conta', 'Gerencie quem possui permissão para acessar o sistema adquirido pelo titular.', table(['Usuário','Função / Vínculo','Nível de acesso','Status','Ação'], [titularRow, ...memberRows], 'Nenhum usuário vinculado.'))}
+      const memberRows = usersList.map((member) => {
+        const isActive = member.status !== 'Inativo';
+        return `<tr>
+          <td><strong>${escapeHtml(member.name)}</strong><br><span class="row-meta">${escapeHtml(member.email)}${member.phone ? ` · ${escapeHtml(member.phone)}` : ''}</span></td>
+          <td>${escapeHtml(member.jobTitle || 'Operação Kitchen')}<br><span class="row-meta">Vinculado a: ${escapeHtml(member.linkedOwner || titularName)}</span></td>
+          <td>
+            <select aria-label="Nível de acesso de ${escapeHtml(member.name)}" data-user-access="${escapeHtml(member.id)}">
+              ${selectOptions([
+                ['bench_operator', '👩‍🍳 Operador de Bancada (Sem DRE/Fin.)'],
+                ['cashier', '🧾 Operador de Caixa & Expedição (Sem DRE)'],
+                ['user', 'Usuário Operacional Padrão'],
+                ['reader', 'Leitor (Somente Consulta)'],
+                ['manager', '👑 Gestor (Acesso Total + DRE)']
+              ], member.accessLevel || 'bench_operator')}
+            </select>
+          </td>
+          <td><span class="tag ${isActive ? 'green' : 'red'}">${escapeHtml(member.status || 'Ativo')}</span>${member.invitationUrl ? `<br><a href="${escapeHtml(member.invitationUrl)}" target="_blank" rel="noopener noreferrer" class="row-meta" style="text-decoration:underline">Link de convite ↗</a>` : ''}</td>
+          <td><button type="button" class="btn small secondary" data-action="toggle-user-status" data-id="${escapeHtml(member.id)}">${isActive ? 'Desativar' : 'Reativar'}</button></td>
+        </tr>`;
+      });
+
+      bodyHtml = `<div class="stack" style="gap:18px">
+        ${panel(
+          'PIN de Segurança do Gestor (Aprovação de Estornos, Ajustes de Inventário e Exclusão de Fichas)',
+          'Exigido sempre que um operador tentar estornar um PV, homologar perda de inventário cego, excluir ficha técnica ou destravar mês contábil fechado.',
+          `<form id="rbac-pin-config-form" class="form-grid">
+            ${field('Perfil Ativo na Sessão (Simulador RBAC):', 'rbac-active-role-field', `<select id="rbac-active-role-field" name="activeRole">${selectOptions([
+              ['manager', '👑 Gestor — Visão Completa (DRE, Margens, Sócios, Conciliação e Auditoria)'],
+              ['bench_operator', '👩‍🍳 Operador de Bancada — Só Produção, PCP, Express e Contagem Cega (Oculta Financeiro)'],
+              ['cashier', '🧾 Operador de Caixa — Só PDV, Turno, Expedição KDS e Clientes (Oculta DRE/Margens)']
+            ], currentRole)}</select>`)}
+            ${field('Novo PIN Numérico do Gestor (4 a 8 dígitos) *:', 'rbac-new-pin', `<input id="rbac-new-pin" name="managerPin" type="password" inputmode="numeric" minlength="4" maxlength="8" value="${escapeHtml(state.rbac?.managerPin || '1234')}" required><span class="inline-hint">PIN padrão de demonstração: <code>1234</code>. Toda autorização com PIN gera registro na Aba 3.</span>`)}
+            <div class="field full form-actions"><button type="submit" class="btn">[ 🔐 Salvar Perfil RBAC e PIN do Gestor ]</button></div>
+          </form>`
+        )}
+        <div class="grid section-grid">
+          ${panel('Novo usuário vinculado ao titular', `O acesso fica vinculado ao titular (${titularName}) e à organização ${orgLabel}.`, `<form id="user-form"><div class="form-grid">
+            ${field('Titular responsável (Prateleira)', 'user-owner', `<input id="user-owner" name="linkedOwner" value="${escapeHtml(titularName)} (${escapeHtml(orgLabel)})" readonly>`, true)}
+            ${field('Nome completo do usuário', 'user-full-name', '<input id="user-full-name" name="name" required maxlength="100" placeholder="Nome completo">')}
+            ${field('CPF do usuário', 'user-cpf', '<input id="user-cpf" name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required><span class="inline-hint" id="user-cpf-hint">Validação de dígitos ao sair do campo.</span>')}
+            ${field('E-mail de acesso ao sistema', 'user-email', '<input id="user-email" name="email" type="email" required maxlength="120" placeholder="usuario@empresa.com.br">')}
+            ${field('Telefone / WhatsApp', 'user-phone', '<input id="user-phone" name="phone" type="tel" maxlength="20" placeholder="(11) 90000-0000">')}
+            ${field('Função na operação', 'user-job', `<select id="user-job" name="jobTitle">${selectOptions([
+              ['Confeitaria / Produção (Bancada)', 'Confeitaria / Produção (Bancada)'],
+              ['Frente de Caixa / Atendimento', 'Frente de Caixa / Atendimento'],
+              ['Estoque, Doca e Compras', 'Estoque, Doca e Compras'],
+              ['Expedição KDS / Delivery', 'Expedição KDS / Delivery'],
+              ['Gerência Geral', 'Gerência Geral']
+            ], 'Confeitaria / Produção (Bancada)')}</select>`)}
+            ${field('Perfil RBAC atribuído', 'user-access-level', `<select id="user-access-level" name="accessLevel">${selectOptions([
+              ['bench_operator', '👩‍🍳 Operador de Bancada (Bloqueia DRE, Margens e Sócios)'],
+              ['cashier', '🧾 Operador de Caixa (PDV + Expedição, sem DRE)'],
+              ['manager', '👑 Gestor (Acesso Total + Financeiro)']
+            ], 'bench_operator')}</select>`)}
+          </div><div class="form-actions"><button class="btn" type="submit">Vincular usuário à conta</button></div></form>`)}
+          ${panel('Usuários vinculados à conta', 'Gerencie quem possui permissão para acessar cada camada da operação.', table(['Usuário', 'Função / Vínculo', 'Perfil RBAC', 'Status', 'Ação'], [titularRow, ...memberRows], 'Nenhum usuário vinculado.'))}
+        </div>
       </div>`;
+    } else if (activeTab === 'rbac_matrix') {
+      const matrixRows = [
+        ['🗼 Torre de Controle (Semáforo FEFO, PCP e Acurácia)', '🟢 Completo', '🟢 Operacional (Sem Pulso Fin.)', '🟢 Operacional (Sem Pulso Fin.)'],
+        ['⚡ Kitchen Express, PCP, Fichas Técnicas e Etiquetas RDC 216', '🟢 Completo', '🟢 Liberado (Toque c/ Luva)', '🔴 Oculto'],
+        ['📋 Contagem Cega de Inventário (Sem ver saldo teórico)', '🟢 Completo', '🟢 Contagem Cega Liberada', '🔴 Bloqueado'],
+        ['✅ Homologar Ajuste de Inventário Cego (Impacta DRE)', '🔐 Exige PIN Gestor', '🔐 Bloqueado s/ PIN Gestor', '🔴 Bloqueado'],
+        ['🗑️ Excluir Ficha Técnica Homologada', '🔐 Exige PIN Gestor', '🔐 Bloqueado s/ PIN Gestor', '🔴 Bloqueado'],
+        ['🛍️ PDV, Caixa do Turno e Expedição KDS / Comodatos', '🟢 Completo', '🟡 Só KDS Expedição', '🟢 Liberado'],
+        ['❌ Estorno / Cancelamento de Pedido de Venda (PV)', '🔐 Exige PIN Gestor', '🔴 Bloqueado', '🔐 Exige PIN Gestor'],
+        ['📈 DRE, Margens Reais, Pró-Labore/Lucro Sócios e Conciliação', '🟢 Exclusivo Gestor', '🔴 Totalmente Oculto', '🔴 Totalmente Oculto'],
+        ['🔒 Fechamento Contábil Mensal e Pacote do Contador', '🔐 Exclusivo Gestor', '🔴 Totalmente Oculto', '🔴 Totalmente Oculto']
+      ].map((r) => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`);
+
+      bodyHtml = panel(
+        'Matriz de Segregação de Telas e Alçadas Críticas (RBAC)',
+        'Teste o comportamento em tempo real trocando o seletor de perfil no topo direito da barra (👑 Gestor / 👩‍🍳 Bancada / 🧾 Caixa).',
+        table(['Módulo / Operação Crítica', '👑 Gestor', '👩‍🍳 Operador de Bancada', '🧾 Operador de Caixa'], matrixRows)
+      );
+    } else {
+      const modFilter = usersUiState.auditModuleFilter || 'all';
+      const filteredLogs = logs.filter((l) => modFilter === 'all' || l.module === modFilter);
+      const modules = ['all', ...new Set(logs.map((l) => l.module))];
+      const logRows = filteredLogs.map((l) => `<tr>
+        <td><code>${escapeHtml(l.id)}</code><br><span class="row-meta">${escapeHtml(l.timestamp)}</span></td>
+        <td><strong>${escapeHtml(l.actor)}</strong><br><span class="tag">${escapeHtml(RBAC_ROLES_META[l.role]?.shortLabel || l.role)}</span></td>
+        <td><strong>${escapeHtml(l.module)}</strong><br><span class="row-meta">${escapeHtml(l.action)}</span></td>
+        <td>${escapeHtml(l.detail)}</td>
+        <td>${l.pinVerified ? '<span class="tag green">🔐 PIN Validado</span>' : '<span class="tag">Automático</span>'}</td>
+      </tr>`);
+
+      bodyHtml = panel(
+        'Trilha de Auditoria Imutável (Append-Only Compliance Log)',
+        'Registros gravados automaticamente sem opção de edição ou exclusão para estornos de PV, edições/exclusões de fichas técnicas, homologações de perda/inventário, preços do PDV e travas contábeis.',
+        `<div class="catalog-toolbar" style="margin-bottom:12px">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <label for="audit-module-filter" style="font-size:12.5px;font-weight:700">Filtrar Módulo:</label>
+            <select id="audit-module-filter">${modules.map((m) => `<option value="${escapeHtml(m)}"${m === modFilter ? ' selected' : ''}>${m === 'all' ? 'Todos os Módulos' : escapeHtml(m)}</option>`).join('')}</select>
+          </div>
+          <button type="button" class="btn small secondary" data-action="export-audit-logs-csv">[ 📥 Exportar Trilha Imutável (.CSV) ]</button>
+        </div>
+        ${table(['ID / Carimbo de Tempo', 'Operador / Perfil', 'Módulo / Evento', 'Detalhamento Antes/Depois', 'Alçada'], logRows, 'Nenhum evento registrado para este filtro.')}`
+      );
+    }
+
+    return `${pageHeading('GOVERNANÇA · RBAC, ALÇADAS E AUDITORIA', 'Perfis de Acesso, Permissões e Trilha de Auditoria', 'Segregação estrita entre operação de bancada/caixa e visão financeira estratégica, com PIN de aprovação e log imutável.', `Titular: ${titularName}`)}
+      ${tabsHtml}
+      ${bodyHtml}`;
   }
 
+  // ============================================================================
+  // 2A. GESTÃO INTELIGENTE DE CLIENTES (HISTÓRICO PV, FISCAL, ALERGIAS & COMODATOS)
+  // ============================================================================
   function renderClients() {
     const clients = state.people.filter((person) => person.role === 'Cliente');
-    const clientRows = clients.map((client) => {
-      const isPj = client.type === 'pj';
-      const rep = client.representative;
-      const docInfo = isPj
-        ? `CNPJ: ${client.cnpj || '—'}${client.company ? ` · ${client.company}` : ''}`
-        : `CPF: ${client.cpf || '—'}`;
-      const repHtml = isPj && rep?.name
-        ? `<span class="tag">PJ</span><br><span class="row-meta"><strong>Rep.:</strong> ${escapeHtml(rep.name)}${rep.role ? ` (${escapeHtml(rep.role)})` : ''}${rep.cpf ? ` · CPF ${escapeHtml(rep.cpf)}` : ''}${rep.phone ? ` · ${escapeHtml(rep.phone)}` : ''}</span>`
-        : `<span class="tag">${isPj ? 'PJ' : 'PF'}</span>`;
-      const defaultLimit = Number.isFinite(Number(client.creditLimit)) && Number(client.creditLimit) > 0
-        ? Number(client.creditLimit)
-        : (isPj ? 2500 : 1000);
-      const days = Number(client.invoiceDays) || 0;
-      return `<tr>
-        <td><strong>${escapeHtml(client.name)}</strong><br><span class="row-meta">${escapeHtml(docInfo)}</span></td>
-        <td>${repHtml}</td>
-        <td>${escapeHtml(client.city || '—')}<br><span class="row-meta">${escapeHtml(client.phone || client.email || '')}</span></td>
-        <td>${renderAllergyTags(client.allergies)}</td>
-        <td><strong>${money(defaultLimit)}</strong><br><span class="row-meta">${days === 0 ? 'À vista (0 dias)' : `${days} dias`}</span></td>
-      </tr>`;
-    });
-    const allergyCheckboxes = COMMON_ALLERGIES.map((allergy) => `
-      <label class="check-pill">
-        <input type="checkbox" name="allergyPreset" value="${escapeHtml(allergy)}">
-        <span>${escapeHtml(allergy)}</span>
-      </label>
-    `).join('');
-    return `${pageHeading('Cadastros · Comercial', 'Clientes', 'Cadastre clientes PF (limite padrão R$ 1.000,00 à vista) e PJ com representante legal (limite padrão R$ 2.500,00 à vista).')}
-      <div class="grid section-grid">
-        ${panel('Novo cliente', 'Vendas operam sempre à vista (0 dias); prazos específicos poderão ser liberados futuramente por venda.', `<form id="client-form"><div class="form-grid">
-          ${field('Tipo de cliente', 'client-type', `<select name="type" id="client-type">${selectOptions([['pf','Pessoa Física (PF)'],['pj','Pessoa Jurídica (PJ)']],'pf')}</select>`)}
+    const activeTab = clientsUiState.activeTab || 'portfolio';
+    const search = (clientsUiState.search || '').trim().toLowerCase();
+
+    const overdueCount = clients.filter((c) => findClientOverdueComodatos(c.name).length > 0).length;
+
+    const tabsHtml = `<div class="products-tabs-bar" role="tablist" aria-label="Gestão Inteligente de Clientes">
+      <button type="button" class="products-tab-btn ${activeTab === 'portfolio' ? 'is-active' : ''}" data-action="switch-clients-tab" data-tab="portfolio">
+        <strong>1. Carteira, Histórico PV &amp; Comodatos</strong>
+        <small>${clients.length} cliente(s)${overdueCount > 0 ? ` · 🔴 ${overdueCount} c/ Comodato atrasado` : ''}</small>
+      </button>
+      <button type="button" class="products-tab-btn ${activeTab === 'new_client' ? 'is-active' : ''}" data-action="switch-clients-tab" data-tab="new_client">
+        <strong>2. + Cadastrar Cliente PF / PJ</strong>
+        <small>Dados fiscais NF-e, endereço padrão e alergias</small>
+      </button>
+    </div>`;
+
+    if (activeTab === 'new_client') {
+      const allergyCheckboxes = COMMON_ALLERGIES.map((allergy) => `
+        <label class="check-pill">
+          <input type="checkbox" name="allergyPreset" value="${escapeHtml(allergy)}">
+          <span>${escapeHtml(allergy)}</span>
+        </label>
+      `).join('');
+      return `${pageHeading('CADASTROS · CARTEIRA INTELIGENTE DE CLIENTES', 'Novo Cliente PF / PJ', 'Cadastre dados fiscais (CPF/CNPJ para NFC-e/NF-e), endereço de entrega padrão e restrições alimentares.')}
+        ${tabsHtml}
+        ${panel('Ficha Cadastral do Cliente', 'Alertas sanitários de alergia e pendências de Comodato (Tipo 11) aparecem automaticamente no checkout do PDV.', `<form id="client-form"><div class="form-grid">
+          ${field('Tipo de cliente', 'client-type', `<select name="type" id="client-type">${selectOptions([['pf', 'Pessoa Física (PF)'], ['pj', 'Pessoa Jurídica (PJ)']], 'pf')}</select>`)}
           ${field('Nome do cliente / Nome fantasia', 'client-name', '<input id="client-name" name="name" required maxlength="100" placeholder="Nome completo ou Nome Fantasia">')}
           <div id="client-pf" class="field full"><div class="form-grid">
-            ${field('CPF do cliente', 'cpf', '<input id="cpf" name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required><span class="inline-hint" id="cpf-hint">Validação de dígitos acontece ao sair do campo.</span>')}
+            ${field('CPF do cliente (p/ NFC-e / NF-e)', 'cpf', '<input id="cpf" name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required><span class="inline-hint" id="cpf-hint">Validação de dígitos acontece ao sair do campo.</span>')}
             ${field('Data de nascimento / aniversário', 'client-birthday', '<input id="client-birthday" name="birthday" type="date">')}
           </div></div>
           <div id="client-pj" class="field full" hidden><div class="form-grid">
-            ${field('CNPJ da empresa', 'cnpj', '<input id="cnpj" name="cnpj" maxlength="18" placeholder="00.000.000/0000-00"><span class="inline-hint" id="cnpj-hint">Validação de dígitos acontece ao sair do campo.</span>')}
+            ${field('CNPJ da empresa (p/ NF-e)', 'cnpj', '<input id="cnpj" name="cnpj" maxlength="18" placeholder="00.000.000/0000-00"><span class="inline-hint" id="cnpj-hint">Validação de dígitos acontece ao sair do campo.</span>')}
             ${field('Razão social', 'client-company', '<input id="client-company" name="company" maxlength="120" placeholder="Razão social da empresa">')}
           </div></div>
-          ${field('E-mail do cliente', 'client-email', '<input id="client-email" name="email" type="email" maxlength="100" placeholder="cliente@exemplo.com">')}
+          ${field('E-mail fiscal (envio XML/DANFE)', 'client-email', '<input id="client-email" name="email" type="email" maxlength="100" placeholder="cliente@exemplo.com">')}
           ${field('Telefone / WhatsApp', 'client-phone', '<input id="client-phone" name="phone" type="tel" maxlength="20" placeholder="(11) 90000-0000">')}
           ${field('CEP', 'cep', '<input name="cep" id="cep" inputmode="numeric" maxlength="9" placeholder="00000-000">')}
           ${field('Cidade', 'city', '<input name="city" id="city" maxlength="60" placeholder="Ex.: São Paulo">')}
-          ${field('Endereço completo', 'address', '<input name="address" id="address" maxlength="120" placeholder="Rua, número, bairro, complemento">', true)}
+          ${field('Endereço de Entrega Padrão Completo', 'address', '<input name="address" id="address" maxlength="140" placeholder="Rua, número, complemento, bairro e referência de entrega">', true)}
 
           <div id="client-pj-rep" class="subpanel" hidden>
             <h3 class="subpanel-title">Representante da empresa (Pessoa Jurídica)</h3>
-            <p class="subpanel-subtitle">Dados obrigatórios do representante responsável pelos pedidos e relacionamento da empresa.</p>
+            <p class="subpanel-subtitle">Dados obrigatórios do representante responsável pelos pedidos e comodatos da empresa.</p>
             <div class="form-grid">
               ${field('Nome completo do representante', 'rep-name', '<input id="rep-name" name="repName" maxlength="100" placeholder="Nome do representante legal ou comprador">')}
               ${field('CPF do representante', 'rep-cpf', '<input id="rep-cpf" name="repCpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"><span class="inline-hint" id="rep-cpf-hint">Validação de dígitos ao sair do campo.</span>')}
@@ -2642,46 +4003,143 @@
           </div>
 
           ${field('Limite padrão (R$)', 'credit-limit', '<input id="credit-limit" name="creditLimit" type="number" min="0" step="0.01" value="1000.00" readonly><span class="inline-hint" id="credit-limit-hint">Padrão PF: R$ 1.000,00 · Padrão PJ: R$ 2.500,00.</span>')}
-          ${field('Prazo padrão (dias)', 'invoice-days', '<input id="invoice-days" name="invoiceDays" type="number" min="0" max="0" value="0" readonly><span class="inline-hint">Sempre à vista (0 dias). Prazos futuros apenas em vendas específicas.</span>')}
+          ${field('Prazo padrão (dias)', 'invoice-days', '<input id="invoice-days" name="invoiceDays" type="number" min="0" max="0" value="0" readonly><span class="inline-hint">Sempre à vista (0 dias).</span>')}
 
           <div class="subpanel">
             <h3 class="subpanel-title">Alergias e restrições alimentares</h3>
-            <p class="subpanel-subtitle">Marque os alérgenos conhecidos na lista pré-estabelecida e informe outros separados por vírgula.</p>
+            <p class="subpanel-subtitle">Dispara alerta automático no PDV e nas comandas da cozinha.</p>
             <div class="allergy-grid">${allergyCheckboxes}</div>
             <div style="margin-top:10px">
               ${field('Outros alérgenos / restrições (separados por vírgula)', 'allergies-other', '<input id="allergies-other" name="allergiesOther" maxlength="160" placeholder="Ex.: gergelim, canela, mel, coco">', true)}
             </div>
           </div>
-        </div><div class="form-actions"><button class="btn" type="submit">Salvar cliente</button></div></form>`)}
-        ${panel('Clientes cadastrados', 'Alergias aparecem como alerta de segurança nos pedidos e no PDV.', table(['Cliente','Tipo / Representante','Cidade / Contato','Alergias','Limite / Prazo'], clientRows, 'Cadastre o primeiro cliente.'))}
-      </div>`;
-  }
+        </div><div class="form-actions"><button class="btn" type="submit">Salvar cliente na carteira</button></div></form>`)}`;
+    }
 
-  function renderSuppliers() {
-    const suppliers = state.people.filter((person) => person.role === 'Fornecedor');
-    const supplierRows = suppliers.map((supplier) => {
-      const doc = supplier.type === 'pf' ? `CPF: ${supplier.cpf || '—'}` : `CNPJ: ${supplier.cnpj || '—'}`;
+    const filteredClients = clients.filter((c) => {
+      if (clientsUiState.filterComodato === 'overdue' && findClientOverdueComodatos(c.name).length === 0) return false;
+      if (!search) return true;
+      return (
+        String(c.name || '').toLowerCase().includes(search) ||
+        String(c.cpf || '').toLowerCase().includes(search) ||
+        String(c.cnpj || '').toLowerCase().includes(search) ||
+        String(c.company || '').toLowerCase().includes(search) ||
+        String(c.address || '').toLowerCase().includes(search)
+      );
+    });
+
+    const clientRows = filteredClients.map((client) => {
+      const isPj = client.type === 'pj';
+      const docInfo = isPj
+        ? `CNPJ: ${client.cnpj || '—'}${client.company ? ` · ${client.company}` : ''}`
+        : `CPF: ${client.cpf || '—'}`;
+      const pvs = (state.salesOrders || []).filter((pv) => !pv.canceled && pv.customerName === client.name);
+      const totalSpent = pvs.reduce((s, pv) => s + Number(pv.total || 0), 0);
+      const lastPv = pvs[0];
+      const overdueComs = findClientOverdueComodatos(client.name);
+      const activeComs = findClientActiveComodatos(client.name);
+
+      let comodatoStatusHtml = '<span class="tag green">🟢 Sem pendências</span>';
+      if (overdueComs.length > 0) {
+        const firstOv = overdueComs[0];
+        comodatoStatusHtml = `<span class="tag red">🔴 COMODATO ATRASADO (${overdueComs.length})</span><br><span class="row-meta">${escapeHtml(firstOv.comodato.qty + 'x ' + firstOv.comodato.name)} · Venceu ${friendlyDate(firstOv.comodato.returnDueDate)} (${escapeHtml(firstOv.code)})</span>`;
+      } else if (activeComs.length > 0) {
+        const firstAc = activeComs[0];
+        comodatoStatusHtml = `<span class="tag orange">🟠 Em custódia (${activeComs.length})</span><br><span class="row-meta">${escapeHtml(firstAc.comodato.name)} · Retorno até ${friendlyDate(firstAc.comodato.returnDueDate)}</span>`;
+      }
+
+      const historyHtml = pvs.length
+        ? `<strong>${pvs.length} PV(s) · ${money(totalSpent)}</strong><br><span class="row-meta">Último: <code>${escapeHtml(lastPv.code)}</code> (${escapeHtml(lastPv.channel)})</span>`
+        : '<span class="row-meta">Sem PVs recentes</span>';
+
+      const addressText = [client.address, client.city, client.cep ? `CEP ${client.cep}` : ''].filter(Boolean).join(' · ') || 'Endereço padrão não informado';
+
       return `<tr>
-        <td><strong>${escapeHtml(supplier.name)}</strong><br><span class="row-meta">${escapeHtml(supplier.company ? `${supplier.company} · ${doc}` : doc)}</span></td>
-        <td><span class="tag">${escapeHtml(supplier.category || 'Insumos gerais')}</span></td>
-        <td>${escapeHtml(supplier.repName || '—')}<br><span class="row-meta">${escapeHtml(supplier.phone || supplier.email || '')}</span></td>
-        <td>Entrega: ${number(supplier.leadTimeDays || 0, 0)} dia(s)<br><span class="row-meta">${escapeHtml(supplier.paymentTerms || 'À vista')}</span></td>
-        <td>${escapeHtml(supplier.city || '—')}</td>
+        <td><strong>${escapeHtml(client.name)}</strong> <span class="tag">${isPj ? 'PJ' : 'PF'}</span><br><span class="row-meta">${escapeHtml(docInfo)}</span></td>
+        <td>${escapeHtml(addressText)}<br><span class="row-meta">${escapeHtml(client.phone || '')}${client.email ? ` · ${escapeHtml(client.email)}` : ''}</span></td>
+        <td>${renderAllergyTags(client.allergies)}</td>
+        <td>${historyHtml}</td>
+        <td>${comodatoStatusHtml}</td>
+        <td><button type="button" class="btn small" data-action="client-start-pos-order" data-name="${escapeHtml(client.name)}">[ 🛍️ Novo Pedido PDV ]</button></td>
       </tr>`;
     });
-    return `${pageHeading('Cadastros · Suprimentos', 'Fornecedores', 'Cadastre fornecedores de matéria-prima, embalagens e serviços da operação.')}
-      <div class="grid section-grid">
-        ${panel('Novo fornecedor', 'Mantenha contatos, categorias de insumos e prazos de entrega organizados.', `<form id="supplier-form"><div class="form-grid">
-          ${field('Tipo de pessoa', 'supplier-type', `<select name="type" id="supplier-type">${selectOptions([['pj','Pessoa Jurídica (PJ)'],['pf','Pessoa Física / Produtor (PF)']],'pj')}</select>`)}
+
+    return `${pageHeading('CADASTROS · CARTEIRA INTELIGENTE DE CLIENTES', 'Clientes, Histórico de Pedidos e Custódia de Comodatos', 'Dados fiscais para NF-e, endereço padrão de entrega, restrições alimentares e trava/alerta automático de Comodato (11) atrasado antes de fechar nova venda.')}
+      ${tabsHtml}
+      ${overdueCount > 0 ? `<div class="comodato-overdue-banner" style="margin-bottom:16px">
+        <strong>🚨 ALERTA DE ACERVO RETORNÁVEL (TIPO 11 — COMODATO EM ATRASO):</strong>
+        <span>Há <strong>${overdueCount} cliente(s)</strong> com bandejas/suportes retornáveis não devolvidos após o prazo acordado (ex.: <strong>Mariana Silva</strong>). Ao selecioná-los no PDV, o operador recebe alerta vermelho imediato antes de concluir um novo pedido!</span>
+      </div>` : ''}
+      ${panel(
+        'Carteira de Clientes & Histórico Comercial',
+        'Clique em [ Novo Pedido PDV ] para iniciar uma venda já vinculada ao cliente (com verificação automática de alergias e comodatos em aberto).',
+        `<div class="catalog-toolbar" style="margin-bottom:12px">
+          <div class="catalog-toolbar-search">
+            <input type="search" id="clients-portfolio-search" value="${escapeHtml(clientsUiState.search)}" placeholder="Buscar por nome, CPF/CNPJ, empresa ou endereço...">
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn small ${clientsUiState.filterComodato === 'all' ? '' : 'secondary'}" data-action="clients-filter-comodato" data-filter="all">Todos (${clients.length})</button>
+            <button type="button" class="btn small ${clientsUiState.filterComodato === 'overdue' ? 'danger' : 'secondary'}" data-action="clients-filter-comodato" data-filter="overdue">🔴 Comodato Atrasado (${overdueCount})</button>
+          </div>
+        </div>
+        ${table(['Cliente & Dados Fiscais', 'Endereço de Entrega Padrão', 'Alergias / Restrições', 'Histórico de PVs', 'Custódia Comodato (11)', 'Ação Rápida'], clientRows, 'Nenhum cliente encontrado.')}`
+      )}`;
+  }
+
+  // ============================================================================
+  // 2B. INTELIGÊNCIA DE FORNECEDORES (LEAD TIME, HISTÓRICO DE PREÇOS & TABELA DE-PARA)
+  // ============================================================================
+  function renderSuppliers() {
+    const suppliers = state.people.filter((person) => person.role === 'Fornecedor');
+    const activeTab = suppliersUiState.activeTab || 'directory';
+    const mappings = Array.isArray(state.supplierSkuMappings) ? state.supplierSkuMappings : [];
+    const priceHist = Array.isArray(state.supplierPriceHistory) ? state.supplierPriceHistory : [];
+
+    const tabsHtml = `<div class="products-tabs-bar" role="tablist" aria-label="Inteligência de Fornecedores">
+      <button type="button" class="products-tab-btn ${activeTab === 'directory' ? 'is-active' : ''}" data-action="switch-suppliers-tab" data-tab="directory">
+        <strong>1. Fornecedores &amp; Lead Time (PCP)</strong>
+        <small>${suppliers.length} parceiro(s) homologado(s)</small>
+      </button>
+      <button type="button" class="products-tab-btn ${activeTab === 'price_history' ? 'is-active' : ''}" data-action="switch-suppliers-tab" data-tab="price_history">
+        <strong>2. Histórico de Variação de Preço</strong>
+        <small>${priceHist.length} cotação(ões)/entradas auditadas</small>
+      </button>
+      <button type="button" class="products-tab-btn ${activeTab === 'de_para' ? 'is-active' : ''}" data-action="switch-suppliers-tab" data-tab="de_para">
+        <strong>3. Tabela De-Para (XML/OCR → 9 Dígitos)</strong>
+        <small>${mappings.length} vínculo(s) automáticos</small>
+      </button>
+    </div>`;
+
+    let bodyHtml = '';
+    if (activeTab === 'directory') {
+      const supplierRows = suppliers.map((supplier) => {
+        const doc = supplier.type === 'pf' ? `CPF: ${supplier.cpf || '—'}` : `CNPJ: ${supplier.cnpj || '—'}`;
+        const leadDays = Number(supplier.leadTimeDays || 0);
+        const mappedCount = mappings.filter((m) => m.supplierName === supplier.name).length;
+        const reorderAlert = leadDays >= 2
+          ? `<span class="tag orange">Pedir ${leadDays}d antes da ruptura</span>`
+          : `<span class="tag green">Reposição Rápida (D+${leadDays})</span>`;
+        return `<tr>
+          <td><strong>${escapeHtml(supplier.name)}</strong><br><span class="row-meta">${escapeHtml(supplier.company ? `${supplier.company} · ${doc}` : doc)}</span></td>
+          <td><span class="tag">${escapeHtml(supplier.category || 'Insumos gerais')}</span><br><span class="row-meta">${mappedCount} SKU(s) no De-Para XML</span></td>
+          <td><strong>Lead Time: ${number(leadDays, 0)} dia(s)</strong><br>${reorderAlert}</td>
+          <td>${escapeHtml(supplier.paymentTerms || 'À vista')}<br><span class="row-meta">${escapeHtml(supplier.repName || '—')} · ${escapeHtml(supplier.phone || supplier.email || '')}</span></td>
+          <td>${escapeHtml(supplier.city || '—')}</td>
+        </tr>`;
+      });
+
+      bodyHtml = `<div class="grid section-grid">
+        ${panel('Novo Fornecedor Homologado', 'O Lead Time (prazo médio de entrega em dias) orienta a Torre de Controle e o MRP sobre quando emitir o pedido antes da ruptura.', `<form id="supplier-form"><div class="form-grid">
+          ${field('Tipo de pessoa', 'supplier-type', `<select name="type" id="supplier-type">${selectOptions([['pj', 'Pessoa Jurídica (PJ)'], ['pf', 'Pessoa Física / Produtor (PF)']], 'pj')}</select>`)}
           ${field('Categoria de fornecimento', 'supplier-category', `<select name="category" id="supplier-category">${selectOptions([
-            ['Laticínios e secos','Laticínios e secos'],
-            ['Chocolates e cacau','Chocolates e cacau'],
-            ['Embalagens e descartáveis','Embalagens e descartáveis'],
-            ['Frutas e perecíveis','Frutas e perecíveis'],
-            ['Confeitos e decoração','Confeitos e decoração'],
-            ['Equipamentos e utensílios','Equipamentos e utensílios'],
-            ['Serviços e logística','Serviços e logística']
-          ],'Laticínios e secos')}</select>`)}
+            ['Laticínios e secos', 'Laticínios e secos'],
+            ['Chocolates e cacau', 'Chocolates e cacau'],
+            ['Embalagens e descartáveis', 'Embalagens e descartáveis'],
+            ['Frutas e perecíveis', 'Frutas e perecíveis'],
+            ['Confeitos e decoração', 'Confeitos e decoração'],
+            ['Equipamentos e utensílios', 'Equipamentos e utensílios'],
+            ['Serviços e logística', 'Serviços e logística']
+          ], 'Laticínios e secos')}</select>`)}
           <div id="supplier-pj" class="field full">${field('CNPJ do fornecedor', 'supplier-cnpj', '<input id="supplier-cnpj" name="cnpj" maxlength="18" placeholder="00.000.000/0000-00" required><span class="inline-hint" id="supplier-cnpj-hint">Validação de dígitos ao sair do campo.</span>')}</div>
           <div id="supplier-pf" class="field full" hidden>${field('CPF do fornecedor', 'supplier-cpf', '<input id="supplier-cpf" name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"><span class="inline-hint" id="supplier-cpf-hint">Validação de dígitos ao sair do campo.</span>')}</div>
           ${field('Nome fantasia / fornecedor', 'supplier-name', '<input id="supplier-name" name="name" required maxlength="100" placeholder="Ex.: Distribuidora Doce Lar">')}
@@ -2689,20 +4147,81 @@
           ${field('Representante / vendedor', 'supplier-rep', '<input id="supplier-rep" name="repName" maxlength="100" placeholder="Nome do contato comercial">')}
           ${field('Telefone / WhatsApp comercial', 'supplier-phone', '<input id="supplier-phone" name="phone" type="tel" maxlength="20" placeholder="(11) 90000-0000">')}
           ${field('E-mail para pedidos', 'supplier-email', '<input id="supplier-email" name="email" type="email" maxlength="100" placeholder="pedidos@fornecedor.com">')}
-          ${field('Prazo médio de entrega (dias)', 'supplier-lead-time', '<input id="supplier-lead-time" name="leadTimeDays" type="number" min="0" max="90" value="2">')}
-          ${field('Condição de pagamento', 'supplier-payment-terms', `<select id="supplier-payment-terms" name="paymentTerms">${selectOptions([
-            ['À vista / PIX','À vista / PIX'],
-            ['Boleto 7 dias','Boleto 7 dias'],
-            ['Boleto 14 dias','Boleto 14 dias'],
-            ['Boleto 28 dias','Boleto 28 dias'],
-            ['Cartão de crédito','Cartão de crédito']
-          ],'À vista / PIX')}</select>`)}
+          ${field('Lead Time Médio de Entrega (dias) *', 'supplier-lead-time', '<input id="supplier-lead-time" name="leadTimeDays" type="number" min="0" max="90" value="2" required>')}
+          ${field('Condição de pagamento padrão', 'supplier-payment-terms', `<select id="supplier-payment-terms" name="paymentTerms">${selectOptions([
+            ['À vista / PIX', 'À vista / PIX'],
+            ['Boleto 7 dias', 'Boleto 7 dias'],
+            ['Boleto 14 dias', 'Boleto 14 dias'],
+            ['Boleto 28 dias', 'Boleto 28 dias'],
+            ['Cartão de crédito', 'Cartão de crédito']
+          ], 'À vista / PIX')}</select>`)}
           ${field('CEP', 'supplier-cep', '<input name="cep" id="supplier-cep" inputmode="numeric" maxlength="9" placeholder="00000-000">')}
           ${field('Cidade', 'supplier-city', '<input name="city" id="supplier-city" maxlength="60" placeholder="Ex.: São Paulo">')}
           ${field('Endereço', 'supplier-address', '<input name="address" id="supplier-address" maxlength="120" placeholder="Logradouro, número, bairro">', true)}
         </div><div class="form-actions"><button class="btn" type="submit">Salvar fornecedor</button></div></form>`)}
-        ${panel('Fornecedores cadastrados', 'Parceiros homologados para compra de insumos e embalagens.', table(['Fornecedor','Categoria','Contato comercial','Entrega / Pagamento','Cidade'], supplierRows, 'Cadastre o primeiro fornecedor.'))}
+        ${panel('Fornecedores Homologados & Lead Time Operacional', 'Prazos de entrega cruzados automaticamente com os alertas de reposição do PCP.', table(['Fornecedor', 'Categoria / De-Para', 'Lead Time (PCP)', 'Condição / Contato', 'Cidade'], supplierRows, 'Cadastre o primeiro fornecedor.'))}
       </div>`;
+    } else if (activeTab === 'price_history') {
+      const histRows = priceHist.map((h) => {
+        const prod = currentProduct(h.productId);
+        const code9 = prod ? formatProductCode9(ensureProductCode(prod)) : '—';
+        const varPct = Number(h.variationPct || 0);
+        const varBadge = varPct > 5
+          ? `<span class="tag red">▲ +${varPct.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}% (Alerta Inflação)</span>`
+          : varPct > 0
+            ? `<span class="tag orange">▲ +${varPct.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}%</span>`
+            : varPct < 0
+              ? `<span class="tag green">▼ ${varPct.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}% (Queda)</span>`
+              : '<span class="tag">0,00% (Estável)</span>';
+        return `<tr>
+          <td>${friendlyDate(h.date)}<br><span class="row-meta">Doc: <code>${escapeHtml(h.invoiceNumber || 'NF')}</code></span></td>
+          <td><strong>${escapeHtml(prod?.name || 'Insumo')}</strong><br><code>${escapeHtml(code9)}</code></td>
+          <td>${escapeHtml(h.supplierName)}<br><span class="row-meta">${escapeHtml(h.unitLabel || '')}</span></td>
+          <td>Anterior: ${money(h.prevUnitPrice || h.unitPrice)}<br><strong> Entrada: ${money(h.unitPrice)}</strong></td>
+          <td>${varBadge}</td>
+        </tr>`;
+      });
+
+      bodyHtml = panel(
+        'Histórico de Variação de Preço por Insumo (Alimentado Automaticamente no Recebimento)',
+        'Detecta inflação de matérias-primas (ex.: Leite Condensado +9,95%, Cacau +13,01%) para proteger o CMV e acionar reajuste no módulo de Precificação.',
+        table(['Data / NF-e', 'Insumo (SKU 9 Dígitos)', 'Fornecedor & Embalagem', 'Evolução de Preço', 'Variação (%)'], histRows, 'Nenhuma entrada registrada no histórico de preços.')
+      );
+    } else {
+      const stockProducts = (state.products || []).filter((p) => p.movesStock !== false && ['01', '05', '07', '08', '09'].includes(String(p.typeCode || '01').padStart(2, '0')));
+      const mappingRows = mappings.map((m) => {
+        const prod = currentProduct(m.productId);
+        const code9 = prod ? formatProductCode9(ensureProductCode(prod)) : '01.00.00001';
+        return `<tr>
+          <td><strong>${escapeHtml(m.supplierName)}</strong><br><span class="row-meta">CNPJ: ${escapeHtml(m.supplierCnpj || '—')}</span></td>
+          <td>cProd XML: <code>${escapeHtml(m.supplierCode)}</code><br><span class="row-meta">EAN: <code>${escapeHtml(m.supplierEan || 'Sem GTIN')}</code> · Unid. XML: <strong>${escapeHtml(m.xmlUnit)}</strong></span></td>
+          <td><strong>${escapeHtml(code9)}</strong> — ${escapeHtml(prod?.name || 'SKU')}<br><span class="row-meta">UEP Interna: <strong>${escapeHtml(prod?.unit || 'g')}</strong></span></td>
+          <td><strong>1 ${escapeHtml(m.xmlUnit)} = ${number(m.conversionFactor, 0)} ${escapeHtml(prod?.unit || 'g')}</strong><br><span class="row-meta">${escapeHtml(m.note || '')}</span></td>
+          <td><button type="button" class="btn small danger" data-action="delete-supplier-depara" data-id="${escapeHtml(m.id)}">Remover</button></td>
+        </tr>`;
+      });
+
+      bodyHtml = `<div class="stack" style="gap:18px">
+        ${panel(
+          'Novo Vínculo De-Para (Código XML / OCR do Fornecedor → Código Interno de 9 Dígitos)',
+          'Ao importar um XML de NF-e ou OCR em Compras e Recebimento, o sistema consulta esta tabela primeiro para traduzir cProd/cEAN e converter automaticamente a embalagem comercial na UEP (g, ml, un).',
+          `<form id="supplier-depara-form"><div class="form-grid">
+            ${field('Fornecedor Emissor da NF-e *:', 'depara-supplier', `<select id="depara-supplier" name="supplierName">${suppliers.map((s) => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)} (${escapeHtml(s.cnpj || s.cpf || 'Homologado')})</option>`).join('')}</select>`)}
+            ${field('Código do Produto no Fornecedor (<cProd> XML) *:', 'depara-cprod', '<input id="depara-cprod" name="supplierCode" required maxlength="40" placeholder="Ex.: FORN-ACUCAR-25K">')}
+            ${field('GTIN / Código de Barras (<cEAN> opcional):', 'depara-ean', '<input id="depara-ean" name="supplierEan" maxlength="14" placeholder="Ex.: 7891000100103">')}
+            ${field('Unidade Comercial na NF (<uCom>) *:', 'depara-ucom', '<input id="depara-ucom" name="xmlUnit" required maxlength="15" value="CX24LT395" placeholder="Ex.: CX, FD, PCT50">')}
+            ${field('SKU Interno Kitchen (9 Dígitos) *:', 'depara-product', `<select id="depara-product" name="productId">${stockProducts.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(formatProductCode9(ensureProductCode(p)))} — ${escapeHtml(p.name)} (UEP: ${escapeHtml(p.unit)})</option>`).join('')}</select>`)}
+            ${field('Fator de Conversão p/ UEP Interna *:', 'depara-factor', '<input id="depara-factor" name="conversionFactor" type="number" min="0.001" step="0.001" value="9480" required><span class="inline-hint">Ex.: 1 CX c/ 24 latas de 395g = 9480 (entra 9.480 g no estoque).</span>')}
+            ${field('Observação de Conversão:', 'depara-note', '<input id="depara-note" name="note" maxlength="120" placeholder="Ex.: 1 Fardo XML = 12 Litros = 12.000 ml">', true)}
+          </div><div class="form-actions"><button type="submit" class="btn">[ 🔗 Salvar Vínculo De-Para ]</button></div></form>`
+        )}
+        ${panel('Tabela De-Para Homologada', 'Tradução instantânea entre o código da nota do fornecedor e o SKU de 9 dígitos da cozinha.', table(['Fornecedor', 'Código XML / EAN (<cProd>)', 'SKU Kitchen (9 Dígitos)', 'Conversão Automática UEP', 'Ação'], mappingRows, 'Nenhum vínculo De-Para cadastrado.'))}
+      </div>`;
+    }
+
+    return `${pageHeading('CADASTROS · INTELIGÊNCIA DE SUPRIMENTOS', 'Fornecedores, Lead Time, Inflação de Insumos e De-Para XML', 'Prazo médio de entrega integrado ao PCP, histórico de variação de preços por ingrediente e tabela De-Para para importação de NF-e sem digitação manual.')}
+      ${tabsHtml}
+      ${bodyHtml}`;
   }
   const renderPeople = renderClients;
 
@@ -3546,8 +5065,234 @@
       ${activeTabContentHtml}`;
   }
 
+  function buildAccountantMonthlyPackageObject(periodYm) {
+    const dre = typeof computeComprehensiveDreMetrics === 'function' ? computeComprehensiveDreMetrics(false) : {};
+    const stockCap = typeof computeStockImmobilizedCapital === 'function' ? computeStockImmobilizedCapital() : {};
+    const shiftMatrix = typeof computeShiftSummaryMatrix === 'function' ? computeShiftSummaryMatrix() : {};
+    const purchasesInPeriod = (state.purchases || []).filter((p) => !periodYm || String(p.receivedAt || isoToday()).startsWith(periodYm));
+    const pvsInPeriod = (state.salesOrders || []).filter((pv) => !pv.canceled && (!periodYm || String(pv.dateIso || isoToday()).startsWith(periodYm)));
+    const fiscalOutbound = pvsInPeriod.filter((pv) => pv.fiscalStatus === 'nfce_issued' || pv.fiscalStatus === 'nfe_issued');
+    const operationalReceipts = pvsInPeriod.filter((pv) => pv.fiscalStatus === 'receipt_only');
+
+    return {
+      schemaVersion: 'kitchen-accountant-package-v1',
+      generatedAt: new Date().toISOString(),
+      competencePeriod: periodYm || isoToday().slice(0, 7),
+      periodLocked: isPeriodLocked(periodYm || isoToday().slice(0, 7)),
+      companyFiscalProfile: {
+        organization: user?.organizationName || user?.name || 'Kitchen Comercial',
+        taxRegime: state.settings?.taxRegime || 'simples_nacional',
+        crt: state.settings?.crt || '1',
+        uf: state.settings?.uf || 'SP',
+        cityIbge: state.settings?.cityIbge || '3550308',
+        effectiveSimplesRatePct: Number(state.settings?.taxRate || 6)
+      },
+      inboundPurchaseXmlManifest: {
+        count: purchasesInPeriod.length,
+        totalAcceptedAmount: Number(purchasesInPeriod.reduce((s, p) => s + Number(p.totalAmount || 0), 0).toFixed(2)),
+        totalDivergenceRebateAmount: Number(purchasesInPeriod.reduce((s, p) => s + Number(p.rebateAmount || 0), 0).toFixed(2)),
+        invoices: purchasesInPeriod.map((p) => ({
+          invoiceNumber: p.invoiceNumber,
+          supplierName: p.supplierName,
+          receivedAt: p.receivedAt,
+          acceptedTotal: p.totalAmount,
+          rebateGlosa: p.rebateAmount || 0,
+          cfopEntry: state.settings?.defaultCfopPurchase || '1101'
+        }))
+      },
+      outboundFiscalDocumentsSefaz: {
+        count: fiscalOutbound.length,
+        totalFiscalBilledAmount: Number(fiscalOutbound.reduce((s, pv) => s + Number(pv.total || 0), 0).toFixed(2)),
+        documents: fiscalOutbound.map((pv) => ({
+          pvCode: pv.code,
+          docType: pv.fiscalStatus === 'nfe_issued' ? 'NF-e (Modelo 55)' : 'NFC-e (Modelo 65)',
+          accessKey44: pv.fiscalKey || '352612145585000190650010000004881928374610',
+          customerName: pv.customerName,
+          customerDoc: pv.customerDoc || 'Consumidor Final',
+          total: pv.total,
+          cfopExit: state.settings?.defaultCfopSale || '5101'
+        }))
+      },
+      operationalReceiptsNonFiscalSummary: {
+        count: operationalReceipts.length,
+        totalOperationalAmount: Number(operationalReceipts.reduce((s, pv) => s + Number(pv.total || 0), 0).toFixed(2))
+      },
+      cashShiftSummaries: {
+        activeShiftNumber: state.cashShift?.shiftNumber || 18,
+        activeShiftTotals: shiftMatrix.totals || {},
+        closedShiftsHistory: state.cashShift?.closedHistory || []
+      },
+      dasTaxProvisionSimplesNacional: {
+        taxBaseFiscalRevenue: dre.grossWithNf || 0,
+        ratePct: dre.dasRatePct || Number(state.settings?.taxRate || 6),
+        provisionedDasAmount: dre.taxProvisionDas || 0
+      },
+      accrualDreAndInventoryValuation: {
+        dreSnapshot: dre,
+        immobilizedInventoryValue: stockCap.totalStockValue || 0,
+        inventoryGroups: stockCap.groups || []
+      },
+      immutableAuditTrailCount: (state.auditLogs || []).length
+    };
+  }
+
   function renderSettings() {
     const s = state.settings || {};
+    const activeTab = settingsUiState.activeTab || 'fiscal';
+    const currentYm = isoToday().slice(0, 7);
+    const selectedYm = settingsUiState.selectedPeriod || currentYm;
+    const hw = state.hardwareIntegrations || {};
+    const qList = Array.isArray(state.offlineSyncQueue) ? state.offlineSyncQueue : [];
+    const closedList = Array.isArray(state.closedPeriods) ? state.closedPeriods : [];
+
+    const tabsHtml = `<div class="products-tabs-bar" role="tablist" aria-label="Fiscal, Periféricos Offline e Fechamento Contábil">
+      <button type="button" class="products-tab-btn ${activeTab === 'fiscal' ? 'is-active' : ''}" data-action="switch-settings-tab" data-tab="fiscal">
+        <strong>1. Parâmetros Fiscais &amp; Adquirentes</strong>
+        <small>Simples Nacional, CFOP, NCM e Taxas D+</small>
+      </button>
+      <button type="button" class="products-tab-btn ${activeTab === 'hardware_offline' ? 'is-active' : ''}" data-action="switch-settings-tab" data-tab="hardware_offline">
+        <strong>2. Periféricos, APIs &amp; Contingência Offline</strong>
+        <small>${isOfflineActive() ? `🟠 Offline (${qList.length} na fila)` : `🟢 Online · Fila: ${qList.length}`}</small>
+      </button>
+      <button type="button" class="products-tab-btn ${activeTab === 'accounting_close' ? 'is-active' : ''}" data-action="switch-settings-tab" data-tab="accounting_close">
+        <strong>3. Fechamento Mensal &amp; Pacote Contador</strong>
+        <small>${closedList.filter((c) => c.locked).length} competência(s) travada(s)</small>
+      </button>
+    </div>`;
+
+    if (activeTab === 'hardware_offline') {
+      const queueRows = qList.map((q) => `<tr>
+        <td><code>${escapeHtml(q.code)}</code><br><span class="row-meta">${escapeHtml(q.queuedAt)}</span></td>
+        <td><span class="tag orange">${escapeHtml(q.kind)}</span></td>
+        <td>${escapeHtml(q.summary)}</td>
+        <td><span class="tag orange">⏳ Aguardando Rede / SEFAZ</span></td>
+      </tr>`);
+
+      return `${pageHeading('INFRAESTRUTURA DE PRODUÇÃO · CONECTIVIDADE E PERIFÉRICOS', 'Contingência Offline PWA, Hardware de Bancada e Hub Delivery', 'Garanta operação contínua do PDV e Modo Bancada sem internet e gerencie a ponte com SEFAZ, balanças, leitores, impressoras térmicas e apps de delivery.')}
+        ${tabsHtml}
+        <div class="stack" style="gap:18px">
+          ${panel(
+            'Resiliência Offline PWA (Fila Local p/ PDV e Kitchen Express)',
+            'Se a internet cair no meio do rush, o operador continua vendendo no PDV e apontando panelas/perdas no Modo Bancada sem travar. Assim que a rede volta, a fila sincroniza vendas, estoque e NFC-e em contingência.',
+            `<div class="shift-banner">
+              <div>
+                <strong>Estado Atual da Rede PWA:</strong>
+                <span class="tag ${isOfflineActive() ? 'orange' : 'green'}" style="margin-left:6px">${isOfflineActive() ? '🟠 MODO CONTINGÊNCIA OFFLINE ATIVO' : '🟢 CONECTADO (ONLINE)'}</span>
+                <div class="row-meta" style="margin-top:4px">Itens na fila local aguardando sincronização: <strong>${qList.length} operação(ões)</strong></div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="btn small ${isOfflineActive() ? 'secondary' : 'danger'}" data-action="offline-toggle-simulation">
+                  ${isOfflineActive() ? '[ 🌐 Desativar Simulação Offline ]' : '[ 🔌 Simular Queda de Internet (Modo Offline) ]'}
+                </button>
+                <button type="button" class="btn small" data-action="offline-sync-now" ${qList.length === 0 && !isOfflineActive() ? 'disabled' : ''}>
+                  [ 🔄 Reconectar &amp; Sincronizar Fila (${qList.length}) ]
+                </button>
+              </div>
+            </div>
+            ${table(['Documento / Horário', 'Origem', 'Resumo da Operação Enfileirada Localmente', 'Status'], queueRows, '🟢 Fila offline limpa — todas as vendas do PDV e apontamentos de bancada estão sincronizados!')}`
+          )}
+
+          <div class="grid section-grid">
+            ${panel(
+              'Ponte Fiscal SEFAZ & Periféricos de Bancada / Caixa',
+              'Configuração efetiva do provedor NFC-e/NF-e, balança serial, leitor de código de barras e fila de impressão térmica 80mm / RDC 216.',
+              `<form id="hardware-bridge-form"><div class="form-grid">
+                ${field('Provedor WebService SEFAZ (NFC-e / NF-e):', 'hw-sefaz', `<input id="hw-sefaz" name="sefazProvider" value="${escapeHtml(hw.sefazProvider || 'Focus NFe / Tecnospeed SEFAZ-SP')}">`)}
+                ${field('ID Token CSC NFC-e / Certificado A1:', 'hw-cert', `<input id="hw-cert" name="certificateStatus" value="${escapeHtml(hw.certificateStatus || 'Certificado A1 Válido')}">`)}
+                ${field('Balança de Bancada (WebSerial RS-232 / USB):', 'hw-scale', `<input id="hw-scale" name="scaleModel" value="${escapeHtml(hw.scaleModel || 'Toledo Prix 3 Fit (9600 bps)')}">`)}
+                ${field('Leitor de Código de Barras (PDV & Doca):', 'hw-scanner', `<input id="hw-scanner" name="barcodeScannerMode" value="${escapeHtml(hw.barcodeScannerMode || 'HID USB / Bluetooth 9 dígitos + EAN-13')}">`)}
+                ${field('Impressora Térmica 80mm (Recibos & KDS):', 'hw-p80', `<input id="hw-p80" name="printer80mm" value="${escapeHtml(hw.printer80mm || 'Elgin i9 ESC/POS 80mm')}">`)}
+                ${field('Impressora Etiquetas Lote (ANVISA RDC 216):', 'hw-plbl', `<input id="hw-plbl" name="printerLabels" value="${escapeHtml(hw.printerLabels || 'Zebra ZD220 60x40mm')}">`)}
+              </div>
+              <div class="row-meta" style="margin:10px 0">Último diagnóstico SEFAZ: <strong>${escapeHtml(hw.lastSefazPing || 'Online')}</strong> · Última leitura balança: <strong>${escapeHtml(hw.lastScaleReading || '0,495 kg')}</strong> · Fila térmica atual: <strong>${(state.printedLabels || []).length} etiqueta(s)</strong>.</div>
+              <div class="form-actions" style="flex-wrap:wrap;gap:8px">
+                <button type="submit" class="btn">[ 💾 Salvar Ponte de Hardware ]</button>
+                <button type="button" class="btn small secondary" data-action="hw-test-sefaz">[ ⚡ Testar SEFAZ NFC-e ]</button>
+                <button type="button" class="btn small secondary" data-action="hw-test-scale">[ ⚖️ Ler Peso da Balança ]</button>
+                <button type="button" class="btn small secondary" data-action="hw-test-printer">[ 🖨️ Testar Térmica 80mm ]</button>
+              </div></form>`
+            )}
+
+            ${panel(
+              'Integração Automática de Delivery (iFood & WhatsApp → KDS)',
+              'Pedidos confirmados nos canais externos entram direto no Orquestrador PV, baixam o lote FEFO e tocam na tela de Expedição KDS sem redigitação no caixa.',
+              `<div class="stack" style="gap:12px">
+                <div class="tower-item-card">
+                  <div>
+                    <span class="tag green">🟢 Webhook Ativo</span> <strong>iFood Partner API (Loja Conectada)</strong>
+                    <div class="row-meta">Importa itens, aplica taxa do canal e abre comanda direto na Expedição KDS.</div>
+                  </div>
+                  <button type="button" class="btn small" data-action="hw-simulate-delivery-order" data-channel="iFood App">[ 🛵 Simular Pedido iFood no KDS ]</button>
+                </div>
+                <div class="tower-item-card">
+                  <div>
+                    <span class="tag green">🟢 Bot Ativo</span> <strong>WhatsApp Catálogo Digital Automatizado</strong>
+                    <div class="row-meta">Recebe pedido c/ Pix confirmado e envia p/ fila de separação com Sacola Kraft M (07).</div>
+                  </div>
+                  <button type="button" class="btn small secondary" data-action="hw-simulate-delivery-order" data-channel="WhatsApp Auto">[ 💬 Simular Pedido WhatsApp no KDS ]</button>
+                </div>
+              </div>`
+            )}
+          </div>
+        </div>`;
+    }
+
+    if (activeTab === 'accounting_close') {
+      const pkg = buildAccountantMonthlyPackageObject(selectedYm);
+      const currentLocked = isPeriodLocked(selectedYm);
+      const periodsToDisplay = Array.from(new Set([currentYm, '2026-11', ...closedList.map((c) => c.period)])).sort().reverse();
+
+      const periodCardsHtml = periodsToDisplay.map((ym) => {
+        const rec = closedList.find((c) => c.period === ym);
+        const locked = Boolean(rec?.locked);
+        return `<div class="period-lock-card ${locked ? 'is-locked' : ''}">
+          <div>
+            <span class="tag ${locked ? 'green' : 'orange'}">${locked ? '🔒 COMPETÊNCIA FECHADA & TRAVADA' : '🟢 COMPETÊNCIA ABERTA'}</span>
+            <strong style="font-size:16px;margin-left:8px">${escapeHtml(ym)}</strong>
+            <div class="row-meta" style="margin-top:4px">
+              ${locked
+                ? `Encerrada em ${escapeHtml(rec.closedAt)} por ${escapeHtml(rec.closedBy)} · Faturamento c/ NF: ${money(rec.grossWithNf)} · DAS Provisionado: ${money(rec.dasProvision)} · Lucro Líquido: ${money(rec.netEconomicProfit)}`
+                : 'Recebendo movimentações normais de vendas, compras, perdas e títulos financeiros.'}
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn small secondary" data-action="accounting-download-package" data-period="${escapeHtml(ym)}">[ 📦 Baixar Pacote do Contador (${escapeHtml(ym)}) ]</button>
+            ${locked
+              ? `<button type="button" class="btn small danger" data-action="accounting-unlock-period" data-period="${escapeHtml(ym)}">[ 🔓 Reabrir c/ PIN Gestor ]</button>`
+              : `<button type="button" class="btn small" data-action="accounting-lock-period" data-period="${escapeHtml(ym)}">[ 🔒 Fechar Mês e Travar Retroativos ]</button>`}
+          </div>
+        </div>`;
+      }).join('');
+
+      return `${pageHeading('GOVERNANÇA CONTÁBIL · FECHAMENTO DE PERÍODO', 'Trava Mensal de Competência e Pacote do Contador', 'Uma vez encerrado o mês no DRE e apurada a guia DAS, o sistema bloqueia lançamentos ou estornos retroativos naquela competência e gera o pacote completo para a contabilidade.')}
+        ${tabsHtml}
+        <div class="stack" style="gap:18px">
+          ${panel(
+            'Controle de Competências e Trava de Retroatividade',
+            'Feche o mês após conciliar extratos bancários e inventário. Qualquer tentativa de lançar despesa, compra, perda ou estorno em mês fechado será bloqueada.',
+            `<div class="stack" style="gap:10px">${periodCardsHtml}</div>`
+          )}
+
+          ${panel(
+            `Prévia Auditável do Pacote do Contador — Competência ${selectedYm}`,
+            'Reúne manifesto de XMLs de entrada (Compras), chaves de NFC-e/NF-e emitidas, resumos de fechamento de turno, provisão do Simples Nacional (DAS) e DRE por competência.',
+            `<div class="form-grid" style="margin-bottom:14px">
+              ${field('Competência Selecionada p/ Exportação:', 'acc-period-select', `<select id="acc-period-select">${periodsToDisplay.map((ym) => `<option value="${escapeHtml(ym)}"${ym === selectedYm ? ' selected' : ''}>Competência ${escapeHtml(ym)} (${isPeriodLocked(ym) ? 'Fechada 🔒' : 'Em aberto'})</option>`).join('')}</select>`)}
+              <div class="field" style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap">
+                <button type="button" class="btn" data-action="accounting-download-package" data-period="${escapeHtml(selectedYm)}">[ 📦 Baixar Pacote Completo do Contador (.JSON) ]</button>
+                <button type="button" class="btn secondary" data-action="accounting-download-csv" data-period="${escapeHtml(selectedYm)}">[ 📊 Baixar Resumo Fiscal &amp; DRE (.CSV) ]</button>
+              </div>
+            </div>
+            <div class="grid metrics">
+              ${metric('NF-e de Entrada (Compras)', `${pkg.inboundPurchaseXmlManifest.count} nota(s)`, `Aceito: ${money(pkg.inboundPurchaseXmlManifest.totalAcceptedAmount)} · Glosas: ${money(pkg.inboundPurchaseXmlManifest.totalDivergenceRebateAmount)}`)}
+              ${metric('Saídas Fiscais (NFC-e / NF-e)', `${pkg.outboundFiscalDocumentsSefaz.count} doc(s) SEFAZ`, `Faturado c/ NF: ${money(pkg.dasTaxProvisionSimplesNacional.taxBaseFiscalRevenue)}`)}
+              ${metric('Provisão Guia DAS (Simples)', money(pkg.dasTaxProvisionSimplesNacional.provisionedDasAmount), `Alíquota efetiva ${number(pkg.dasTaxProvisionSimplesNacional.ratePct, 2)}% estrita s/ NF`)}
+              ${metric('Status da Competência', currentLocked ? '🔒 Travada' : '🟢 Aberta', `Estoque Imobilizado: ${money(pkg.accrualDreAndInventoryValuation.immobilizedInventoryValue)}`)}
+            </div>`
+          )}
+        </div>`;
+    }
+
     const taxProfiles = Array.isArray(state.taxProfiles) ? state.taxProfiles : [];
     const appliesLabels = {
       'raw_material,supply': 'Matéria-prima (01) e Insumos (02)',
@@ -3565,7 +5310,8 @@
       <td>ICMS ${number(tp.icmsRate)}% · ISS ${number(tp.issRate)}%<br><span class="row-meta">PIS ${number(tp.pisRate)}% · COFINS ${number(tp.cofinsRate)}% · IBPT ${number(tp.ibptRate)}%</span></td>
     </tr>`);
 
-    return `${pageHeading('Cadastros · Governança Tributária e Financeira', 'Fiscal e recebimentos', 'Parâmetros fiscais nos padrões de mercado (Regime Tributário, CRT, NCM/LC 116, CEST, CFOP, CSOSN/CST, alíquotas) e taxas/prazos de liquidação para produtos e serviços.')}
+    return `${pageHeading('Cadastros · Governança Tributária, Periféricos e Fechamento', 'Fiscal, Periféricos Offline e Pacote Contábil', 'Parâmetros fiscais (Regime, CRT, NCM, CFOP, CSOSN/CST), ponte de hardware/contingência offline e trava mensal do contador.')}
+      ${tabsHtml}
       <div class="grid section-grid">
         ${panel('Regime tributário da empresa e adquirentes de recebimento', 'Parâmetros aplicados nas entradas de compras (NF-e), saídas de produtos (NFC-e/NF-e), serviços (NFS-e) e simulações de fluxo de caixa.', `<form id="settings-form"><div class="form-grid">
           ${field('Regime tributário', 'settings-tax-regime', `<select id="settings-tax-regime" name="taxRegime">${selectOptions([
@@ -4329,6 +6075,8 @@
       const detXml = m[1];
       const prodXml = extractTag(detXml, 'prod');
       const rastroXml = extractTag(detXml, 'rastro');
+      const cProdXml = extractTag(prodXml, 'cProd');
+      const cEanXml = extractTag(prodXml, 'cEAN');
       const xProd = extractTag(prodXml, 'xProd') || `Item XML #${idx + 1}`;
       const qCom = Math.max(1, Number(extractTag(prodXml, 'qCom')) || 1);
       const vProd = Math.max(0.01, Number(extractTag(prodXml, 'vProd')) || 50);
@@ -4336,19 +6084,26 @@
       const nLote = extractTag(rastroXml, 'nLote') || `LOTE-XML-${100 + idx}`;
       const dVal = extractTag(rastroXml, 'dVal') || addDays(isoToday(), 180);
 
+      // 1st Priority: Supplier De-Para Mapping Table (cProd or cEAN -> 9-digit SKU + UEP Factor)
+      const deParaMatch = (state.supplierSkuMappings || []).find((m) =>
+        (cProdXml && String(m.supplierCode || '').toUpperCase() === cProdXml.toUpperCase()) ||
+        (cEanXml && cEanXml !== 'SEM GTIN' && String(m.supplierEan || '') === cEanXml)
+      );
+
       const lowerName = xProd.toLowerCase();
-      let matchedProd = (state.products || []).find((p) =>
-        lowerName.includes(String(p.name || '').toLowerCase().slice(0, 12)) ||
-        (lowerName.includes('leite cond') && p.id === 'ingredient-milk') ||
-        (lowerName.includes('pote') && p.id === 'packaging-pote-100ml') ||
-        (lowerName.includes('adesivo') && p.id === 'packaging-adesivo-logo') ||
-        (lowerName.includes('açúcar') && p.id === 'ingredient-sugar-25kg')
-      ) || state.products[0];
+      let matchedProd = (deParaMatch ? currentProduct(deParaMatch.productId) : null) ||
+        (state.products || []).find((p) =>
+          lowerName.includes(String(p.name || '').toLowerCase().slice(0, 12)) ||
+          (lowerName.includes('leite cond') && p.id === 'ingredient-milk') ||
+          (lowerName.includes('pote') && p.id === 'packaging-pote-100ml') ||
+          (lowerName.includes('adesivo') && p.id === 'packaging-adesivo-logo') ||
+          (lowerName.includes('açúcar') && p.id === 'ingredient-sugar-25kg')
+        ) || state.products[0];
 
       const uep = (matchedProd?.unit || 'g').toLowerCase();
       const pkgOpts = getPackagingOptionsForProduct(matchedProd);
       const matchedPkg = pkgOpts.find((o) => o.code.includes(uCom)) || pkgOpts[0];
-      const pkgFactor = Number(matchedPkg?.factor) || Number(matchedProd?.conversion) || 1;
+      const pkgFactor = Number(deParaMatch?.conversionFactor) || Number(matchedPkg?.factor) || Number(matchedProd?.conversion) || 1;
       const fefoReq = requiresFefoExpiryForProduct(matchedProd);
 
       return {
@@ -4382,12 +6137,49 @@
     return { supplierName, invoiceNumber, dueDate, lines: parsedLines };
   }
 
+  function deriveProductAllergenBanner(product) {
+    if (!product) return 'ALERGÊNICOS: CONTÉM DERIVADOS DE LEITE. PODE CONTER SOJA. NÃO CONTÉM GLÚTEN.';
+    const kind = product.kind || '';
+    if (kind === 'supply' || product.typeCode === '07' || product.typeCode === '08') {
+      return 'ITEM NÃO ALIMENTÍCIO (EMBALAGEM / MRO) · MANTER EM LOCAL SECO E LIMPO';
+    }
+    const flow = String(product.flowCode || '00').padStart(2, '0');
+    const nameUp = String(product.name || '').toUpperCase();
+    if (flow === '99') return 'PROTOCOLO 99 (ZERO LACTOSE): CONTÉM DERIVADOS DE LEITE (ENZIMA LACTASE). NÃO CONTÉM GLÚTEN.';
+    if (flow === '93') return 'PROTOCOLO 93 (ISENTO APLV): ZERO PROTEÍNA DO LEITE. LINHA SEGREGADA.';
+    if (flow === '96' || flow === '91') return 'PROTOCOLO SEM GLÚTEN: ISENTO DE TRIGO/CENTEIO/CEVADA. LINHA SEGREGADA.';
+    if (flow === '94') return 'ALERTA CRÍTICO (94): CONTÉM AMENDOIM. ALTO POTENCIAL ALERGÊNICO.';
+    if (nameUp.includes('AÇÚCAR') || nameUp.includes('ACUCAR') || nameUp.includes('CACAU')) {
+      return 'ALERGÊNICOS: NÃO CONTÉM GLÚTEN. PODE CONTER TRAÇOS DE LEITE E SOJA.';
+    }
+    return 'ALERGÊNICOS: CONTÉM LEITE E DERIVADOS. PODE CONTER SOJA. NÃO CONTÉM GLÚTEN.';
+  }
+
+  function deriveTemperatureBand(storageLocation = '', product = null) {
+    const loc = String(storageLocation || '').toLowerCase();
+    if (loc.includes('freezer') || loc.includes('congel')) return 'Congelado -18°C';
+    if (loc.includes('câmara') || loc.includes('camara') || loc.includes('geladeira') || loc.includes('refrig') || loc.includes('fria')) {
+      return 'Refrig. 2°C-8°C';
+    }
+    if (product && (product.typeCode === '02' || product.typeCode === '04')) {
+      return 'Refrig. 2°C-8°C / Amb. Fresco';
+    }
+    return 'Seco / Amb. 18°C-25°C';
+  }
+
+  function buildVisualBarcodeBars(lotCode = '') {
+    const clean = String(lotCode || 'L261201').replace(/[^A-Z0-9]/gi, '');
+    const patterns = ['||||| || ||||', '||| |||| |||', '|||| ||| ||||', '|| ||||| |||'];
+    const pick = patterns[clean.length % patterns.length];
+    return `[|||||| ${pick} ||||||||||||||||] (${lotCode || 'LOTE'})`;
+  }
+
   function renderThermalLabelCardHtml(lbl, layout = null) {
     const activeLayout = layout ||
       (state.labelLayouts || []).find((l) => l.id === lbl.layoutId) ||
       (state.labelLayouts || [])[0] || {
-        name: 'Compacta de Lote (50×30 mm)',
-        dimensions: '50×30 mm',
+        name: 'ANVISA RDC 216 (60×40 mm)',
+        dimensions: '60×40 mm',
         showCode9: true,
         showSupplierLot: true,
         showReceivedDate: true,
@@ -4398,26 +6190,40 @@
         showOperator: true
       };
 
+    const prod = currentProduct(lbl.productId);
+    const code9 = lbl.productCode9 || (prod ? formatProductCode9(ensureProductCode(prod)) : '02.00.00001');
+    const lotDisplay = lbl.subLotCode || lbl.supplierLot || 'ISENTO';
+    const tempBand = lbl.temperatureBand || deriveTemperatureBand(lbl.storageLocation, prod);
+    const allergensText = lbl.allergensText || deriveProductAllergenBanner(prod);
+    const isProdLabel = lbl.sourceType === 'production';
+    const fabLabel = isProdLabel ? 'FABRICAÇÃO:' : 'MANIP./ABERT.:';
+    const fabDateVal = friendlyDate(lbl.openedDate || lbl.receivedDate || isoToday());
+    const expDateVal = lbl.secondaryExpiryDate ? friendlyDate(lbl.secondaryExpiryDate) : 'NÃO EXPIRA';
+
     return `<div class="anvisa-label-card">
       <div class="lbl-header">
-        <span>KITCHEN · ANVISA</span>
-        <span>${escapeHtml(activeLayout.dimensions || '60×40 mm')}</span>
+        <span>KITCHEN GOURMET · RDC 216</span>
+        <span>LOTE: ${escapeHtml(lotDisplay)}</span>
       </div>
       <div class="lbl-title">
-        ${activeLayout.showCode9 && lbl.productCode9 ? `[${escapeHtml(lbl.productCode9)}] ` : ''}${escapeHtml(lbl.productName || 'Insumo')}
+        ITEM: ${escapeHtml(lbl.productName || prod?.name || 'Insumo')}
       </div>
-      ${lbl.qtyFormatted ? `<div class="lbl-row"><span> Conteúdo:</span><strong>${escapeHtml(lbl.qtyFormatted)}</strong></div>` : ''}
-      ${activeLayout.showSupplierLot ? `<div class="lbl-row"><span>Lote Forn./Sub:</span><strong>${escapeHtml(lbl.subLotCode || lbl.supplierLot || 'ISENTO')}</strong></div>` : ''}
-      ${activeLayout.showReceivedDate ? `<div class="lbl-row"><span>Recebimento:</span><strong>${friendlyDate(lbl.receivedDate || isoToday())}</strong></div>` : ''}
-      ${activeLayout.showOpenedDate && lbl.openedDate ? `<div class="lbl-row"><span>Abertura/Manip.:</span><strong>${friendlyDate(lbl.openedDate)}</strong></div>` : ''}
-      ${activeLayout.showOriginalExpiry && lbl.originalExpiryDate ? `<div class="lbl-row"><span>Val. Original:</span><span>${friendlyDate(lbl.originalExpiryDate)}</span></div>` : ''}
+      <div class="lbl-row">
+        <span>${activeLayout.showCode9 ? `CÓDIGO: <strong>${escapeHtml(code9)}</strong>` : ''}</span>
+        <span>PESO/QTD: <strong>${escapeHtml(lbl.qtyFormatted || '1 un')}</strong></span>
+      </div>
+      <div class="lbl-row">
+        <span>${fabLabel} <strong>${fabDateVal}</strong></span>
+        <span>${activeLayout.showOperator ? `RESP: <strong>${escapeHtml(lbl.operator || 'Cozinha')}</strong>` : ''}</span>
+      </div>
       ${activeLayout.showSecondaryExpiry ? `
         <div class="lbl-expiry-box">
-          <span>USO ATÉ (PÓS-ABERTURA):</span>
-          <span>${lbl.secondaryExpiryDate ? friendlyDate(lbl.secondaryExpiryDate) : 'NÃO EXPIRA'}</span>
+          <span>VALIDADE: ${expDateVal}</span>
+          <span>TEMP: ${escapeHtml(tempBand)}</span>
         </div>` : ''}
-      ${activeLayout.showStorageLocation && lbl.storageLocation ? `<div class="lbl-row" style="border:0;padding-top:2px"><span>Local:</span><strong>${escapeHtml(lbl.storageLocation)}</strong></div>` : ''}
-      ${activeLayout.showOperator && lbl.operator ? `<div class="lbl-row" style="border:0"><span>Resp.:</span><span>${escapeHtml(lbl.operator)}</span></div>` : ''}
+      ${activeLayout.showStorageLocation && lbl.storageLocation ? `<div class="lbl-row" style="border:0;padding-top:2px"><span>LOCAL:</span><strong>${escapeHtml(lbl.storageLocation)}</strong></div>` : ''}
+      <div class="lbl-allergen-bar">${escapeHtml(allergensText)}</div>
+      <div class="lbl-barcode-strip">${escapeHtml(buildVisualBarcodeBars(lotDisplay))}</div>
     </div>`;
   }
 
@@ -4425,25 +6231,43 @@
     if (typeof window === 'undefined' || typeof window.open !== 'function') return false;
     const list = Array.isArray(labelsToPrint) ? labelsToPrint : [labelsToPrint];
     if (!list.length) return false;
-    const win = window.open('', '_blank', 'width=520,height=640');
+    const win = window.open('', '_blank', 'width=540,height=680');
     if (!win || !win.document) return false;
-    const cardsHtml = list.map((lbl) => `
-      <div style="border:2px solid #000;border-radius:6px;padding:10px 12px;margin-bottom:12px;font-family:monospace;page-break-inside:avoid;max-width:320px">
-        <div style="display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:4px;font-size:11px;font-weight:bold">
-          <span>KITCHEN · RASTREABILIDADE ANVISA</span>
-          <span>${escapeHtml(lbl.copies || 1)}x</span>
-        </div>
-        <div style="font-size:14px;font-weight:bold;margin:6px 0">${escapeHtml(lbl.productName)}</div>
-        <div style="font-size:12px">Lote Fornecedor: <strong>${escapeHtml(lbl.supplierLot || 'ISENTO')}</strong></div>
-        <div style="font-size:12px">Data Recebimento: <strong>${friendlyDate(lbl.receivedDate || isoToday())}</strong></div>
-        ${lbl.openedDate ? `<div style="font-size:12px">Abertura / Fracionamento: <strong>${friendlyDate(lbl.openedDate)}</strong></div>` : ''}
-        <div style="margin-top:6px;padding:5px;border:1.5px solid #000;font-size:12px;font-weight:bold">
-          VALIDADE PÓS-ABERTURA: ${lbl.secondaryExpiryDate ? friendlyDate(lbl.secondaryExpiryDate) : 'NÃO EXPIRA'}
-        </div>
-        <div style="font-size:11px;margin-top:4px">Local: ${escapeHtml(lbl.storageLocation || 'Cozinha')} · Resp.: ${escapeHtml(lbl.operator || 'Operador')}</div>
-      </div>
-    `).join('');
-    win.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Etiquetas de Lote ANVISA</title></head><body onload="window.print()">${cardsHtml}</body></html>`);
+    const cardsHtml = list.map((lbl) => {
+      const prod = currentProduct(lbl.productId);
+      const code9 = lbl.productCode9 || (prod ? formatProductCode9(ensureProductCode(prod)) : '02.00.00001');
+      const lotDisplay = lbl.subLotCode || lbl.supplierLot || 'ISENTO';
+      const tempBand = lbl.temperatureBand || deriveTemperatureBand(lbl.storageLocation, prod);
+      const allergensText = lbl.allergensText || deriveProductAllergenBanner(prod);
+      const expDateVal = lbl.secondaryExpiryDate ? friendlyDate(lbl.secondaryExpiryDate) : 'NÃO EXPIRA';
+      return `
+        <div style="border:2px solid #000;border-radius:6px;padding:10px 12px;margin-bottom:14px;font-family:monospace;page-break-inside:avoid;max-width:340px">
+          <div style="display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:4px;font-size:11px;font-weight:bold">
+            <span>KITCHEN GOURMET</span>
+            <span>LOTE: ${escapeHtml(lotDisplay)} (${escapeHtml(lbl.copies || 1)}x)</span>
+          </div>
+          <div style="font-size:13.5px;font-weight:bold;margin:5px 0 3px">ITEM: ${escapeHtml(lbl.productName || prod?.name || 'Item')}</div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;border-bottom:1px dotted #555;padding-bottom:3px">
+            <span>CÓDIGO: <strong>${escapeHtml(code9)}</strong></span>
+            <span>PESO/QTD: <strong>${escapeHtml(lbl.qtyFormatted || '1 un')}</strong></span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;padding-top:3px">
+            <span>FAB/MANIP: <strong>${friendlyDate(lbl.openedDate || lbl.receivedDate || isoToday())}</strong></span>
+            <span>RESP: <strong>${escapeHtml(lbl.operator || 'Operador')}</strong></span>
+          </div>
+          <div style="margin-top:6px;padding:5px 7px;border:1.5px solid #000;display:flex;justify-content:space-between;font-size:11.5px;font-weight:bold">
+            <span>VALIDADE: ${expDateVal}</span>
+            <span>${escapeHtml(tempBand)}</span>
+          </div>
+          <div style="margin-top:5px;padding:4px 6px;border:1px solid #000;font-size:10px;font-weight:bold">
+            ${escapeHtml(allergensText)}
+          </div>
+          <div style="margin-top:4px;text-align:center;font-size:10.5px;letter-spacing:1px">
+            ${escapeHtml(buildVisualBarcodeBars(lotDisplay))}
+          </div>
+        </div>`;
+    }).join('');
+    win.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Etiquetas Térmicas RDC 216</title></head><body onload="window.print()">${cardsHtml}</body></html>`);
     win.document.close();
     return true;
   }
@@ -5259,6 +7083,7 @@
     const filtered = queue.filter((lbl) => {
       if (filter === 'receipt') return lbl.sourceType === 'receipt';
       if (filter === 'fractioning') return lbl.sourceType === 'fractioning';
+      if (filter === 'production') return lbl.sourceType === 'production';
       return true;
     });
 
@@ -5268,7 +7093,7 @@
             <div>
               ${renderThermalLabelCardHtml(lbl)}
               <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
-                <span class="tag ${lbl.sourceType === 'fractioning' ? 'orange' : 'green'}">${lbl.sourceType === 'fractioning' ? 'Fracionamento ANVISA' : 'Recebimento Doca'} · ${lbl.copies || 1} cópia(s)</span>
+                <span class="tag ${lbl.sourceType === 'fractioning' ? 'orange' : 'green'}">${lbl.sourceType === 'production' ? 'Saída Produção (02/04)' : lbl.sourceType === 'fractioning' ? 'Fracionamento ANVISA (01)' : 'Recebimento Doca'} · ${lbl.copies || 1} cópia(s)</span>
                 <button type="button" class="btn small secondary" data-action="labels-print-one" data-id="${escapeHtml(lbl.id)}">[ 🖨️ Imprimir ]</button>
               </div>
             </div>
@@ -5285,7 +7110,8 @@
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button type="button" class="btn small ${filter === 'all' ? '' : 'secondary'}" data-action="labels-filter-queue" data-filter="all">Todas (${queue.length})</button>
               <button type="button" class="btn small ${filter === 'receipt' ? '' : 'secondary'}" data-action="labels-filter-queue" data-filter="receipt">Recebimento Doca</button>
-              <button type="button" class="btn small ${filter === 'fractioning' ? '' : 'secondary'}" data-action="labels-filter-queue" data-filter="fractioning">Fracionamento / Pós-Abertura</button>
+              <button type="button" class="btn small ${filter === 'fractioning' ? '' : 'secondary'}" data-action="labels-filter-queue" data-filter="fractioning">Fracionamento (01)</button>
+              <button type="button" class="btn small ${filter === 'production' ? '' : 'secondary'}" data-action="labels-filter-queue" data-filter="production">Saída Produção (02/04)</button>
             </div>
             <button type="button" class="btn small" data-action="labels-print-all">[ 🖨️ Imprimir Fila Completa (${filtered.length}) ]</button>
           </div>
@@ -5840,6 +7666,7 @@
         <div class="catalog-card-actions">
           <button type="button" class="btn small" data-action="recipe-edit" data-id="${escapeHtml(recipe.id)}">[ Abrir / Editar Ficha Técnica ]</button>
           <button type="button" class="btn small secondary" data-action="recipe-simulate-mrp" data-id="${escapeHtml(recipe.id)}">[ Simular Produção / Gargalo ]</button>
+          <button type="button" class="btn small danger" data-action="recipe-delete-pin" data-id="${escapeHtml(recipe.id)}">[ 🔐 Excluir Ficha ]</button>
         </div>
       </article>`;
     }).join('') : empty('Nenhuma ficha técnica encontrada para o filtro selecionado.');
@@ -6756,7 +8583,13 @@
         <td><strong><code>${escapeHtml(ord.opCode || 'OP')}</code></strong> · ${escapeHtml(ord.lotCode || 'Lote')}<br><span class="row-meta">Validade FEFO: ${friendlyDate(ord.expiryDate || expiryDateIso)}</span></td>
         <td><strong>${escapeHtml(ord.recipeName || 'Receita')}</strong><br><span class="row-meta">Local: ${escapeHtml(ord.storageLocation || 'Câmara de Resfriamento A')}</span></td>
         <td>Cru: <strong>${number(ord.theoreticalInputWeight || 5150, 0)} g</strong> → Cozido: <strong>${number(ord.realCookedWeightG || 4210, 0)} g</strong><br><span class="row-meta">Envasado: <strong>${number(ord.outputQty || 29, 0)} un</strong> (Sobra: ${number(ord.discardWeightG || 0, 0)} g)</span></td>
-        <td><strong>FC: ${fc.toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}</strong> (Perda: ${loss.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%)<br><span class="tag ${String(ord.efficiencyStatus || '').includes('abaixo') || String(ord.efficiencyStatus || '').includes('Desvio') ? 'orange' : 'green'}">${escapeHtml(ord.efficiencyStatus || 'Normal')}</span></td>
+        <td>
+          <strong>FC: ${fc.toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}</strong> (Perda: ${loss.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%)
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:5px">
+            <span class="tag ${String(ord.efficiencyStatus || '').includes('abaixo') || String(ord.efficiencyStatus || '').includes('Desvio') ? 'orange' : 'green'}">${escapeHtml(ord.efficiencyStatus || 'Normal')}</span>
+            <button type="button" class="btn small secondary" data-action="pcp-print-batch-label" data-lot="${escapeHtml(ord.lotCode || generatedLotCode)}" data-recipe="${escapeHtml(ord.recipeId || '')}" data-weight="${Number(ord.realCookedWeightG) || 4210}" data-loc="${escapeHtml(ord.storageLocation || 'Câmara Fria A')}" data-exp="${escapeHtml(ord.expiryDate || expiryDateIso)}">[ 🖨️ Imprimir Etiqueta ]</button>
+          </div>
+        </td>
       </tr>`;
     });
 
@@ -6850,9 +8683,12 @@
               </div>
             </div>
 
-            <div class="form-actions" style="justify-content:space-between">
+            <div class="form-actions" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
               <button type="button" class="btn secondary" data-action="pcp-cancel-cooking">[ CANCELAR ]</button>
-              <button type="submit" class="btn">[ CONCLUIR E DAR ENTRADA NO ESTOQUE ]</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="btn secondary" data-action="pcp-preview-print-current-label">[ 🖨️ Imprimir Etiqueta RDC 216 Agora ]</button>
+                <button type="submit" class="btn">[ [V] CONCLUIR, ENTRAR ESTOQUE E GERAR ETIQUETA ]</button>
+              </div>
             </div>
           </div>
         </form>
@@ -6895,81 +8731,1663 @@
       ${activeContentHtml}`;
   }
 
-  function renderLosses() {
-    const rows = state.losses.slice().reverse().map((loss) => {
-      const prod = currentProduct(loss.productId);
-      return `<tr><td>${friendlyDate(loss.date)}</td><td>${escapeHtml(productName(loss.productId))}</td><td>${escapeHtml(formatComfortStock(loss.qty, prod?.unit || 'un'))}</td><td>${escapeHtml(loss.reason)}</td><td>${money(loss.cost)}</td></tr>`;
+  const STANDARDIZED_LOSS_REASONS = [
+    { code: '01', label: '01 - Validade Expirada (FEFO Estourado)', short: 'Validade Expirada (FEFO)', dreGroup: 'Perda por Validade (01)' },
+    { code: '02', label: '02 - Avaria Física / Queda no Chão', short: 'Avaria Física / Queda', dreGroup: 'Avaria Física / Armazenagem (02)' },
+    { code: '03', label: '03 - Contaminação Cruzada / Armazenamento Incorreto', short: 'Contaminação / Sanitário', dreGroup: 'Descarte Sanitário (03)' },
+    { code: '04', label: '04 - Queima na Panela / Desvio de Fogo / Erro de Produção', short: 'Queima na Panela / Cocção', dreGroup: 'Erro de Cocção / Produção (04)' },
+    { code: '05', label: '05 - Divergência Não Explicada / Furto', short: 'Divergência de Inventário', dreGroup: 'Furo de Inventário / Não Explicada (05)' },
+    { code: '06', label: '06 - Degustação / Amostra / Prova de Qualidade (Consumo Não-Faturado)', short: 'Degustação / Amostra (MKT/Chef)', dreGroup: 'Consumo Não-Faturado / Degustação (06)' }
+  ];
+
+  const KITCHEN_PHYSICAL_SECTORS = [
+    { id: 'seco', label: 'Almoxarifado Seco - Prateleira A (Lácteos, Farinhas e Embalagens)', shortTitle: 'ALMOXARIFADO SECO (PRATELEIRA A)' },
+    { id: 'frio', label: 'Câmara de Resfriamento / Geladeira (2°C a 8°C — Lácteos e Massas)', shortTitle: 'CÂMARA DE RESFRIAMENTO (2°C A 8°C)' },
+    { id: 'freezer', label: 'Freezer / Congelados (-18°C — Polpas, Bases e Subprodutos)', shortTitle: 'FREEZER / CONGELADOS (-18°C)' },
+    { id: 'bancada', label: 'Bancada de Confeitaria / WIP (Massas Semi-Acabadas e Potes)', shortTitle: 'BANCADA DE CONFEITARIA / WIP' }
+  ];
+
+  const inventoryUiState = {
+    activeTab: 'blind_count', // 'blind_count' | 'conciliation' | 'quick_loss'
+    selectedSectorId: 'seco',
+    operatorName: 'Maria Confeiteira',
+    searchBarcodeQuery: '',
+    showAddExtraModal: false,
+    blindLinesBySector: {},
+    selectedSessionId: 'inv-session-demo-01',
+    adjustingLineId: 'inv-line-1',
+    adjustingReasonCode: '02',
+    quickLossProductId: 'semi-brigadeiro-mass',
+    quickLossLotCode: 'L-MASSA-261130-01',
+    quickLossInputQty: 250,
+    quickLossMeasureKey: 'uep',
+    quickLossReasonCode: '04',
+    quickLossNotes: 'Massa passou do ponto na panela de cobre boca 2 e açucarou'
+  };
+
+  const expressUiState = {
+    operation: 'finish_pan', // 'finish_pan' | 'quick_loss' | 'open_pack'
+    productId: 'semi-brigadeiro-mass',
+    qty: 450,
+    unitKey: 'uep',
+    destOrReason: 'Câmara Fria A',
+    operator: 'Maria Confeiteira',
+    lastGeneratedLabelId: 'lbl-demo-prod-1',
+    lastExecutionSummary: ''
+  };
+
+  function getLossReasonMeta(codeOrText) {
+    const clean = String(codeOrText || '04').trim();
+    return STANDARDIZED_LOSS_REASONS.find((r) => r.code === clean || clean.startsWith(r.code)) || STANDARDIZED_LOSS_REASONS[3];
+  }
+
+  function buildBlindLineForProduct(prod, sectorId, preset = null) {
+    const pkgs = ensureProductPackagings(prod);
+    const primaryPkg = pkgs[0] || { label: prod.purchaseUnit || 'Embalagem Fechada', factor: Math.max(1, Number(prod.conversion) || 1) };
+    const secondaryPkg = pkgs[1] || pkgs.find((pk) => Number(pk.factor) !== Number(primaryPkg.factor));
+    const uep = (prod.unit || 'g').toLowerCase();
+
+    let closedFactor = Math.max(1, Number(preset?.closedFactor) || Number(primaryPkg.factor) || Number(prod.conversion) || 1);
+    let closedLabel = preset?.closedLabel || `${primaryPkg.label} (${number(closedFactor, 0)} ${uep})`;
+    let looseFactor = Number(preset?.looseFactor) || (secondaryPkg ? Number(secondaryPkg.factor) : 1);
+    let looseLabel = preset?.looseLabel || (secondaryPkg ? `${secondaryPkg.label}` : (uep === 'un' ? 'Unidade avulsa (UN · 1 un)' : `Peso/Volume solto (${uep})`));
+
+    if (prod.id === 'ingredient-milk' && !preset) {
+      closedFactor = 9480;
+      closedLabel = 'Caixa c/ 24 Latas (CX24LT395 · 9.480 g)';
+      looseFactor = 395;
+      looseLabel = 'Lata avulsa 395g (LT395G · 395 g)';
+    } else if (prod.id === 'packaging-pote-100ml' && !preset) {
+      closedFactor = 50;
+      closedLabel = 'Pacote c/ 50 unidades (PCT50PT · 50 un)';
+      looseFactor = 1;
+      looseLabel = 'Unidade avulsa (UN · 1 un)';
+    } else if (prod.id === 'packaging-adesivo-logo' && !preset) {
+      closedFactor = 30;
+      closedLabel = 'Folha c/ 30 adesivos (FL30AD · 30 un)';
+      looseFactor = 1;
+      looseLabel = 'Adesivo avulso (UN · 1 un)';
+    }
+
+    const activeLot = (state.stockLots || []).find((l) => l.productId === prod.id);
+    const closedQty = preset?.closedQty !== undefined ? Number(preset.closedQty) : 0;
+    const looseQty = preset?.looseQty !== undefined ? Number(preset.looseQty) : 0;
+    const countedStatus = preset?.counted !== undefined ? Boolean(preset.counted) : false;
+
+    return {
+      id: makeId(),
+      productId: prod.id,
+      lotCode: preset?.lotCode || activeLot?.lotCode || (prod.typeCode === '07' ? 'ISENTO-EMB' : `L-${ensureProductCode(prod).slice(-4)}-01`),
+      location: preset?.location || (sectorId === 'frio' ? 'Câmara Fria - Prateleira 1' : sectorId === 'freezer' ? 'Freezer - Gaveta 2' : sectorId === 'bancada' ? 'Bancada Confeitaria' : (prod.typeCode === '07' ? 'Gaveteiro de Embalagens' : 'Almoxarifado Seco')),
+      closedQty,
+      closedFactor,
+      closedLabel,
+      looseQty,
+      looseFactor,
+      looseLabel,
+      uep,
+      counted: countedStatus
+    };
+  }
+
+  function ensureBlindSectorLines(sectorId = inventoryUiState.selectedSectorId) {
+    if (!inventoryUiState.blindLinesBySector[sectorId]) {
+      if (sectorId === 'seco') {
+        const defs = [
+          { id: 'ingredient-milk', closedQty: 2, closedFactor: 9480, closedLabel: 'Caixa c/ 24 Latas (CX24LT395)', looseQty: 5, looseFactor: 395, looseLabel: 'Lata avulsa 395g (LT395G)', lotCode: 'L-NESTLE-9482B', location: 'Almoxarifado Seco', counted: true },
+          { id: 'packaging-pote-100ml', closedQty: 1, closedFactor: 50, closedLabel: 'Pacote c/ 50 unidades (PCT50PT)', looseQty: 12, looseFactor: 1, looseLabel: 'Unidade avulsa (UN)', lotCode: 'ISENTO-EMB', location: 'Gaveteiro de Embalagens', counted: true },
+          { id: 'ingredient-cocoa', closedQty: 1, closedFactor: 1000, closedLabel: 'Pacote de 1 kg (PCT1KG)', looseQty: 0, looseFactor: 1, looseLabel: 'Potes abertos (g)', lotCode: 'L-NESTLE-551', location: 'Almoxarifado Seco', counted: false },
+          { id: 'packaging-adesivo-logo', closedQty: 2, closedFactor: 30, closedLabel: 'Folha c/ 30 un (FL30AD)', looseQty: 0, looseFactor: 1, looseLabel: 'Adesivos avulsos (UN)', lotCode: 'ISENTO-EMB', location: 'Pasta de Rótulos', counted: false }
+        ];
+        inventoryUiState.blindLinesBySector.seco = defs
+          .map((d) => {
+            const p = currentProduct(d.id);
+            return p ? buildBlindLineForProduct(p, 'seco', d) : null;
+          })
+          .filter(Boolean);
+      } else if (sectorId === 'frio') {
+        const ids = ['ingredient-butter-unsalted', 'ingredient-butter-aviacao', 'milk-uht-integral', 'semi-brigadeiro-mass'];
+        inventoryUiState.blindLinesBySector.frio = ids
+          .map((id) => currentProduct(id))
+          .filter(Boolean)
+          .map((p) => buildBlindLineForProduct(p, 'frio'));
+      } else if (sectorId === 'freezer') {
+        const ids = ['byproduct-cake-crumbs', 'finished-brigadeiro-zerolact'];
+        inventoryUiState.blindLinesBySector.freezer = ids
+          .map((id) => currentProduct(id))
+          .filter(Boolean)
+          .map((p) => buildBlindLineForProduct(p, 'freezer'));
+      } else {
+        const ids = ['semi-brigadeiro-mass', 'ingredient-chocolate-nobre', 'finished-brigadeiro-pote-3un'];
+        inventoryUiState.blindLinesBySector.bancada = ids
+          .map((id) => currentProduct(id))
+          .filter(Boolean)
+          .map((p) => buildBlindLineForProduct(p, 'bancada'));
+      }
+    }
+    return inventoryUiState.blindLinesBySector[sectorId];
+  }
+
+  function computeBlindLineTotalUep(line) {
+    const cQty = Math.max(0, Number(line.closedQty) || 0);
+    const lQty = Math.max(0, Number(line.looseQty) || 0);
+    return Number((cQty * (Number(line.closedFactor) || 1) + lQty * (Number(line.looseFactor) || 1)).toFixed(2));
+  }
+
+  function openPrintWindowForBlindSheet(sectorId) {
+    if (typeof window === 'undefined' || typeof window.open !== 'function') return false;
+    const sectorMeta = KITCHEN_PHYSICAL_SECTORS.find((s) => s.id === sectorId) || KITCHEN_PHYSICAL_SECTORS[0];
+    const lines = ensureBlindSectorLines(sectorId);
+    const win = window.open('', '_blank', 'width=840,height=720');
+    if (!win || !win.document) return false;
+
+    const rowsHtml = lines.map((line) => {
+      const prod = currentProduct(line.productId);
+      const code9 = prod ? ensureProductCode(prod) : '010000001';
+      return `
+        <tr>
+          <td style="padding:10px 8px;border:1px solid #000;font-weight:bold;vertical-align:top">${escapeHtml(code9)}</td>
+          <td style="padding:10px 8px;border:1px solid #000;vertical-align:top">
+            <strong>${escapeHtml(prod?.name || 'Item')}</strong><br>
+            <span style="font-size:11px">Local: ${escapeHtml(line.location)} | Lote Atual: ${escapeHtml(line.lotCode)}</span>
+          </td>
+          <td style="padding:10px 8px;border:1px solid #000;vertical-align:top;font-size:12px">
+            1) ${escapeHtml(line.closedLabel)}<br>
+            2) ${escapeHtml(line.looseLabel)}
+          </td>
+          <td style="padding:10px 8px;border:1px solid #000;vertical-align:top;font-size:12.5px">
+            [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ] emb. fechadas<br>
+            [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ] avulsos (${escapeHtml(line.uep)})
+          </td>
+        </tr>`;
+    }).join('');
+
+    win.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Folha de Auditoria e Contagem Cega</title></head>
+      <body onload="window.print()" style="font-family:monospace;padding:18px;color:#000">
+        <div style="border-top:3px solid #000;border-bottom:3px solid #000;padding:10px 0;margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;font-weight:bold;font-size:14px">
+            <span>KITCHEN :: FOLHA DE AUDITORIA &amp; CONTAGEM CEGA</span>
+            <span>DATA: ____/____/________</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:13px">
+            <span><strong>SETOR: ${escapeHtml(sectorMeta.shortTitle)}</strong></span>
+            <span>AUDITOR: ___________________________</span>
+          </div>
+        </div>
+        <p style="margin:6px 0 12px;font-size:12px"><strong>Instruções:</strong> Anote exatamente as embalagens fechadas e as unidades/pesos soltos encontrados na prateleira. Não estime pesos (Folha 100% Cega — sem saldo teórico).</p>
+        <table style="width:100%;border-collapse:collapse;font-size:12.5px">
+          <thead>
+            <tr style="background:#f3f4f6">
+              <th style="padding:8px;border:1px solid #000;text-align:left">CÓDIGO</th>
+              <th style="padding:8px;border:1px solid #000;text-align:left">DESCRIÇÃO DO ITEM / LOTE</th>
+              <th style="padding:8px;border:1px solid #000;text-align:left">EMBALAGEM / UNIDADE</th>
+              <th style="padding:8px;border:1px solid #000;text-align:left">CONTAGEM FÍSICA ENCONTRADA</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <div style="display:flex;justify-content:space-between;margin-top:28px;padding-top:12px;border-top:1.5px solid #000;font-size:12.5px">
+          <span>Assinatura do Responsável pela Contagem: ___________________________________</span>
+          <span>Hora Fim: ____:____</span>
+        </div>
+      </body></html>`);
+    win.document.close();
+    return true;
+  }
+
+  function updateBlindCountLiveDom(lineIdx) {
+    const lines = ensureBlindSectorLines(inventoryUiState.selectedSectorId);
+    const line = lines[lineIdx];
+    if (!line) return;
+    const totalUep = computeBlindLineTotalUep(line);
+    const el = document.querySelector(`[data-blind-total-display="${lineIdx}"]`);
+    if (el) {
+      const decimals = line.uep === 'un' ? 0 : 2;
+      el.innerHTML = `--&gt; Total Físico Apurado pelo Sistema: <strong>${totalUep.toLocaleString('pt-BR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })} ${escapeHtml(line.uep)}</strong>`;
+    }
+  }
+
+  function renderLossesTab1BlindCount() {
+    const sectorId = inventoryUiState.selectedSectorId || 'seco';
+    const lines = ensureBlindSectorLines(sectorId);
+    const searchQ = (inventoryUiState.searchBarcodeQuery || '').trim().toLowerCase();
+
+    const visibleLines = lines.map((line, idx) => ({ line, idx })).filter(({ line }) => {
+      if (!searchQ) return true;
+      const prod = currentProduct(line.productId);
+      const code9 = prod ? ensureProductCode(prod) : '';
+      const fmt9 = prod ? formatProductCode9(code9) : '';
+      const eans = (prod?.purchasePackagings || []).map((pk) => String(pk.supplierEan || '')).join(' ');
+      return (
+        code9.includes(searchQ) ||
+        fmt9.includes(searchQ) ||
+        eans.includes(searchQ) ||
+        String(prod?.name || '').toLowerCase().includes(searchQ) ||
+        String(line.lotCode || '').toLowerCase().includes(searchQ)
+      );
     });
-    const lossForm = inventoryReadOnly ? '' : panel('Apontar perda', 'A quantidade sai do estoque na unidade-base e o custo é calculado pelo custo médio base ou ficha técnica.', `<form id="loss-form"><div class="form-grid">
-          ${field('Insumo, semi-acabado ou produto', 'loss-product', `<select name="productId" required>${productOptions('any')}</select>`, true)}
-          ${field('Quantidade perdida (na unidade-base g, mL ou UN)', 'loss-qty', '<input name="qty" type="number" min="0.001" step="0.001" required>')}
-          ${field('Motivo', 'loss-reason', `<select name="reason">${selectOptions([['validade','Validade vencida'],['avaria','Avaria / queda'],['producao','Falha de produção'],['outro','Outro']],'validade')}</select>`)}
-        </div><div class="form-actions"><button class="btn danger" type="submit">Registrar perda</button></div></form>`);
-    return `${pageHeading('Produção e estoque', 'Perdas e quebras', 'Registre descarte por validade, acidente ou falha de produção.')}
-      <div class="grid section-grid">
-        ${lossForm}
-        ${panel('Histórico de perdas', 'Custo calculado na unidade-base padronizada.', table(['Data','Item','Quantidade Base','Motivo','Custo'], rows, 'Nenhuma perda registrada.'))}
+
+    const extraModalHtml = inventoryUiState.showAddExtraModal ? `
+      <div class="subpanel" style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+          <h3 class="subpanel-title">[ + Adicionar Item Avulso Encontrado no Setor ]</h3>
+          <button type="button" class="btn small secondary" data-action="inv-toggle-add-extra">Fechar ×</button>
+        </div>
+        <form id="inv-add-extra-item-form">
+          <div class="form-grid">
+            ${field('Produto / Insumo Físico *:', 'inv-extra-prod', `<select id="inv-extra-prod" name="productId" required>${(state.products || []).filter((p) => p.movesStock !== false).map((p, i) => `<option value="${escapeHtml(p.id)}">${escapeHtml(formatProductCode9(ensureProductCode(p, i + 1)))} - ${escapeHtml(p.name)}</option>`).join('')}</select>`, true)}
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn small">[ Inserir na Folha Cega Deste Setor ]</button>
+          </div>
+        </form>
+      </div>` : '';
+
+    const cardsHtml = visibleLines.length ? visibleLines.map(({ line, idx }) => {
+      const prod = currentProduct(line.productId);
+      const code9 = prod ? formatProductCode9(ensureProductCode(prod)) : '01.00.00001';
+      const totalUep = computeBlindLineTotalUep(line);
+      const decimals = line.uep === 'un' ? 0 : 2;
+      const closedTitle = line.uep === 'un' ? 'Pacotes Fechados:' : 'Embalagens Fechadas:';
+      const looseTitle = line.uep === 'un' ? 'Unidades Soltas:' : 'Unidades / Peso Avulso:';
+
+      const pkgs = prod ? ensureProductPackagings(prod) : [];
+      const closedOptions = [
+        { factor: line.closedFactor, label: line.closedLabel },
+        ...pkgs.filter((pk) => Number(pk.factor) !== Number(line.closedFactor)).map((pk) => ({
+          factor: Number(pk.factor) || 1,
+          label: `${pk.label} (${number(pk.factor, 0)} ${line.uep})`
+        }))
+      ];
+
+      const looseOptions = [
+        { factor: line.looseFactor, label: line.looseLabel },
+        ...(line.looseFactor !== 1 ? [{ factor: 1, label: `Unidade Base Direta (${line.uep.toUpperCase()} · fator 1)` }] : []),
+        ...(prod?.id === 'ingredient-milk' && line.looseFactor !== 395 ? [{ factor: 395, label: 'Lata avulsa 395g (LT395G)' }] : [])
+      ];
+
+      return `<article class="blind-count-card ${line.counted ? 'is-counted' : ''}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
+          <div>
+            <div style="font:700 15px/1.3 'Space Grotesk',sans-serif;color:var(--ink)">
+              ITEM: <code>${escapeHtml(code9)}</code> - ${escapeHtml(prod?.name || 'Item')} <span class="tag">UEP: ${escapeHtml(line.uep)}</span>
+            </div>
+            <div class="row-meta" style="margin-top:3px">
+              Local: <strong>${escapeHtml(line.location)}</strong> | Lote Ativo: <strong><code>${escapeHtml(line.lotCode)}</code></strong>
+            </div>
+          </div>
+          <span class="tag ${line.counted ? 'green' : 'orange'}">${line.counted ? '[ 🟢 Contado ]' : '[ ⚪ Aguardando Contagem ]'}</span>
+        </div>
+
+        <div style="font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase">
+          INFORME EXATAMENTE O QUE ENCONTROU NA PRATELEIRA (SEM SALDO DO SISTEMA):
+        </div>
+
+        <div class="blind-count-inputs">
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px">${closedTitle}</label>
+            <div style="display:grid;grid-template-columns:88px 1fr;gap:6px">
+              <input type="number" min="0" step="1" value="${line.closedQty}" data-blind-line="${idx}" data-blind-field="closedQty" aria-label="${closedTitle}">
+              <select data-blind-line="${idx}" data-blind-field="closedFactor" aria-label="Tipo de Embalagem Fechada">
+                ${closedOptions.map((o) => `<option value="${o.factor}" data-label="${escapeHtml(o.label)}"${Number(o.factor) === Number(line.closedFactor) ? ' selected' : ''}>${escapeHtml(o.label)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px">${looseTitle}</label>
+            <div style="display:grid;grid-template-columns:88px 1fr;gap:6px">
+              <input type="number" min="0" step="any" value="${line.looseQty}" data-blind-line="${idx}" data-blind-field="looseQty" aria-label="${looseTitle}">
+              <select data-blind-line="${idx}" data-blind-field="looseFactor" aria-label="Unidade Avulsa">
+                ${looseOptions.map((o) => `<option value="${o.factor}" data-label="${escapeHtml(o.label)}"${Number(o.factor) === Number(line.looseFactor) ? ' selected' : ''}>${escapeHtml(o.label)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="blind-count-total-bar">
+          <div class="tag ${line.counted ? 'green' : ''}" style="font-size:13px;padding:7px 12px" data-blind-total-display="${idx}">
+            --&gt; Total Físico Apurado pelo Sistema: <strong>${totalUep.toLocaleString('pt-BR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })} ${escapeHtml(line.uep)}</strong>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn small secondary" data-action="inv-recount-line" data-index="${idx}">[ Recontar ]</button>
+            <button type="button" class="btn small" data-action="inv-save-blind-line" data-index="${idx}">[ Salvar Linha ]</button>
+          </div>
+        </div>
+      </article>`;
+    }).join('') : empty('Nenhum insumo encontrado neste setor para o filtro informado.');
+
+    const countedCount = lines.filter((l) => l.counted).length;
+
+    return `<div class="products-single-col">
+      ${panel(
+        'ABA 1: [ CONTAGEM ATIVA / FOLHA CEGA ] (Uso Operacional com Celular/Tablet ou Prancheta)',
+        'Contagem Cega Estrita: o saldo teórico do sistema fica 100% oculto para evitar viés de confirmação. Informe caixas fechadas + unidades soltas e o motor converte para a UEP.',
+        `<div class="stack" style="gap:14px">
+          <div class="subpanel" style="margin:0">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+              <h3 class="subpanel-title">[ CABEÇALHO DA CONTAGEM CÍCLICA POR SETOR ]</h3>
+              <button type="button" class="btn small secondary" data-action="inv-print-blind-sheet">[ 🖨️ Imprimir Folha Padronizada de Contagem Cega ]</button>
+            </div>
+            <div class="form-grid">
+              ${field('Setor Físico da Cozinha *:', 'inv-sector-select', `<select id="inv-sector-select">${KITCHEN_PHYSICAL_SECTORS.map((s) => `<option value="${escapeHtml(s.id)}"${s.id === sectorId ? ' selected' : ''}>${escapeHtml(s.label)}</option>`).join('')}</select>`, true)}
+              ${field('Responsável / Auditor:', 'inv-operator-input', `<input id="inv-operator-input" value="${escapeHtml(inventoryUiState.operatorName)}" maxlength="60">`)}
+              ${field('Data / Progresso da Folha:', 'inv-progress-chip', `<div class="tag green" style="padding:10px 12px;font-size:13px">${friendlyDate(isoToday())} · <strong>${countedCount}/${lines.length} itens contados</strong></div>`)}
+            </div>
+          </div>
+
+          <div class="catalog-toolbar" style="margin:0">
+            <div class="catalog-toolbar-search" style="width:100%">
+              <input type="search" id="inv-blind-search" value="${escapeHtml(inventoryUiState.searchBarcodeQuery)}" placeholder="🔍 Bipar código de barras EAN / SKU 9 dígitos ou buscar nome do insumo...">
+            </div>
+          </div>
+
+          ${extraModalHtml}
+
+          <div class="stack" style="gap:12px">
+            ${cardsHtml}
+          </div>
+
+          <div class="form-actions" style="justify-content:space-between;margin-top:8px">
+            <button type="button" class="btn secondary" data-action="inv-toggle-add-extra">[ + Adicionar Item Avulso Fora da Lista ]</button>
+            <button type="button" class="btn" data-action="inv-finalize-blind-count">[ [V] FINALIZAR E ENVIAR P/ CONCILIAÇÃO ]</button>
+          </div>
+        </div>`
+      )}
+    </div>`;
+  }
+
+  function renderLossesTab2Conciliation() {
+    if (!Array.isArray(state.inventorySessions) || !state.inventorySessions.length) {
+      state.inventorySessions = initialData(true).inventorySessions;
+    }
+    const sessions = state.inventorySessions;
+    const activeSession = sessions.find((s) => s.id === inventoryUiState.selectedSessionId) || sessions[0];
+    const lines = activeSession?.lines || [];
+
+    const totalSkusCounted = lines.length + (Number(activeSession?.extraConformCount) || 0);
+    const divergentLines = lines.filter((l) => Math.abs(Number(l.diffQty) || 0) > 0.001);
+    const conformCount = Math.max(0, totalSkusCounted - divergentLines.length);
+    const accuracyPct = totalSkusCounted > 0 ? ((conformCount / totalSkusCounted) * 100) : 100;
+    const netFinancialImpact = lines.reduce((acc, l) => acc + (Number(l.financialImpact) || 0), 0);
+
+    const sessionOptsHtml = sessions.map((s) =>
+      `<option value="${escapeHtml(s.id)}"${s.id === activeSession?.id ? ' selected' : ''}>${escapeHtml(s.code)} - ${escapeHtml(s.sectorLabel)} (Concluído por ${escapeHtml(s.operator)} · ${s.status === 'homologated' ? 'Homologado' : s.status === 'recount_requested' ? '2ª Contagem Exigida' : 'Aguardando Aprovação'})</option>`
+    ).join('');
+
+    const tableRows = lines.map((line) => {
+      const prod = currentProduct(line.productId);
+      const decimals = line.uep === 'un' ? 0 : 0;
+      const isDiv = Math.abs(Number(line.diffQty) || 0) > 0.001;
+      const diffSign = line.diffQty > 0 ? '+ ' : '- ';
+      const variationText = isDiv
+        ? `${diffSign}${number(Math.abs(line.diffQty), decimals)} ${line.uep}${line.diffCommercialHint ? ` (${line.diffCommercialHint})` : ''}`
+        : `0 ${line.uep} (100%)`;
+      const impactText = isDiv
+        ? `${line.financialImpact < 0 ? '- ' : '+ '}${money(Math.abs(line.financialImpact))}`
+        : money(0);
+
+      let actionBtnHtml = '<span class="tag green">[ OK ]</span>';
+      if (isDiv) {
+        if (line.adjusted) {
+          actionBtnHtml = `<span class="tag green">[ Homologado · ${escapeHtml(line.reasonCode || 'Ajuste')} ]</span>`;
+        } else {
+          actionBtnHtml = `<button type="button" class="btn small ${inventoryUiState.adjustingLineId === line.id ? '' : 'danger'}" data-action="inv-open-adjust-modal" data-line-id="${escapeHtml(line.id)}">[ Ajustar ]</button>`;
+        }
+      }
+
+      return `<tr>
+        <td><strong>${escapeHtml(prod?.shortAlias || prod?.name || 'SKU')}</strong><br><span class="row-meta">Lote: <code>${escapeHtml(line.lotCode)}</code> · ${escapeHtml(line.location)}</span></td>
+        <td><strong>${number(line.theoreticalQty, decimals)} ${escapeHtml(line.uep)}</strong></td>
+        <td><strong>${number(line.countedQty, decimals)} ${escapeHtml(line.uep)}</strong><br><span class="row-meta">${line.closedQty}× emb. + ${line.looseQty} avulso</span></td>
+        <td style="font-weight:700;color:${isDiv ? (line.diffQty < 0 ? 'var(--red,#b91c1c)' : 'var(--amber,#b45309)') : 'var(--green,#15803d)'}">${escapeHtml(variationText)}</td>
+        <td style="font-weight:700;color:${line.financialImpact < 0 ? 'var(--red,#b91c1c)' : 'var(--ink)'}">${escapeHtml(impactText)}</td>
+        <td>${actionBtnHtml}</td>
+      </tr>`;
+    });
+
+    const adjustingLine = lines.find((l) => l.id === inventoryUiState.adjustingLineId && Math.abs(Number(l.diffQty) || 0) > 0.001 && !l.adjusted) ||
+      divergentLines.find((l) => !l.adjusted);
+
+    let adjustModalHtml = '';
+    if (adjustingLine && activeSession?.status !== 'recount_requested') {
+      const adjProd = currentProduct(adjustingLine.productId);
+      const isShortage = adjustingLine.diffQty < 0;
+      const selectedReason = inventoryUiState.adjustingReasonCode || adjustingLine.reasonCode || '02';
+
+      adjustModalHtml = `
+        <div class="subpanel" style="margin-top:16px;border:2px solid var(--caramel);background:var(--surface)">
+          <h3 class="subpanel-title">[ MODAL DE JUSTIFICATIVA DO AJUSTE &amp; AUDITORIA GERENCIAL ]</h3>
+          <p style="margin:6px 0 12px;font-size:13.5px">
+            Item: <strong>${escapeHtml(adjProd?.name || 'Insumo')}</strong> |
+            ${isShortage ? 'Falta Apurada:' : 'Sobra Apurada:'}
+            <strong style="color:${isShortage ? 'var(--red,#b91c1c)' : 'var(--green,#15803d)'}">${number(Math.abs(adjustingLine.diffQty), 0)} ${escapeHtml(adjustingLine.uep)} (${escapeHtml(adjustingLine.diffCommercialHint || 'Divergência física')})</strong> |
+            Impacto Financeiro: <strong>${adjustingLine.financialImpact < 0 ? '- ' : '+ '}${money(Math.abs(adjustingLine.financialImpact))}</strong>
+          </p>
+          <form id="inv-homologate-adjustment-form">
+            <input type="hidden" name="sessionId" value="${escapeHtml(activeSession.id)}">
+            <input type="hidden" name="lineId" value="${escapeHtml(adjustingLine.id)}">
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:8px">Motivo Obrigatório da Divergência (Alimenta o DRE):</label>
+            <div style="display:grid;gap:8px;margin-bottom:14px">
+              ${STANDARDIZED_LOSS_REASONS.map((r) => `
+                <label class="check-pill" style="padding:10px 12px">
+                  <input type="radio" name="reasonCode" value="${escapeHtml(r.code)}" ${selectedReason === r.code ? 'checked' : ''} required>
+                  <span><strong>${escapeHtml(r.label)}</strong></span>
+                </label>
+              `).join('')}
+            </div>
+            <div style="margin-bottom:12px;max-width:340px">
+              <label for="inv-manager-pin" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px">🔐 PIN do Gestor p/ Homologar Ajuste (Padrão: 1234) *</label>
+              <input id="inv-manager-pin" name="managerPin" type="password" inputmode="numeric" maxlength="8" placeholder="Digite o PIN do Gestor (1234)" required>
+            </div>
+            <div class="inline-hint" style="margin-bottom:12px">
+              --&gt; Ao homologar: o saldo do sistema será ajustado para <strong>${number(adjustingLine.countedQty, 0)} ${escapeHtml(adjustingLine.uep)}</strong>, gravando snapshot no Kardex, lançando <strong>${money(Math.abs(adjustingLine.financialImpact))}</strong> no DRE e registrando na Trilha Imutável.
+            </div>
+            <div class="form-actions" style="justify-content:space-between">
+              <button type="button" class="btn danger" data-action="inv-reject-recount" data-session-id="${escapeHtml(activeSession.id)}">[ REJEITAR CONTAGEM (Exigir 2ª Contagem Cega) ]</button>
+              <button type="submit" class="btn">[ [V] HOMOLOGAR AJUSTE DE ESTOQUE ]</button>
+            </div>
+          </form>
+        </div>`;
+    } else if (activeSession?.status === 'recount_requested') {
+      adjustModalHtml = `
+        <div class="alert-banner-amber" style="margin-top:14px">
+          <strong>🔄 2ª CONTAGEM CEGA SOLICITADA PELO GESTOR:</strong> A sessão <code>${escapeHtml(activeSession.code)}</code> foi rejeitada na conciliação e reaberta na Aba 1 para recontagem física sem saldo visível.
+          <div><button type="button" class="btn small" data-action="switch-inventory-tab" data-tab="blind_count">[ Ir para Aba 1: Recontar Setor ]</button></div>
+        </div>`;
+    }
+
+    return `<div class="products-single-col">
+      ${panel(
+        'ABA 2: [ CONCILIAÇÃO & DIVERGÊNCIAS ] (Visão Gerencial / Auditoria)',
+        '(i) Compara a contagem física cega com o saldo teórico do banco de dados, mede a acurácia do estoque e gera os ajustes contábeis/DRE mediante aprovação.',
+        `<div class="stack" style="gap:16px">
+          ${field('Sessão de Inventário Auditada:', 'inv-session-select', `<select id="inv-session-select">${sessionOptsHtml}</select>`, true)}
+
+          <div class="grid metrics">
+            ${metric('Total de Itens Contados', `${totalSkusCounted} SKUs`, `Setor: ${activeSession?.sectorLabel?.split(' - ')[0] || 'Almoxarifado'}`)}
+            ${metric('Acurácia de Estoque', `${accuracyPct.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`, `${conformCount} conformes / ${divergentLines.length} divergente(s)`)}
+            ${metric('Impacto Financeiro Líquido', `${netFinancialImpact < 0 ? '- ' : ''}${money(Math.abs(netFinancialImpact))}`, netFinancialImpact < 0 ? 'Prejuízo apurado no lote' : 'Sem perda líquida')}
+          </div>
+
+          <div>
+            <h3 class="subpanel-title" style="margin-bottom:8px">TABELA DE DIVERGÊNCIAS E CONFORMIDADE:</h3>
+            ${table(['Produto / Lote', 'Teórico (BD)', 'Físico Real', 'Variação', 'Impacto R$', 'Ação'], tableRows, 'Nenhum item nesta sessão.')}
+          </div>
+
+          ${adjustModalHtml}
+        </div>`
+      )}
+    </div>`;
+  }
+
+  function renderLossesTab3QuickLoss() {
+    const stockProducts = (state.products || []).filter((p) => p.movesStock !== false);
+    const selectedProd = currentProduct(inventoryUiState.quickLossProductId) || currentProduct('semi-brigadeiro-mass') || stockProducts[0];
+    const uep = (selectedProd?.unit || 'g').toLowerCase();
+    const pkgs = selectedProd ? ensureProductPackagings(selectedProd) : [];
+
+    const prodLots = (state.stockLots || []).filter((l) => l.productId === selectedProd?.id);
+    const lotOptions = prodLots.length
+      ? prodLots.map((l) => [l.lotCode, `${l.lotCode} (Validade: ${friendlyDate(l.expiryDate)} · Saldo: ${number(l.qtyBase, 0)} ${l.baseUnit || uep})`])
+      : [[
+        selectedProd?.id === 'semi-brigadeiro-mass' ? 'L-MASSA-261130-01' : `L-${ensureProductCode(selectedProd).slice(-4)}-ATUAL`,
+        selectedProd?.id === 'semi-brigadeiro-mass'
+          ? `L-MASSA-261130-01 (Validade: ${friendlyDate(addDays(isoToday(), 4))})`
+          : `L-${ensureProductCode(selectedProd).slice(-4)}-ATUAL (Lote em uso na bancada)`
+      ]];
+
+    const measureOptions = [
+      ['uep', `${uep === 'g' ? 'Gramas (g)' : uep === 'ml' ? 'Mililitros (ml)' : 'Unidades (un)'} — UEP Direta`],
+      ...pkgs.map((pk) => [`pkg:${pk.factor}:${pk.label}`, `${pk.label} (${number(pk.factor, 0)} ${uep})`])
+    ];
+
+    let measureFactor = 1;
+    if (String(inventoryUiState.quickLossMeasureKey || '').startsWith('pkg:')) {
+      measureFactor = Math.max(1, Number(inventoryUiState.quickLossMeasureKey.split(':')[1]) || 1);
+    }
+    const baseLossQty = (Number(inventoryUiState.quickLossInputQty) || 0) * measureFactor;
+    const unitCostVal = selectedProd ? (costPerUnit(selectedProd.id) || computeBaseUnitCost(selectedProd)) : 0;
+    const estimatedLossCost = baseLossQty * unitCostVal;
+
+    const historyRows = (state.losses || []).slice().reverse().map((loss) => {
+      const prod = currentProduct(loss.productId);
+      const rMeta = getLossReasonMeta(loss.reasonCode || loss.reason);
+      return `<tr>
+        <td>${friendlyDate(loss.date)}<br><span class="row-meta">Lote: <code>${escapeHtml(loss.lotCode || 'FEFO')}</code></span></td>
+        <td><strong>${escapeHtml(prod?.name || productName(loss.productId))}</strong>${loss.notes ? `<br><span class="row-meta">${escapeHtml(loss.notes)}</span>` : ''}</td>
+        <td><strong>-${escapeHtml(formatComfortStock(loss.qty, prod?.unit || 'un'))}</strong></td>
+        <td><span class="tag ${rMeta.code === '06' ? 'orange' : 'red'}">${escapeHtml(rMeta.short)}</span></td>
+        <td><strong>${money(loss.cost)}</strong></td>
+      </tr>`;
+    });
+
+    return `<div class="products-single-col">
+      ${panel(
+        'ABA 3: [ REGISTRO RÁPIDO DE PERDA / DESCARTE NA BANCADA ]',
+        '(i) Para o dia a dia da cozinha: queimou uma calda, quebrou um pote ou retirou amostra de degustação? Lance em menos de 10 segundos para blindar o estoque e alimentar o DRE.',
+        `<form id="loss-form">
+          <div class="stack" style="gap:16px">
+            <div class="subpanel" style="margin:0">
+              <h3 class="subpanel-title">1. O QUE FOI DESCARTADO OU CONSUMIDO?</h3>
+              <div class="form-grid" style="margin-top:8px">
+                ${field('Produto / Insumo / Semi-Acabado *:', 'loss-product', `<select id="loss-product" name="productId" required>${stockProducts.map((p, i) => `<option value="${escapeHtml(p.id)}"${p.id === selectedProd?.id ? ' selected' : ''}>${escapeHtml(formatProductCode9(ensureProductCode(p, i + 1)))} - ${escapeHtml(p.name)}</option>`).join('')}</select>`, true)}
+                ${field('Lote do Item (FEFO) *:', 'loss-lot', `<select id="loss-lot" name="lotCode" required>${selectOptions(lotOptions, inventoryUiState.quickLossLotCode)}</select>`, true)}
+              </div>
+            </div>
+
+            <div class="subpanel" style="margin:0">
+              <h3 class="subpanel-title">2. QUANTIDADE PERDIDA</h3>
+              <div class="form-grid" style="margin-top:8px">
+                ${field('Informar em *:', 'loss-input-qty', `<div style="display:grid;grid-template-columns:130px 1fr;gap:8px"><input id="loss-input-qty" name="inputQty" type="number" min="0.001" step="any" value="${inventoryUiState.quickLossInputQty}" required><select id="loss-measure" name="measureKey">${selectOptions(measureOptions, inventoryUiState.quickLossMeasureKey)}</select></div>`, true)}
+                ${field('Impacto Calculado na UEP / DRE:', 'loss-preview-chip', `<div class="tag red" style="padding:10px 12px;font-size:13px">Baixa: <strong>-${number(baseLossQty, uep === 'un' ? 0 : 2)} ${escapeHtml(uep)}</strong> · Custo DRE: <strong>${money(estimatedLossCost)}</strong></div>`)}
+              </div>
+            </div>
+
+            <div class="subpanel" style="margin:0">
+              <h3 class="subpanel-title">3. MOTIVO PADRONIZADO DO DESCARTE / BAIXA *</h3>
+              <div style="display:grid;gap:8px;margin-top:8px">
+                ${STANDARDIZED_LOSS_REASONS.map((r) => `
+                  <label class="check-pill" style="padding:11px 14px">
+                    <input type="radio" name="reasonCode" value="${escapeHtml(r.code)}" ${inventoryUiState.quickLossReasonCode === r.code ? 'checked' : ''} required>
+                    <span><strong>${escapeHtml(r.label)}</strong></span>
+                  </label>
+                `).join('')}
+              </div>
+              <div style="margin-top:12px">
+                ${field('Observação Curta da Bancada:', 'loss-notes', `<input id="loss-notes" name="notes" maxlength="140" value="${escapeHtml(inventoryUiState.quickLossNotes)}" placeholder="Ex: Massa passou do ponto na panela de cobre boca 2 e açucarou">`)}
+              </div>
+            </div>
+
+            <div class="form-actions" style="justify-content:space-between">
+              <button type="button" class="btn secondary" data-action="loss-reset-quick-form">[ CANCELAR / LIMPAR ]</button>
+              <button type="submit" class="btn danger">[ [X] REGISTRAR BAIXA POR PERDA ]</button>
+            </div>
+          </div>
+        </form>
+
+        <div style="margin-top:22px">
+          <h3 class="subpanel-title" style="margin-bottom:8px">HISTÓRICO AUDITÁVEL DE PERDAS, QUEBRAS &amp; AMOSTRAS (INTEGRADO AO DRE):</h3>
+          ${table(['Data / Lote', 'Item / Observação', 'Baixa na UEP', 'Classificação', 'Impacto DRE'], historyRows, 'Nenhuma perda registrada.')}
+        </div>`
+      )}
+    </div>`;
+  }
+
+  function renderLosses() {
+    const activeTab = inventoryUiState.activeTab || 'blind_count';
+    const sessionsCount = Array.isArray(state.inventorySessions) ? state.inventorySessions.length : 1;
+    const lossesCount = Array.isArray(state.losses) ? state.losses.length : 0;
+
+    const tabsNavHtml = `
+      <nav class="products-tabs-bar" aria-label="Navegação de Inventário e Controle de Perdas">
+        <button type="button" class="products-tab-btn ${activeTab === 'blind_count' ? 'is-active' : ''}" data-action="switch-inventory-tab" data-tab="blind_count">
+          <span class="tab-title">CONTAGEM ATIVA</span>
+          <span class="tab-sub">(Folha Cega Mobile / Prancheta)</span>
+        </button>
+        <button type="button" class="products-tab-btn ${activeTab === 'conciliation' ? 'is-active' : ''}" data-action="switch-inventory-tab" data-tab="conciliation">
+          <span class="tab-title">CONCILIAÇÃO &amp; DIVERGÊNCIA</span>
+          <span class="tab-sub">(Aprovação Gerencial · ${sessionsCount})</span>
+        </button>
+        <button type="button" class="products-tab-btn ${activeTab === 'quick_loss' ? 'is-active' : ''}" data-action="switch-inventory-tab" data-tab="quick_loss">
+          <span class="tab-title">REGISTRO RÁPIDO DE PERDA</span>
+          <span class="tab-sub">(Descarte na Bancada · ${lossesCount})</span>
+        </button>
+      </nav>`;
+
+    let contentHtml = '';
+    if (activeTab === 'conciliation') contentHtml = renderLossesTab2Conciliation();
+    else if (activeTab === 'quick_loss') contentHtml = renderLossesTab3QuickLoss();
+    else contentHtml = renderLossesTab1BlindCount();
+
+    return `${pageHeading('KITCHEN :: PRODUÇÃO E ESTOQUE > INVENTÁRIO & CONTROLE DE PERDAS', 'Contagem Cega Multi-Unidade por Setor, Conciliação Gerencial e Baixa Rápida Classificada (01 a 06)', 'Impeça que o estoque virtual descole da prateleira física: conte caixas fechadas + avulsos sem viés, audite o impacto em R$ e alimente o DRE automaticamente.')}
+      ${tabsNavHtml}
+      ${contentHtml}`;
+  }
+
+  function renderExpress() {
+    const op = expressUiState.operation || 'finish_pan';
+    const allStockProds = (state.products || []).filter((p) => p.movesStock !== false);
+    const candidateProds = op === 'finish_pan'
+      ? allStockProds.filter((p) => p.typeCode === '02' || p.typeCode === '04' || p.kind === 'semi_finished' || p.kind === 'finished_product')
+      : op === 'open_pack'
+        ? allStockProds.filter((p) => p.typeCode === '01' || p.kind === 'raw_material')
+        : allStockProds;
+    const prodList = candidateProds.length ? candidateProds : allStockProds;
+    const selectedProd = prodList.find((p) => p.id === expressUiState.productId) || prodList[0];
+    const uep = (selectedProd?.unit || 'g').toLowerCase();
+    const pkgs = selectedProd ? ensureProductPackagings(selectedProd) : [];
+
+    const unitOpts = [
+      ['uep', uep],
+      ...pkgs.map((pk) => [`pkg:${pk.factor}:${pk.label}`, `${pk.label} (${number(pk.factor, 0)} ${uep})`])
+    ];
+
+    const destOrReasonOpts = op === 'finish_pan'
+      ? [
+        ['Câmara Fria A', 'Câmara Fria A (Refrig. 2°C-8°C · +5 dias)'],
+        ['Bancada Confeitaria', 'Bancada Confeitaria (Ambiente Fresco · +3 dias)'],
+        ['Freezer (-18°C)', 'Freezer Congelados (-18°C · +30 dias)'],
+        ['Vitrine / Expedição', 'Vitrine / Expedição Pronta Entrega']
+      ]
+      : op === 'open_pack'
+        ? [
+          ['Pote Hermético Seco (+30d)', 'Pote Plástico Hermético Seco (+30 dias ANVISA)'],
+          ['Geladeira 2°C-8°C (+5d)', 'Câmara Fria / Geladeira 2°C-8°C (+5 dias ANVISA)'],
+          ['Bisnaga / Cuba Bancada (+15d)', 'Bisnaga / Cuba Vedada na Bancada (+15 dias ANVISA)']
+        ]
+        : STANDARDIZED_LOSS_REASONS.map((r) => [r.code, r.label]);
+
+    const step3Label = op === 'quick_loss' ? '3. Motivo da Perda / Baixa *:' : '3. Destino / Conservação ANVISA *:';
+    const btnText = op === 'quick_loss'
+      ? '[ [X] CONFIRMAR BAIXA IMEDIATA NO ESTOQUE ]'
+      : '[ [V] CONFIRMAR E IMPRIMIR ETIQUETA 🖨️ ]';
+
+    const lastLbl = (state.printedLabels || []).find((l) => l.id === expressUiState.lastGeneratedLabelId) || (state.printedLabels || [])[0];
+
+    return `<div class="products-single-col">
+      ${panel(
+        '⚡ KITCHEN EXPRESS :: REGISTRO RÁPIDO DE BANCADA (3 CLIQUES)',
+        'Modo de alta ergonomia (botões >= 56px) para operação com luva ou celular em suporte de parede. Registra estoque, lote FEFO e etiqueta térmica RDC 216 em uma única ação.',
+        `<div class="stack" style="gap:18px">
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em">SELECIONE A OPERAÇÃO DE BANCADA:</div>
+            <div class="express-ops-grid">
+              <button type="button" class="express-op-btn ${op === 'finish_pan' ? 'is-active' : ''}" data-action="express-select-op" data-op="finish_pan">
+                <span>🍳 FINALIZAR PANELA</span>
+                <small>Entrada 02/04 + Etiqueta RDC 216</small>
+              </button>
+              <button type="button" class="express-op-btn ${op === 'quick_loss' ? 'is-active' : ''}" data-action="express-select-op" data-op="quick_loss">
+                <span>🗑️ PERDA / DESCARTE</span>
+                <small>Baixa imediata + DRE (01 a 06)</small>
+              </button>
+              <button type="button" class="express-op-btn ${op === 'open_pack' ? 'is-active' : ''}" data-action="express-select-op" data-op="open_pack">
+                <span>📦 ABRIR PACOTE</span>
+                <small>Pós-abertura ANVISA + Etiqueta</small>
+              </button>
+            </div>
+          </div>
+
+          <form id="kitchen-express-form" class="subpanel" style="margin:0;padding:18px">
+            <input type="hidden" name="operation" value="${escapeHtml(op)}">
+            <div class="stack express-touch-field" style="gap:14px">
+              ${field('1. Item *:', 'express-product', `<select id="express-product" name="productId" required>${prodList.map((p, i) => `<option value="${escapeHtml(p.id)}"${p.id === selectedProd?.id ? ' selected' : ''}>${escapeHtml(formatProductCode9(ensureProductCode(p, i + 1)))} - ${escapeHtml(p.name)}</option>`).join('')}</select>`, true)}
+              ${field('2. Quantidade Pesada na Balança / Contada *:', 'express-qty', `<div style="display:grid;grid-template-columns:1fr 170px;gap:10px"><input id="express-qty" name="qty" type="number" min="0.01" step="any" value="${expressUiState.qty}" required><select id="express-unit" name="unitKey">${selectOptions(unitOpts, expressUiState.unitKey)}</select></div>`, true)}
+              ${field(step3Label, 'express-dest-reason', `<select id="express-dest-reason" name="destOrReason">${selectOptions(destOrReasonOpts, expressUiState.destOrReason)}</select>`, true)}
+            </div>
+            <div style="margin-top:18px">
+              <button type="submit" class="btn ${op === 'quick_loss' ? 'danger' : ''} express-confirm-btn">${btnText}</button>
+            </div>
+          </form>
+
+          ${lastLbl ? `
+            <div class="subpanel" style="margin:0">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+                <h3 class="subpanel-title">ÚLTIMA ETIQUETA TÉRMICA RDC 216 PRONTA PARA IMPRESSÃO:</h3>
+                <button type="button" class="btn small" data-action="labels-print-one" data-id="${escapeHtml(lastLbl.id)}">[ 🖨️ Imprimir Etiqueta Agora ]</button>
+              </div>
+              <div style="max-width:380px">
+                ${renderThermalLabelCardHtml(lastLbl)}
+              </div>
+            </div>` : ''}
+        </div>`
+      )}
+    </div>`;
+  }
+
+  const POS_PAYMENT_METHODS = [
+    { id: 'pix', label: 'Pix Direto (Conta Loja)', feeRate: 0, settlement: 'D+0' },
+    { id: 'credit_1x', label: 'Cartão Crédito 1x', feeRate: 3.2, settlement: 'D+30' },
+    { id: 'debit', label: 'Cartão Débito', feeRate: 1.5, settlement: 'D+1' },
+    { id: 'cash', label: 'Dinheiro (Gaveta Física)', feeRate: 0, settlement: 'Imediato' },
+    { id: 'boleto_pix_prazo', label: 'Boleto / Pix Agendado (A Prazo)', feeRate: 0, settlement: 'No Vencimento' }
+  ];
+
+  const posUiState = {
+    activeTab: 'checkout', // 'checkout' | 'pv_center' | 'treasury'
+    channel: 'Balcão', // 'Balcão' | 'WhatsApp / Direto' | 'Delivery' | 'Encomenda Futura'
+    saleProfile: 'standard', // 'standard' | 'direct_no_nf'
+    customerName: '',
+    customerDoc: '',
+    deliveryDateIso: '',
+    deliveryTimeStr: '14:00',
+    menuSearch: '',
+    menuTypeFilter: 'all', // 'all' | '04' | '05' | '06' | '10'
+    cart: [
+      { id: 'cart-1', productId: 'finished-brigadeiro-pote-3un', qty: 2, unitPrice: 12.0 },
+      { id: 'cart-2', productId: 'resale-soda-can', qty: 1, unitPrice: 6.0 },
+      { id: 'cart-3', productId: 'service-delivery-fee', qty: 1, unitPrice: 10.0 }
+    ],
+    showComodatoPicker: false,
+    attachedComodato: null, // { productId, qty, returnDueDate }
+    discount: 0,
+    paymentCondition: 'full', // 'full' | 'deposit_50' | 'term_b2b'
+    splitPayments: [
+      { id: 'sp-1', method: 'pix', amount: 40.0 }
+    ],
+    fiscalChoice: 'receipt_only', // 'receipt_only' | 'nfce_now' | 'pending_nfe'
+    pvSearchQuery: '',
+    pvFiscalFilter: 'all', // 'all' | 'receipt_only' | 'with_nf' | 'pending_nfe' | 'open_balance' | 'canceled'
+    inspectingReceiptPvId: '',
+    showDrawerModal: '', // '' | 'supply' | 'bleed' | 'close_shift'
+    physicalCashCounted: 480.0
+  };
+
+  const ordersUiState = {
+    activeTab: 'expedition', // 'expedition' | 'scheduled' | 'comodatos'
+    checkedPickItems: {}
+  };
+
+  function getPosPaymentMeta(methodId) {
+    const found = POS_PAYMENT_METHODS.find((m) => m.id === methodId) || POS_PAYMENT_METHODS[0];
+    let rate = found.feeRate;
+    if (methodId === 'debit' && Number.isFinite(Number(state.settings?.debitCardRate))) {
+      rate = Number(state.settings.debitCardRate);
+    } else if (methodId === 'credit_1x' && Number.isFinite(Number(state.settings?.cardRate))) {
+      rate = Math.max(rate, Number(state.settings.cardRate));
+    }
+    return { ...found, feeRate: rate };
+  }
+
+  function nextPvSequenceCodes() {
+    const list = Array.isArray(state.salesOrders) ? state.salesOrders : [];
+    const yyyymm = isoToday().slice(0, 7).replace('-', '');
+    const seq = 491 + list.length;
+    const padded = String(seq).padStart(4, '0');
+    return {
+      pvCode: `PV-${yyyymm}-${padded}`,
+      receiptNumber: `R-${padded}`,
+      seqNum: padded
+    };
+  }
+
+  function computeCartTotals() {
+    let subtotal = 0;
+    (posUiState.cart || []).forEach((line) => {
+      const prod = currentProduct(line.productId);
+      const price = Number.isFinite(Number(line.unitPrice)) && Number(line.unitPrice) >= 0
+        ? Number(line.unitPrice)
+        : Number(prod?.suggestedPrice || 0);
+      line.unitPrice = price;
+      subtotal += price * (Number(line.qty) || 0);
+    });
+    const discount = Math.min(subtotal, Math.max(0, Number(posUiState.discount) || 0));
+    const total = Math.max(0, Number((subtotal - discount).toFixed(2)));
+
+    const dueNow = posUiState.paymentCondition === 'deposit_50'
+      ? Number((total * 0.5).toFixed(2))
+      : posUiState.paymentCondition === 'term_b2b'
+        ? 0
+        : total;
+
+    let paidNow = 0;
+    let feeTotal = 0;
+    (posUiState.splitPayments || []).forEach((sp) => {
+      const amt = Math.max(0, Number(sp.amount) || 0);
+      const meta = getPosPaymentMeta(sp.method);
+      paidNow += amt;
+      feeTotal += Number(((amt * meta.feeRate) / 100).toFixed(2));
+    });
+
+    const changeAmount = paidNow > dueNow && dueNow > 0 ? Number((paidNow - dueNow).toFixed(2)) : 0;
+    const effectivePaidTowardsOrder = Math.min(total, Math.max(0, paidNow - changeAmount));
+    const remainingAmount = Math.max(0, Number((total - effectivePaidTowardsOrder).toFixed(2)));
+    const netNow = Math.max(0, Number((effectivePaidTowardsOrder - feeTotal).toFixed(2)));
+
+    return {
+      subtotal,
+      discount,
+      total,
+      dueNow,
+      paidNow,
+      feeTotal,
+      netNow,
+      changeAmount,
+      effectivePaidTowardsOrder,
+      remainingAmount
+    };
+  }
+
+  function syncFirstSplitPaymentWithDueNow() {
+    const totals = computeCartTotals();
+    if (posUiState.splitPayments.length === 1) {
+      posUiState.splitPayments[0].amount = totals.dueNow;
+    }
+  }
+
+  function suggestFefoLotLabelForProduct(prod) {
+    if (!prod) return 'Estoque Padrão';
+    const tCode = String(prod.typeCode || productKindMeta(prod.kind).code || '04').padStart(2, '0');
+    if (tCode === '10') return 'Serviço (Sem Estoque)';
+    if (tCode === '06') return 'Combo Virtual Explodido nos SKUs Físicos';
+    const lots = (state.stockLots || [])
+      .filter((l) => l.productId === prod.id && Number(l.qtyBase) > 0)
+      .sort((a, b) => String(a.expiryDate || '9999').localeCompare(String(b.expiryDate || '9999')));
+    if (lots[0]) {
+      return `${lots[0].lotCode} (Venc: ${friendlyDate(lots[0].expiryDate).slice(0, 5)})`;
+    }
+    return `L-${ensureProductCode(prod)}-${isoToday().replace(/-/g, '').slice(2)}`;
+  }
+
+  function formatOperationalReceiptText(pv) {
+    const lines = [
+      '================================================',
+      `KITCHEN GOURMET :: PEDIDO ${pv.code}`,
+      `RECIBO: #${pv.receiptNumber || 'R-0001'}  |  DATA: ${pv.createdAt}`,
+      `CLIENTE: ${pv.customerName || 'Consumidor Final'}  |  CANAL: ${pv.channel}`,
+      '------------------------------------------------',
+      'ITENS DO PEDIDO:'
+    ];
+    (pv.items || []).forEach((it) => {
+      lines.push(`  ${it.qty}x ${it.name} (${it.code9}) -> ${money(it.subtotal)}`);
+    });
+    lines.push('------------------------------------------------');
+    lines.push(`SUBTOTAL: ${money(pv.subtotal)} | DESC: ${money(pv.discount)} | TOTAL: ${money(pv.total)}`);
+    lines.push(`PAGO AGORA: ${money(pv.paidAmount)} | RESTANTE A PAGAR: ${money(pv.remainingAmount)}`);
+    if (Array.isArray(pv.payments) && pv.payments.length) {
+      lines.push('PAGAMENTOS: ' + pv.payments.map((p) => `${p.label}: ${money(p.amount)}`).join(' + '));
+    }
+    if (pv.comodato) {
+      lines.push('------------------------------------------------');
+      lines.push(`TERMO DE COMODATO (11): ${pv.comodato.qty}x ${pv.comodato.name}`);
+      lines.push(`DEVOLUÇÃO PREVISTA ATÉ: ${friendlyDate(pv.comodato.returnDueDate)} (${pv.comodato.returned ? 'DEVOLVIDO' : 'EM PODER DO CLIENTE'})`);
+    }
+    lines.push('------------------------------------------------');
+    if (pv.fiscalStatus === 'nfce_issued' || pv.fiscalStatus === 'nfe_issued') {
+      lines.push(`DOC. FISCAL: ${pv.fiscalDocLabel}`);
+      if (pv.fiscalKey) lines.push(`CHAVE SEFAZ: ${pv.fiscalKey}`);
+    } else {
+      lines.push('Comprovante interno de pedido — Sem valor fiscal');
+    }
+    lines.push('================================================');
+    return lines.join('\n');
+  }
+
+  function openPrintWindowForReceiptOrOrder(pv, mode = 'receipt') {
+    if (typeof window === 'undefined' || typeof window.open !== 'function') return false;
+    const win = window.open('', '_blank', 'width=460,height=660');
+    if (!win || !win.document) return false;
+    const text = mode === 'kds'
+      ? [
+        '========================================',
+        `COMANDA DE EXPEDIÇÃO KDS :: ${pv.code}`,
+        `CLIENTE: ${pv.customerName} | MODALIDADE: ${pv.channel}`,
+        `ENTREGA: ${pv.deliveryDateTime || 'Imediata'}`,
+        '----------------------------------------',
+        ...(pv.items || []).map((it) => `[ ] ${it.qty}x ${it.name}\n    Pegar Lote FEFO: ${it.fefoLot || 'Padrão'}`),
+        '----------------------------------------',
+        `EMBALAGEM DESPACHO (07): ${pv.dispatchPackLabel || '1x Sacola Kraft M'}`,
+        pv.comodato ? `COMODATO (11): ${pv.comodato.qty}x ${pv.comodato.name} (Retorno: ${friendlyDate(pv.comodato.returnDueDate)})` : '',
+        '========================================'
+      ].filter(Boolean).join('\n')
+      : formatOperationalReceiptText(pv);
+
+    win.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${escapeHtml(pv.code)}</title></head><body onload="window.print()" style="font-family:monospace;white-space:pre-wrap;padding:14px;font-size:12px">${escapeHtml(text)}</body></html>`);
+    win.document.close();
+    return true;
+  }
+
+  function renderPosShiftBanner() {
+    const shift = state.cashShift || { shiftNumber: 18, status: 'open', operator: 'Ana Caixa', openingFloat: 150 };
+    const kdsCount = (state.salesOrders || []).filter((pv) => !pv.canceled && pv.dispatchStatus === 'separating').length;
+    const isOpen = shift.status === 'open';
+
+    return `<div class="shift-banner">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="tag ${isOpen ? 'green' : 'red'}">[ Caixa: ${isOpen ? `ABERTO (Turno #${shift.shiftNumber})` : 'FECHADO'} ]</span>
+        <span class="tag">[ Operador: ${escapeHtml(shift.operator || user?.name || 'Ana Caixa')} ]</span>
+        <span class="row-meta">Fundo Inicial: <strong>${money(shift.openingFloat || 0)}</strong></span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn small secondary" data-page="orders">[ 📦 Fila Expedição KDS (${kdsCount}) ↗ ]</button>
+        <button type="button" class="btn small secondary" data-action="switch-pos-tab" data-tab="treasury">[ 💰 Gaveta / Turno ]</button>
+      </div>
+    </div>`;
+  }
+
+  function renderPosTab1Checkout() {
+    const menuItems = menuProducts();
+    const search = (posUiState.menuSearch || '').trim().toLowerCase();
+    const typeFilter = posUiState.menuTypeFilter || 'all';
+    const isFuture = posUiState.channel === 'Encomenda Futura';
+    const nextCodes = nextPvSequenceCodes();
+    const totals = computeCartTotals();
+
+    const filteredMenu = menuItems.filter((prod) => {
+      const tCode = String(prod.typeCode || productKindMeta(prod.kind).code || '04').padStart(2, '0');
+      if (typeFilter !== 'all' && tCode !== typeFilter) return false;
+      if (!search) return true;
+      const code9 = ensureProductCode(prod);
+      const fmt9 = formatProductCode9(code9);
+      return (
+        code9.includes(search) ||
+        fmt9.includes(search) ||
+        String(prod.name || '').toLowerCase().includes(search) ||
+        String(prod.shortAlias || '').toLowerCase().includes(search)
+      );
+    });
+
+    const clients = (state.people || []).filter((p) => p.role === 'Cliente');
+    const selectedClientObj = clients.find((c) => c.name === posUiState.customerName);
+    const clientOptionsHtml = [
+      '<option value="">Consumidor Final (Venda Balcão / Rápida)</option>',
+      ...clients.map((c) => `<option value="${escapeHtml(c.name)}"${c.name === posUiState.customerName ? ' selected' : ''}>${escapeHtml(c.name)}${c.company ? ` (${escapeHtml(c.company)})` : ''}</option>`)
+    ].join('');
+
+    // Via Inversa TOC alert when Encomenda Futura is selected
+    let tocCapacityBannerHtml = '';
+    if (isFuture) {
+      const firstFinishedInCart = posUiState.cart
+        .map((c) => currentProduct(c.productId))
+        .find((p) => p && (p.typeCode === '04' || p.kind === 'finished_product'));
+      const tocSim = computeInverseTocSimulation(firstFinishedInCart?.id || 'finished-brigadeiro-pote-3un');
+      const delivIso = posUiState.deliveryDateIso || addDays(isoToday(), 2);
+      tocCapacityBannerHtml = `
+        <div class="alert-banner-amber" style="margin-top:10px">
+          <div><strong>⏱️ ENCOMENDA &amp; CONSULTA À VIA INVERSA DO PCP:</strong> Para pedidos no mesmo dia, a cozinha tem insumos em estoque para produzir imediatamente até <strong>${tocSim.maxSaleUnits} lotes/kits (${tocSim.readyPotsCount} potes)</strong> de <em>${escapeHtml(tocSim.product?.name || 'Brigadeiro')}</em>${tocSim.bottleneck ? ` (Gargalo atual: ${escapeHtml(tocSim.bottleneck.label)})` : ''}. Ao confirmar esta encomenda, uma <strong>Ordem de Produção (OP)</strong> será aberta automaticamente na fila do PCP!</div>
+          <div class="form-grid" style="margin-top:6px">
+            ${field('Data de Entrega da Encomenda *:', 'pos-delivery-date', `<input id="pos-delivery-date" type="date" value="${escapeHtml(delivIso)}" min="${isoToday()}" required>`)}
+            ${field('Horário Previsto *:', 'pos-delivery-time', `<input id="pos-delivery-time" type="time" value="${escapeHtml(posUiState.deliveryTimeStr || '14:00')}" required>`)}
+          </div>
+        </div>`;
+    }
+
+    const menuCardsHtml = filteredMenu.map((prod, idx) => {
+      const code9 = formatProductCode9(ensureProductCode(prod, idx + 1));
+      const tCode = String(prod.typeCode || productKindMeta(prod.kind).code || '04').padStart(2, '0');
+      const price = Number(prod.suggestedPrice || ensureSalePresentations(prod)[0]?.suggestedPrice || 10);
+      let stockMetaHtml = '';
+      if (tCode === '06') {
+        stockMetaHtml = '<span class="tag orange">Tipo 06: Combo Virtual (Explode SKUs)</span>';
+      } else if (tCode === '10') {
+        stockMetaHtml = '<span class="tag">Tipo 10: Serviço (Sem Estoque)</span>';
+      } else {
+        const avail = Math.max(0, Number(prod.stock) || 0);
+        stockMetaHtml = `<span class="tag ${avail > 0 ? 'green' : 'red'}">Disp. Pronta-Entrega: ${escapeHtml(formatComfortStock(avail, prod.unit))}</span>`;
+      }
+
+      return `<article class="pos-menu-card">
+        <div>
+          <div style="font-size:11.5px;color:var(--muted);font-weight:700"><code>${escapeHtml(code9)}</code></div>
+          <div style="font:700 14px/1.25 'Space Grotesk',sans-serif;color:var(--ink);margin:3px 0 6px">${escapeHtml(prod.shortAlias || prod.name)}</div>
+          ${stockMetaHtml}
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px dashed var(--line)">
+          <strong style="font-size:15px">${money(price)}</strong>
+          <button type="button" class="btn small" data-action="pos-cart-add" data-product-id="${escapeHtml(prod.id)}">[ + ADICIONAR ]</button>
+        </div>
+      </article>`;
+    }).join('');
+
+    const cartRowsHtml = posUiState.cart.length ? posUiState.cart.map((item, idx) => {
+      const prod = currentProduct(item.productId);
+      const code9 = prod ? formatProductCode9(ensureProductCode(prod)) : '04.00.00000';
+      const tCode = String(prod?.typeCode || '04').padStart(2, '0');
+      const lineTotal = (Number(item.qty) || 1) * (Number(item.unitPrice) || 0);
+
+      return `<div class="pos-cart-row">
+        <div>
+          <strong>${number(item.qty, 0)}x ${escapeHtml(prod?.shortAlias || prod?.name || 'Item')}</strong> <code>(${escapeHtml(code9)})</code>
+          <div class="row-meta">Unitário: ${money(item.unitPrice)} · Regra Tipo ${tCode}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <strong>${money(lineTotal)}</strong>
+          ${tCode === '10'
+            ? `<button type="button" class="btn small danger" data-action="pos-cart-remove" data-index="${idx}">[ X ]</button>`
+            : `<div class="pos-qty-stepper">
+                <button type="button" data-action="pos-cart-step" data-index="${idx}" data-delta="-1">-</button>
+                <span style="min-width:24px;text-align:center;font-weight:700">${number(item.qty, 0)}</span>
+                <button type="button" data-action="pos-cart-step" data-index="${idx}" data-delta="1">+</button>
+                <button type="button" class="btn small danger" data-action="pos-cart-remove" data-index="${idx}" title="Remover">×</button>
+              </div>`}
+        </div>
       </div>`;
+    }).join('') : empty('Carrinho vazio. Toque em [ + ADICIONAR ] nos itens do cardápio acima.');
+
+    const comodatoProducts = (state.products || []).filter((p) => p.typeCode === '11' || p.kind === 'comodato' || p.isReturnableLoan || p.flowCode === '08');
+    const comodatoPickerHtml = posUiState.showComodatoPicker ? `
+      <div class="subpanel" style="margin-top:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h4 class="subpanel-title">[ Anexar Acervo Retornável em Comodato (Tipo 11) ]</h4>
+          <button type="button" class="btn small secondary" data-action="pos-toggle-comodato-picker">Fechar ×</button>
+        </div>
+        <div class="form-grid">
+          ${field('Bandeja / Suporte Retornável:', 'pos-comodato-prod', `<select id="pos-comodato-prod">${comodatoProducts.map((cp) => `<option value="${escapeHtml(cp.id)}">${escapeHtml(formatProductCode9(ensureProductCode(cp)))} - ${escapeHtml(cp.name)} (Disp: ${number(cp.stock, 0)} un)</option>`).join('')}</select>`)}
+          ${field('Qtd Emprestada:', 'pos-comodato-qty', '<input id="pos-comodato-qty" type="number" min="1" step="1" value="1">')}
+          ${field('Data Prevista de Devolução *:', 'pos-comodato-return', `<input id="pos-comodato-return" type="date" value="${addDays(isoToday(), 2)}" min="${isoToday()}">`)}
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn small" data-action="pos-confirm-attach-comodato">[ Anexar Comodato e Termo ao Pedido ]</button>
+        </div>
+      </div>` : '';
+
+    const attachedComodatoHtml = posUiState.attachedComodato ? (() => {
+      const cp = currentProduct(posUiState.attachedComodato.productId);
+      return `<div class="pos-cart-row" style="border-style:dashed;border-color:var(--caramel)">
+        <div>
+          <span class="tag orange">Comodato (11)</span> <strong>${posUiState.attachedComodato.qty}x ${escapeHtml(cp?.shortAlias || cp?.name || 'Bandeja')}</strong>
+          <div class="row-meta">Saída sem venda (R$ 0,00) · Devolução prevista: <strong>${friendlyDate(posUiState.attachedComodato.returnDueDate)}</strong></div>
+        </div>
+        <button type="button" class="btn small secondary" data-action="pos-remove-comodato">[ Remover ]</button>
+      </div>`;
+    })() : '';
+
+    const splitRowsHtml = posUiState.splitPayments.map((sp, idx) => {
+      const meta = getPosPaymentMeta(sp.method);
+      const amt = Math.max(0, Number(sp.amount) || 0);
+      const feeAmt = Number(((amt * meta.feeRate) / 100).toFixed(2));
+      return `<div class="pos-cart-row" style="padding:8px 12px">
+        <div style="display:grid;grid-template-columns:minmax(190px,1.3fr) minmax(120px,0.8fr);gap:8px;align-items:center;flex:1">
+          <select data-pos-split="${idx}" data-split-field="method" aria-label="Forma de Pagamento ${idx + 1}">
+            ${POS_PAYMENT_METHODS.map((pm) => `<option value="${escapeHtml(pm.id)}"${pm.id === sp.method ? ' selected' : ''}>${escapeHtml(pm.label)}</option>`).join('')}
+          </select>
+          <input type="number" min="0" step="0.01" value="${amt.toFixed(2)}" data-pos-split="${idx}" data-split-field="amount" aria-label="Valor Pago na Forma ${idx + 1}">
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="row-meta">Taxa: <strong>${meta.feeRate > 0 ? `${meta.feeRate.toLocaleString('pt-BR')}% (-${money(feeAmt)})` : 'R$ 0,00'}</strong> · ${escapeHtml(meta.settlement)}</span>
+          ${posUiState.splitPayments.length > 1 ? `<button type="button" class="btn small danger" data-action="pos-remove-split" data-index="${idx}">×</button>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+
+    return `<div class="products-single-col">
+      <form id="pos-checkout-form" class="stack" style="gap:16px">
+
+        <!-- [ 1. MODALIDADE & ORIGEM ] -->
+        <section class="panel" style="margin:0">
+          <h3 class="subpanel-title">[ 1. MODALIDADE, ORIGEM &amp; CLIENTE ]</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px">
+            ${['Balcão', 'WhatsApp / Direto', 'Delivery', 'Encomenda Futura'].map((ch) => `
+              <label class="check-pill" style="padding:9px 13px">
+                <input type="radio" name="posChannel" value="${escapeHtml(ch)}" ${posUiState.channel === ch ? 'checked' : ''}>
+                <span><strong>${escapeHtml(ch)}</strong></span>
+              </label>
+            `).join('')}
+          </div>
+          <div class="form-grid">
+            ${field('Perfil da Venda *:', 'pos-sale-profile', `<select id="pos-sale-profile" name="saleProfile">${selectOptions([
+              ['standard', 'Venda Padrão (Permite Recibo, NFC-e ou NF-e)'],
+              ['direct_no_nf', 'Venda Direta s/ Emissão Fiscal (Por Fora — Só Recibo Operacional)']
+            ], posUiState.saleProfile)}</select>`)}
+            ${field(`Cliente ${isFuture || posUiState.attachedComodato ? '*' : '(Opcional no balcão)'}:`, 'pos-customer-select', `<select id="pos-customer-select" name="customerName">${clientOptionsHtml}</select>`)}
+            ${field('CPF / CNPJ (Opcional p/ NFC-e ou NF-e):', 'pos-customer-doc', `<input id="pos-customer-doc" name="customerDoc" value="${escapeHtml(posUiState.customerDoc)}" placeholder="000.000.000-00 ou CNPJ">`)}
+          </div>
+          ${selectedClientObj?.allergies ? `<div class="alert-banner-amber" style="margin-top:10px"><strong>⚠️ ALERTA SANITÁRIO DE ALERGIA DO CLIENTE:</strong> ${escapeHtml(selectedClientObj.allergies)} — confirme protocolo segregado antes de concluir!</div>` : ''}
+          ${(() => {
+            const ovComs = findClientOverdueComodatos(posUiState.customerName);
+            if (!ovComs.length) return '';
+            const itemsTxt = ovComs.map((pv) => `${pv.comodato.qty}x ${pv.comodato.name} (${pv.code} · venceu em ${friendlyDate(pv.comodato.returnDueDate)})`).join('; ');
+            return `<div class="comodato-overdue-banner" style="margin-top:10px">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+                <div><strong>🚨 ALERTA AUTOMÁTICO — CLIENTE COM COMODATO (11) EM ATRASO:</strong> <span>${escapeHtml(posUiState.customerName)} possui acervo retornável pendente: <strong>${escapeHtml(itemsTxt)}</strong>. Cobre a devolução ou caução antes de fechar este novo pedido!</span></div>
+                <button type="button" class="btn small secondary" data-action="tower-open-comodatos">[ ↩️ Ver Custódia / Baixar Retorno ]</button>
+              </div>
+            </div>`;
+          })()}
+          ${tocCapacityBannerHtml}
+        </section>
+
+        <!-- [ 2. CARDÁPIO RÁPIDO (04, 05, 06 e 10) & CARRINHO ] -->
+        <section class="panel" style="margin:0">
+          <h3 class="subpanel-title">[ 2. CARDÁPIO RÁPIDO (MATRIZ DE 11 TIPOS: APENAS 04, 05, 06 E 10) ]</h3>
+          <div class="catalog-toolbar" style="margin-top:8px">
+            <div class="catalog-toolbar-search">
+              <input type="search" id="pos-menu-search" value="${escapeHtml(posUiState.menuSearch)}" placeholder="Buscar item do cardápio ou bipar código de 9 dígitos...">
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              ${[
+                ['all', 'Todos'],
+                ['04', '04 - Acabados'],
+                ['05', '05 - Revenda'],
+                ['06', '06 - Kits/Combos'],
+                ['10', '10 - Serviços']
+              ].map(([code, lbl]) => `<button type="button" class="btn small ${typeFilter === code ? '' : 'secondary'}" data-action="pos-filter-menu-type" data-type="${code}">${lbl}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="pos-menu-grid">
+            ${menuCardsHtml}
+          </div>
+
+          <div style="margin-top:18px">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+              <h4 class="subpanel-title" style="margin:0">[ CARRINHO DO PEDIDO (${posUiState.cart.reduce((s, i) => s + Number(i.qty || 0), 0)} itens) ]</h4>
+              <button type="button" class="btn small secondary" data-action="pos-toggle-comodato-picker">[ + Vincular Item em Comodato (11) a este pedido ]</button>
+            </div>
+            <div class="stack" style="gap:8px">
+              ${cartRowsHtml}
+              ${attachedComodatoHtml}
+            </div>
+            ${comodatoPickerHtml}
+
+            <div class="recipe-cost-box" style="margin-top:12px">
+              <div class="recipe-cost-row">
+                <span>Subtotal dos Itens: <strong>${money(totals.subtotal)}</strong></span>
+                <span style="display:inline-flex;align-items:center;gap:6px">Desconto (R$): <input id="pos-discount-input" name="discount" type="number" min="0" step="0.5" value="${totals.discount}" style="max-width:100px;min-height:34px;padding:4px 8px"></span>
+              </div>
+              <div class="recipe-cost-total">
+                <span>TOTAL DO PEDIDO:</span>
+                <span>${money(totals.total)}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- [ 3. PAGAMENTO & COMPOSIÇÃO (SPLIT / SINAL / A PRAZO) ] -->
+        <section class="panel" style="margin:0">
+          <h3 class="subpanel-title">[ 3. PAGAMENTO &amp; COMPOSIÇÃO (SPLIT DE MEIOS, TAXAS E SINAL) ]</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px">
+            ${[
+              ['full', 'Pagamento no Ato (Total 100%)'],
+              ['deposit_50', `Sinal 50% (${money(totals.total * 0.5)} agora / ${money(totals.total * 0.5)} na entrega)`],
+              ['term_b2b', 'Faturar a Prazo (Contas a Receber / B2B)']
+            ].map(([cond, lbl]) => `
+              <label class="check-pill" style="padding:9px 13px">
+                <input type="radio" name="posPaymentCondition" value="${cond}" ${posUiState.paymentCondition === cond ? 'checked' : ''}>
+                <span><strong>${lbl}</strong></span>
+              </label>
+            `).join('')}
+          </div>
+
+          ${posUiState.paymentCondition !== 'term_b2b' ? `
+            <div class="stack" style="gap:8px">
+              ${splitRowsHtml}
+            </div>
+            <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+              <button type="button" class="btn small secondary" data-action="pos-add-split-line">[ + Adicionar Outra Forma de Pagamento (Split) ]</button>
+              <div class="tag ${totals.remainingAmount > 0 ? 'orange' : 'green'}" style="font-size:13px;padding:8px 12px" id="pos-payment-summary-chip">
+                --&gt; Pago Agora: <strong>${money(totals.paidNow)}</strong> | Líquido Real: <strong>${money(totals.netNow)}</strong> | Troco: <strong>${money(totals.changeAmount)}</strong> | Saldo Restante: <strong>${money(totals.remainingAmount)}</strong>
+              </div>
+            </div>` : `
+            <div class="prototype-note" style="margin:0">
+              <span aria-hidden="true">💳</span>
+              <span><strong>Faturamento a Prazo:</strong> O título integral de <strong>${money(totals.total)}</strong> será gerado automaticamente em <em>Contas a Receber</em> vinculado ao código <code>${escapeHtml(nextCodes.pvCode)}</code>.</span>
+            </div>`}
+        </section>
+
+        <!-- [ 4. ESCOLHA DO DOCUMENTO DE SAÍDA ] -->
+        <section class="panel" style="margin:0">
+          <h3 class="subpanel-title">[ 4. ESCOLHA DO DOCUMENTO DE SAÍDA (TRILHA FISCAL DESACOPLADA) ]</h3>
+          <p class="subpanel-subtitle">Regra de Ouro: a baixa de estoque e o caixa acontecem pelo código PV. Se emitir apenas recibo agora e converter em NF-e depois, nada será duplicado.</p>
+          <div style="display:grid;gap:8px;margin-bottom:14px">
+            <label class="check-pill" style="padding:11px 14px">
+              <input type="radio" name="posFiscalChoice" value="receipt_only" ${posUiState.fiscalChoice === 'receipt_only' || posUiState.saleProfile === 'direct_no_nf' ? 'checked' : ''}>
+              <span><strong>Emitir Apenas RECIBO OPERACIONAL (#${escapeHtml(nextCodes.receiptNumber)})</strong> — Não-Fiscal / Envio WhatsApp ou Impressora 80mm</span>
+            </label>
+            <label class="check-pill" style="padding:11px 14px">
+              <input type="radio" name="posFiscalChoice" value="nfce_now" ${posUiState.fiscalChoice === 'nfce_now' && posUiState.saleProfile !== 'direct_no_nf' ? 'checked' : ''} ${posUiState.saleProfile === 'direct_no_nf' ? 'disabled' : ''}>
+              <span><strong>Emitir NFC-e / Cupom Fiscal Agora</strong> — Transmite NCM/CFOP à SEFAZ no encerramento do pedido</span>
+            </label>
+            <label class="check-pill" style="padding:11px 14px">
+              <input type="radio" name="posFiscalChoice" value="pending_nfe" ${posUiState.fiscalChoice === 'pending_nfe' && posUiState.saleProfile !== 'direct_no_nf' ? 'checked' : ''} ${posUiState.saleProfile === 'direct_no_nf' ? 'disabled' : ''}>
+              <span><strong>Deixar em Aberto p/ Faturar NF-e Completa Depois</strong> — Puxar a qualquer momento pelo código <code>${escapeHtml(nextCodes.pvCode)}</code></span>
+            </label>
+          </div>
+
+          <div class="form-actions" style="justify-content:space-between">
+            <button type="button" class="btn secondary" data-action="pos-save-as-quote">[ SALVAR COMO ORÇAMENTO ]</button>
+            <button type="submit" class="btn">[ [V] CONCLUIR PEDIDO &amp; GERAR ${escapeHtml(nextCodes.pvCode)} ]</button>
+          </div>
+        </section>
+
+      </form>
+    </div>`;
+  }
+
+  function renderPosTab2PvCenter() {
+    const list = Array.isArray(state.salesOrders) ? state.salesOrders : [];
+    const search = (posUiState.pvSearchQuery || '').trim().toLowerCase();
+    const filter = posUiState.pvFiscalFilter || 'all';
+
+    const filtered = list.filter((pv) => {
+      if (filter === 'receipt_only' && (pv.canceled || pv.fiscalStatus !== 'receipt_only')) return false;
+      if (filter === 'with_nf' && (pv.canceled || !['nfce_issued', 'nfe_issued'].includes(pv.fiscalStatus))) return false;
+      if (filter === 'pending_nfe' && (pv.canceled || pv.fiscalStatus !== 'pending_nfe')) return false;
+      if (filter === 'open_balance' && (pv.canceled || Number(pv.remainingAmount || 0) <= 0.01)) return false;
+      if (filter === 'canceled' && !pv.canceled) return false;
+      if (!search) return true;
+      return (
+        String(pv.code || '').toLowerCase().includes(search) ||
+        String(pv.customerName || '').toLowerCase().includes(search) ||
+        String(pv.receiptNumber || '').toLowerCase().includes(search)
+      );
+    });
+
+    const cardsHtml = filtered.length ? filtered.map((pv) => {
+      const stockBadge = pv.canceled
+        ? '<span class="tag red">[ 🔴 Estornado ao Estoque ]</span>'
+        : pv.stockTrackStatus === 'pcp_queued'
+          ? `<span class="tag orange">[ 🟡 Na Fila PCP (${escapeHtml(pv.linkedOpCode || 'OP')}) ]</span>`
+          : '<span class="tag green">[ 🟢 Baixado FEFO ]</span>';
+
+      const finBadge = pv.canceled
+        ? '<span class="tag red">[ 🔴 Estornado no Caixa ]</span>'
+        : Number(pv.remainingAmount || 0) > 0.01
+          ? `<span class="tag orange">[ 🟡 Parcial · Falta ${money(pv.remainingAmount)} ]</span>`
+          : '<span class="tag green">[ 🟢 Quitado ]</span>';
+
+      const fiscBadge = pv.canceled
+        ? '<span class="tag red">[ 🔴 Cancelado ]</span>'
+        : pv.fiscalStatus === 'nfce_issued' || pv.fiscalStatus === 'nfe_issued'
+          ? '<span class="tag green">[ 🟢 NF Autorizada SEFAZ ]</span>'
+          : pv.fiscalStatus === 'pending_nfe'
+            ? '<span class="tag orange">[ ⏳ Aguardando NF-e ]</span>'
+            : '<span class="tag">[ ⚪ Recibo Apenas ]</span>';
+
+      const payDesc = (pv.payments || []).map((p) => `${p.label.split(' ')[0]} ${money(p.amount)}`).join(' + ') || 'A Prazo';
+      const isReceiptOpen = posUiState.inspectingReceiptPvId === pv.id;
+
+      return `<article class="pv-card ${pv.canceled ? 'is-canceled' : ''}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
+          <div>
+            <div style="font:700 15.5px/1.3 'Space Grotesk',sans-serif;color:var(--ink)">
+              CÓDIGO: <code>${escapeHtml(pv.code)}</code> :: ${escapeHtml(pv.customerName || 'Consumidor Final')}
+            </div>
+            <div class="row-meta" style="margin-top:3px">
+              Total: <strong>${money(pv.total)}</strong> | Pago: <strong>${money(pv.paidAmount)}</strong> (${escapeHtml(payDesc)}) | Canal: <strong>${escapeHtml(pv.channel)}</strong>
+            </div>
+          </div>
+          <span class="row-meta">${escapeHtml(pv.createdAt)}</span>
+        </div>
+
+        <div class="pv-tracks-box">
+          <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em">PAINEL DE TRILHAS INDEPENDENTES (ESTADO ATUAL DESTE PV):</div>
+          <div class="pv-track-line">
+            <strong>* Estoque / PCP:</strong>
+            ${stockBadge}
+            <span class="row-meta">${escapeHtml(pv.stockTrackSummary || '')}</span>
+          </div>
+          <div class="pv-track-line">
+            <strong>* Financeiro:</strong>
+            ${finBadge}
+            <span class="row-meta">Líquido real após taxas: <strong>${money(pv.netAmount ?? pv.paidAmount)}</strong>${pv.feeTotal > 0 ? ` (Taxas: -${money(pv.feeTotal)})` : ''}</span>
+          </div>
+          <div class="pv-track-line">
+            <strong>* Fiscal / Doc:</strong>
+            ${fiscBadge}
+            <span class="row-meta">${escapeHtml(pv.fiscalDocLabel || '')}</span>
+          </div>
+        </div>
+
+        ${isReceiptOpen ? `
+          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start">
+            <pre class="receipt-80mm-box" style="margin:0;white-space:pre-wrap">${escapeHtml(formatOperationalReceiptText(pv))}</pre>
+            <div class="stack" style="gap:8px">
+              <button type="button" class="btn small" data-action="pv-print-receipt" data-id="${escapeHtml(pv.id)}">[ 🖨️ Imprimir 80mm / PDF ]</button>
+              <button type="button" class="btn small secondary" data-action="pv-copy-whatsapp" data-id="${escapeHtml(pv.id)}">[ 📱 Copiar p/ WhatsApp ]</button>
+              <button type="button" class="btn small secondary" data-action="pv-toggle-receipt-preview" data-id="${escapeHtml(pv.id)}">Fechar Prévia ×</button>
+            </div>
+          </div>` : ''}
+
+        ${!pv.canceled ? `
+          <div class="catalog-card-actions" style="gap:8px">
+            <button type="button" class="btn small secondary" data-action="pv-toggle-receipt-preview" data-id="${escapeHtml(pv.id)}">[ 📄 Reimprimir / Enviar Recibo (WhatsApp) ]</button>
+            ${!['nfce_issued', 'nfe_issued'].includes(pv.fiscalStatus) ? `
+              <button type="button" class="btn small" data-action="pv-convert-fiscal-now" data-id="${escapeHtml(pv.id)}">[ 🧾 Converter em NFC-e / NF-e Agora (S/ Duplicar Estoque) ]</button>
+            ` : ''}
+            ${Number(pv.remainingAmount || 0) > 0.01 ? `
+              <button type="button" class="btn small" data-action="pv-settle-remaining" data-id="${escapeHtml(pv.id)}">[ 💰 Receber Saldo Restante (${money(pv.remainingAmount)}) ]</button>
+            ` : ''}
+            <button type="button" class="btn small secondary" data-page="movements">[ 📦 Ver Kardex / Lotes ]</button>
+            ${pv.comodato && !pv.comodato.returned ? `
+              <button type="button" class="btn small secondary" data-action="pv-return-comodato" data-id="${escapeHtml(pv.id)}">[ ↩️ Devolver Comodato (11) ]</button>
+            ` : ''}
+            <button type="button" class="btn small danger" data-action="pv-cancel-reverse" data-id="${escapeHtml(pv.id)}">[ ❌ Cancelar / Estornar PV ]</button>
+          </div>` : ''}
+      </article>`;
+    }).join('') : empty('Nenhum Pedido de Venda (PV) localizado para este filtro.');
+
+    const noNfCount = list.filter((p) => !p.canceled && p.fiscalStatus === 'receipt_only').length;
+
+    return `<div class="products-single-col">
+      ${panel(
+        'ABA 2: [ CENTRAL DE PEDIDOS (PV) & FATURAMENTO POSTERIOR ]',
+        '(i) Busque qualquer Pedido de Venda (PV) para emitir Recibo, converter em NF-e/NFC-e dias depois sem duplicar estoque nem caixa, quitar sinal restante ou estornar a operação.',
+        `<div class="stack" style="gap:14px">
+          <div class="catalog-toolbar" style="margin:0">
+            <div class="catalog-toolbar-search">
+              <input type="search" id="pv-center-search" value="${escapeHtml(posUiState.pvSearchQuery)}" placeholder="Buscar por Código PV (ex: 0489), Cliente ou Recibo...">
+              <select id="pv-center-filter" aria-label="Filtro Fiscal e Financeiro de PV">
+                ${selectOptions([
+                  ['all', `Filtro: Todos os PVs (${list.length})`],
+                  ['receipt_only', `Sem NF / Só Recibo (${noNfCount})`],
+                  ['pending_nfe', 'Aguardando Faturamento NF-e'],
+                  ['with_nf', 'Com NFC-e / NF-e Emitida'],
+                  ['open_balance', 'Com Saldo Restante a Receber'],
+                  ['canceled', 'Cancelados / Estornados']
+                ], filter)}
+              </select>
+            </div>
+          </div>
+
+          <div class="stack" style="gap:12px">
+            ${cardsHtml}
+          </div>
+        </div>`
+      )}
+    </div>`;
+  }
+
+  function computeShiftSummaryMatrix() {
+    const shift = state.cashShift || { openingFloat: 150, baselineSales: [], drawerMovements: [] };
+    const buckets = {
+      cash: { label: 'Dinheiro (Gaveta Física)', withNf: 0, receiptOnly: 0, netTotal: 0 },
+      pix: { label: 'Pix', withNf: 0, receiptOnly: 0, netTotal: 0 },
+      debit: { label: 'Cartão Débito', withNf: 0, receiptOnly: 0, netTotal: 0 },
+      credit_1x: { label: 'Cartão Crédito', withNf: 0, receiptOnly: 0, netTotal: 0 }
+    };
+
+    (shift.baselineSales || []).forEach((b) => {
+      const row = buckets[b.method] || buckets.pix;
+      row.withNf += Number(b.withNf || 0);
+      row.receiptOnly += Number(b.receiptOnly || 0);
+      const gross = Number(b.withNf || 0) + Number(b.receiptOnly || 0);
+      const fee = (gross * Number(b.feeRate || 0)) / 100;
+      row.netTotal += (gross - fee);
+    });
+
+    (state.salesOrders || []).forEach((pv) => {
+      if (pv.canceled) return;
+      const hasNf = pv.fiscalStatus === 'nfce_issued' || pv.fiscalStatus === 'nfe_issued';
+      (pv.payments || []).forEach((pay) => {
+        const key = buckets[pay.method] ? pay.method : 'pix';
+        const amt = Number(pay.amount || 0);
+        const net = Number(pay.netAmount ?? amt);
+        if (hasNf) buckets[key].withNf += amt;
+        else buckets[key].receiptOnly += amt;
+        buckets[key].netTotal += net;
+      });
+    });
+
+    const rows = Object.entries(buckets).map(([key, b]) => ({
+      key,
+      label: b.label,
+      withNf: Number(b.withNf.toFixed(2)),
+      receiptOnly: Number(b.receiptOnly.toFixed(2)),
+      gross: Number((b.withNf + b.receiptOnly).toFixed(2)),
+      net: Number(b.netTotal.toFixed(2))
+    }));
+
+    const totals = rows.reduce((acc, r) => ({
+      withNf: acc.withNf + r.withNf,
+      receiptOnly: acc.receiptOnly + r.receiptOnly,
+      gross: acc.gross + r.gross,
+      net: acc.net + r.net
+    }), { withNf: 0, receiptOnly: 0, gross: 0, net: 0 });
+
+    const supplies = (shift.drawerMovements || []).filter((m) => m.type === 'supply').reduce((s, m) => s + Number(m.amount || 0), 0);
+    const bleeds = (shift.drawerMovements || []).filter((m) => m.type === 'bleed').reduce((s, m) => s + Number(m.amount || 0), 0);
+    const expectedCashInDrawer = Number((Number(shift.openingFloat || 0) + buckets.cash.withNf + buckets.cash.receiptOnly + supplies - bleeds).toFixed(2));
+
+    return { rows, totals, supplies, bleeds, expectedCashInDrawer };
+  }
+
+  function renderPosTab3Treasury() {
+    const shift = state.cashShift || { shiftNumber: 18, status: 'open', operator: 'Ana Caixa', openedAt: 'Hoje às 08:00', openingFloat: 150, drawerMovements: [] };
+    const summary = computeShiftSummaryMatrix();
+    const modalMode = posUiState.showDrawerModal || '';
+
+    const matrixRows = summary.rows.map((r) => `<tr>
+      <td><strong>${escapeHtml(r.label)}</strong></td>
+      <td>${money(r.withNf)}</td>
+      <td>${money(r.receiptOnly)}</td>
+      <td><strong>${money(r.gross)}</strong></td>
+      <td style="color:var(--green,#15803d);font-weight:700">${money(r.net)}</td>
+    </tr>`);
+
+    matrixRows.push(`<tr style="background:var(--subpanel-bg);font-weight:700">
+      <td><strong>TOTAL DO TURNO #${shift.shiftNumber}</strong></td>
+      <td><strong>${money(summary.totals.withNf)}</strong></td>
+      <td><strong>${money(summary.totals.receiptOnly)}</strong></td>
+      <td><strong>${money(summary.totals.gross)}</strong></td>
+      <td><strong style="color:var(--green,#15803d)">${money(summary.totals.net)}</strong></td>
+    </tr>`);
+
+    let drawerActionModalHtml = '';
+    if (modalMode === 'supply' || modalMode === 'bleed') {
+      const isSupply = modalMode === 'supply';
+      drawerActionModalHtml = `
+        <div class="subpanel" style="border:2px solid var(--caramel)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <h3 class="subpanel-title">${isSupply ? '[ + Registrar Suprimento (Entrada de Troco na Gaveta) ]' : '[ - Registrar Sangria (Retirada p/ Cofre) ]'}</h3>
+            <button type="button" class="btn small secondary" data-action="pos-open-drawer-modal" data-mode="">Fechar ×</button>
+          </div>
+          <form id="pos-drawer-movement-form">
+            <input type="hidden" name="movementType" value="${escapeHtml(modalMode)}">
+            <div class="form-grid">
+              ${field('Valor em Espécie (R$) *:', 'drawer-mov-amount', '<input id="drawer-mov-amount" name="amount" type="number" min="1" step="0.5" value="50" required>')}
+              ${field('Motivo / Observação *:', 'drawer-mov-note', `<input id="drawer-mov-note" name="note" required value="${isSupply ? 'Reforço de moedas e notas de R$ 5' : 'Sangria de segurança p/ cofre interno'}">`)}
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn ${isSupply ? '' : 'danger'}">[ Confirmar ${isSupply ? 'Suprimento' : 'Sangria'} na Gaveta ]</button>
+            </div>
+          </form>
+        </div>`;
+    } else if (modalMode === 'close_shift') {
+      const diff = Number((Number(posUiState.physicalCashCounted || 0) - summary.expectedCashInDrawer).toFixed(2));
+      drawerActionModalHtml = `
+        <div class="subpanel" style="border:2px solid var(--accent)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <h3 class="subpanel-title">[ 🔒 Conferência &amp; Fechamento do Turno #${shift.shiftNumber} ]</h3>
+            <button type="button" class="btn small secondary" data-action="pos-open-drawer-modal" data-mode="">Fechar ×</button>
+          </div>
+          <form id="pos-close-shift-form">
+            <div class="form-grid">
+              ${field('Dinheiro Esperado na Gaveta:', 'shift-exp-cash', `<input id="shift-exp-cash" value="${money(summary.expectedCashInDrawer)}" readonly>`)}
+              ${field('Dinheiro Contado Fisicamente (R$) *:', 'shift-counted-cash', `<input id="shift-counted-cash" name="countedCash" type="number" min="0" step="0.01" value="${summary.expectedCashInDrawer.toFixed(2)}" required>`)}
+              ${field('Diferença de Caixa:', 'shift-diff-preview', `<div class="tag ${Math.abs(diff) < 0.01 ? 'green' : 'red'}" style="padding:10px 12px">${Math.abs(diff) < 0.01 ? 'Gaveta 100% batida (R$ 0,00)' : `Diferença: ${money(diff)}`}</div>`)}
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn">[ Encerrar Turno #${shift.shiftNumber} e Abrir Próximo Turno ]</button>
+            </div>
+          </form>
+        </div>`;
+    }
+
+    const movRows = (shift.drawerMovements || []).slice().reverse().map((m) => `<tr>
+      <td>${escapeHtml(m.time || 'Hoje')}</td>
+      <td><span class="tag ${m.type === 'bleed' ? 'orange' : 'green'}">${m.type === 'supply' ? '+ Suprimento' : m.type === 'bleed' ? '- Sangria' : 'Abertura'}</span></td>
+      <td>${escapeHtml(m.note || '')}</td>
+      <td><strong>${m.type === 'bleed' ? '- ' : '+ '}${money(m.amount)}</strong></td>
+    </tr>`);
+
+    return `<div class="products-single-col">
+      ${panel(
+        'ABA 3: [ TESOURARIA & CAIXA DO TURNO ] (Controle Real do Dinheiro: Formal + Recibo)',
+        `Turno Atual: #${shift.shiftNumber} | Aberto em: ${shift.openedAt} por ${shift.operator} | Fundo de Troco Inicial: ${money(shift.openingFloat)}`,
+        `<div class="stack" style="gap:16px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn small secondary" data-action="pos-open-drawer-modal" data-mode="supply">[ + Suprimento (Entrada Troco) ]</button>
+            <button type="button" class="btn small secondary" data-action="pos-open-drawer-modal" data-mode="bleed">[ - Sangria (Retirada Cofre) ]</button>
+            <button type="button" class="btn small" data-action="pos-open-drawer-modal" data-mode="close_shift">[ 🔒 Fechar / Conferir Turno de Caixa ]</button>
+          </div>
+
+          ${drawerActionModalHtml}
+
+          <div>
+            <h3 class="subpanel-title" style="margin-bottom:8px">RESUMO DO MOVIMENTO DO TURNO (VISÃO GERENCIAL REAL: FORMAL C/ NF + POR FORA C/ RECIBO):</h3>
+            ${table(['Meio de Pagamento', 'Vendas c/ NF', 'Vendas Recibo (Por Fora)', 'Total Bruto', 'Líquido Real (s/ Taxas)'], matrixRows, 'Sem vendas no turno.')}
+          </div>
+
+          <div class="alert-banner-green">
+            <strong>💵 Saldo Esperado em Dinheiro na Gaveta Física: ${money(summary.expectedCashInDrawer)}</strong>
+            <span>Composição: ${money(shift.openingFloat)} Troco Inicial + ${money(summary.rows[0].gross)} Vendas em Espécie + ${money(summary.supplies)} Suprimentos − ${money(summary.bleeds)} Sangrias.</span>
+          </div>
+
+          <div>
+            <h3 class="subpanel-title" style="margin-bottom:8px">MOVIMENTAÇÕES DE GAVETA DO TURNO (ABERTURA, SUPRIMENTOS E SANGRIAS):</h3>
+            ${table(['Horário', 'Operação', 'Observação', 'Valor Espécie'], movRows, 'Nenhuma movimentação de gaveta.')}
+          </div>
+        </div>`
+      )}
+    </div>`;
   }
 
   function renderPos() {
-    const products = menuProducts();
-    const firstMenuProd = products[0];
-    const firstPresentations = ensureSalePresentations(firstMenuProd);
-    const defaultPrice = firstPresentations[0]?.suggestedPrice || firstMenuProd?.suggestedPrice || 6;
+    const activeTab = posUiState.activeTab || 'checkout';
+    const pvCount = (state.salesOrders || []).length;
+    const shiftNum = state.cashShift?.shiftNumber || 18;
 
-    const saleForm = inventoryReadOnly ? '' : panel(
-      'Nova venda (Cardápio / PDV com Apresentação Flexível)',
-      'Regra 3 e Regra 5: selecione o item de cardápio e a Unidade de Apresentação (ex.: Copo 300 mL, Jarra 1 L, Unidade, Caixinha c/ 4 ou Prato com Explosão de Receita).',
-      `<form id="pos-form"><div class="form-grid">
-        ${field('Item do Cardápio (Exibir em cardápio = Sim)', 'pos-product', `<select id="pos-product" name="productId" required>${productOptions('menu')}</select>`, true)}
-        ${field('Unidade de apresentação / tamanho de venda', 'pos-presentation', `<select id="pos-presentation" name="presentationId">${firstPresentations.map((pr) => `<option value="${escapeHtml(pr.id)}" data-factor="${Number(pr.factor)}" data-price="${Number(pr.suggestedPrice || 0)}" data-mode="${escapeHtml(pr.mode || 'direct')}" data-label="${escapeHtml(pr.label)}">${escapeHtml(pr.label)} — baixa fator ${number(pr.factor, 2)} ${(firstMenuProd?.unit || 'un').toUpperCase()}</option>`).join('')}</select>`, true)}
-        ${field('Modo de baixa / operação no PDV', 'pos-deduction-mode', `<select id="pos-deduction-mode" name="deductionMode">${selectOptions([
-          ['auto', 'Automático (Baixa saldo pronto, explode ficha técnica, explode Kit Virtual 06.07 ou registra Comodato 09.08)'],
-          ['direct', 'Fator de conversão direto no item (ex.: Copo 300 mL / Porção Balança 100 g)'],
-          ['recipe', 'Explosão direta da Ficha Técnica (baixa ingredientes em g, mL, UN)'],
-          ['tasting', '🥂 Degustação / Cortesia / Brinde (R$ 0,00 receita → apropria custo em Despesa de Marketing)']
-        ], 'auto')}</select>`, true)}
-        ${field('Quantidade comercial vendida', 'pos-qty', '<input id="pos-qty" name="qty" type="number" min="1" step="1" value="1" required>')}
-        ${field('Preço unitário da apresentação (R$)', 'pos-price', `<input id="pos-price" name="price" type="number" min="0" step="0.01" value="${Number(defaultPrice).toFixed(2)}" required>`)}
-        ${field('Cliente (opcional)', 'pos-customer', `<select id="pos-customer" name="customer"><option value="">Venda balcão</option>${personOptions('Cliente')}</select>`)}
-        ${field('Pagamento', 'pos-payment', `<select id="pos-payment" name="payment">${selectOptions([['pix','PIX'],['cash','Dinheiro'],['debit','Cartão de débito'],['credit','Cartão de crédito']],'pix')}</select>`)}
-      </div><p id="allergy-warning" class="notice error" hidden></p><div class="form-actions"><button class="btn" type="submit">Concluir venda e gravar snapshot</button></div></form>`
-    );
-    return `${pageHeading('Comercial e operação · Venda Flexível (Regra 3)', 'Frente de caixa (PDV)', 'Separa Unidade de Apresentação (fracionados/combos como Copo 300 mL, Jarra 1 L) da Explosão de Ficha Técnica (pratos e encomendas).')}
-      <div class="grid section-grid">
-        ${saleForm}
-        ${panel('Itens ativos no Cardápio', 'Exibe apenas itens marcados com "Exibir em cardápio".', `<div class="stack">${products.length ? products.map((product, idx) => {
-          const code6 = formatProductCode6(ensureProductCode(product, idx + 1));
-          const pres = ensureSalePresentations(product).map((p) => p.label).join(' · ');
-          const stockText = product.movesStock === false
-            ? 'Serviço (não movimenta estoque físico)'
-            : `${formatComfortStock(product.stock, product.unit)} disponíveis no núcleo (${product.unit})`;
-          return rowCard(`[${code6}] ${product.name}`, `${stockText} · Apresentações: ${pres}`, `<span class="tag ${product.movesStock === false || product.stock > 0 ? 'green' : 'orange'}">${product.movesStock === false ? 'Serviço' : (product.stock > 0 ? 'Disponível' : 'Sob preparo / Receita')}</span>`);
-        }).join('') : empty('Marque produtos com a opção "Exibir em cardápio" no cadastro.')}</div>`)}
-      </div>`;
+    const tabsNavHtml = `
+      <nav class="products-tabs-bar" aria-label="Navegação de PDV, Central PV e Tesouraria">
+        <button type="button" class="products-tab-btn ${activeTab === 'checkout' ? 'is-active' : ''}" data-action="switch-pos-tab" data-tab="checkout">
+          <span class="tab-title">FRENTE DE CAIXA (PDV)</span>
+          <span class="tab-sub">(Vender, Split &amp; Recibo/NF)</span>
+        </button>
+        <button type="button" class="products-tab-btn ${activeTab === 'pv_center' ? 'is-active' : ''}" data-action="switch-pos-tab" data-tab="pv_center">
+          <span class="tab-title">CENTRAL DE PEDIDOS (PV)</span>
+          <span class="tab-sub">(3 Trilhas, NF Depois &amp; Estorno · ${pvCount})</span>
+        </button>
+        <button type="button" class="products-tab-btn ${activeTab === 'treasury' ? 'is-active' : ''}" data-action="switch-pos-tab" data-tab="treasury">
+          <span class="tab-title">TESOURARIA &amp; CAIXA DO TURNO</span>
+          <span class="tab-sub">(Turno #${shiftNum} · Formal + Por Fora)</span>
+        </button>
+      </nav>`;
+
+    let contentHtml = '';
+    if (activeTab === 'pv_center') contentHtml = renderPosTab2PvCenter();
+    else if (activeTab === 'treasury') contentHtml = renderPosTab3Treasury();
+    else contentHtml = renderPosTab1Checkout();
+
+    return `${pageHeading('KITCHEN :: COMERCIAL > PDV, CAIXA & FATURAMENTO', 'Orquestrador por Código Único (PV), Matriz de Cardápio (04, 05, 06, 10), Split Financeiro e Faturamento Idempotente', 'Venda formal ou por fora sem perder estoque nem caixa: baixe lotes FEFO e exploda combos pelo PV, controle taxas de maquininha e converta Recibo em NF-e quando precisar.')}
+      ${renderPosShiftBanner()}
+      ${tabsNavHtml}
+      ${contentHtml}`;
   }
 
   function renderOrders() {
-    const capacity = Number(state.settings.dailyCapacity) || 0;
-    const todaysOrders = state.orders.filter((order) => order.deliveryDate === isoToday()).length;
-    const statuses = ['kitchen', 'ready', 'delivery', 'delivered'];
-    const columns = statuses.map((status) => {
-      const orders = state.orders.filter((order) => order.status === status);
-      return `<section class="kanban-column"><div class="kanban-title"><span>${statusLabel[status]}</span><span class="tag">${orders.length}</span></div>${orders.length ? orders.map((order) => `<article class="row-card"><div class="row-main"><strong class="row-title">${escapeHtml(order.customer)}</strong><span class="row-meta">${number(order.qty)} × ${escapeHtml(productName(order.productId))}<br>Entrega ${friendlyDate(order.deliveryDate)} · ${money(order.total)}</span>${order.allergy ? `<span class="tag red" style="margin-top:7px">⚠ ${escapeHtml(order.allergy)}</span>` : ''}<div style="margin-top:9px"><select aria-label="Status do pedido" data-order-status="${escapeHtml(order.id)}">${selectOptions(statuses.map((item) => [item, statusLabel[item]]), status)}</select></div></div></article>`).join('') : '<p class="inline-hint">Sem pedidos</p>'}</section>`;
-    }).join('');
-    return `${pageHeading('Comercial e operação', 'Encomendas e entregas', 'Veja prazos, capacidade diária e andamento de cada pedido.', `${todaysOrders}/${capacity} pedidos hoje`)}
-      <div class="grid section-grid" style="margin-bottom:16px">
-        ${panel('Nova encomenda', 'A agenda bloqueia novas encomendas acima da capacidade configurada.', `<form id="order-form"><div class="form-grid">
-          ${field('Cliente', 'order-customer', `<select name="customer" required>${personOptions('Cliente') || '<option value="">Cadastre uma pessoa antes</option>'}</select>`)}
-          ${field('Produto', 'order-product', `<select name="productId" required>${productOptions('finished')}</select>`)}
-          ${field('Quantidade', 'order-qty', '<input name="qty" type="number" min="1" step="1" required>')}
-          ${field('Total do pedido (R$)', 'order-total', '<input name="total" type="number" min="0" step="0.01" required>')}
-          ${field('Data de entrega', 'order-date', `<input name="deliveryDate" type="date" min="${isoToday()}" value="${isoToday()}" required>`)}
-        </div><div class="form-actions"><button class="btn" type="submit">Adicionar à agenda</button></div></form>`)}
-        ${panel('Capacidade da cozinha', 'Pedidos de encomenda por dia, conforme a capacidade cadastrada.', `<div class="metric"><div class="metric-label">Hoje · ${friendlyDate(isoToday())}</div><p class="metric-value">${todaysOrders} / ${capacity}</p><p class="metric-foot">${capacity - todaysOrders > 0 ? `${capacity - todaysOrders} vagas disponíveis` : 'Capacidade atingida'}</p></div>`)}
-      </div>
-      <div class="grid orders-grid">${columns}</div>`;
+    const activeTab = ordersUiState.activeTab || 'expedition';
+    const allPvs = Array.isArray(state.salesOrders) ? state.salesOrders.filter((pv) => !pv.canceled) : [];
+    const kdsList = allPvs.filter((pv) => pv.dispatchStatus === 'separating');
+    const scheduledList = allPvs.filter((pv) => pv.isFutureOrder || pv.dispatchStatus === 'scheduled');
+    const openComodatos = allPvs.filter((pv) => pv.comodato && !pv.comodato.returned);
+
+    const tabsNavHtml = `
+      <nav class="products-tabs-bar" aria-label="Navegação de Expedição KDS, Encomendas e Comodatos">
+        <button type="button" class="products-tab-btn ${activeTab === 'expedition' ? 'is-active' : ''}" data-action="switch-orders-tab" data-tab="expedition">
+          <span class="tab-title">EXPEDIÇÃO &amp; MONTAGEM (KDS)</span>
+          <span class="tab-sub">(Fila de Saída: ${kdsList.length})</span>
+        </button>
+        <button type="button" class="products-tab-btn ${activeTab === 'scheduled' ? 'is-active' : ''}" data-action="switch-orders-tab" data-tab="scheduled">
+          <span class="tab-title">ENCOMENDAS FUTURAS</span>
+          <span class="tab-sub">(Agendados &amp; PCP: ${scheduledList.length})</span>
+        </button>
+        <button type="button" class="products-tab-btn ${activeTab === 'comodatos' ? 'is-active' : ''}" data-action="switch-orders-tab" data-tab="comodatos">
+          <span class="tab-title">COMODATOS FORA DA LOJA (11)</span>
+          <span class="tab-sub">(Retornos Pendentes: ${openComodatos.length})</span>
+        </button>
+      </nav>`;
+
+    let bodyHtml = '';
+    if (activeTab === 'expedition') {
+      const kdsCards = kdsList.length ? kdsList.map((pv) => {
+        const itemsPickHtml = (pv.items || []).filter((it) => it.typeCode !== '10').map((it, i) => {
+          const pickKey = `${pv.id}_${i}`;
+          const isChecked = Boolean(ordersUiState.checkedPickItems[pickKey]);
+          return `<label class="check-pill" style="padding:9px 12px">
+            <input type="checkbox" data-kds-pick="${escapeHtml(pickKey)}" ${isChecked ? 'checked' : ''}>
+            <span><strong>${it.qty}x ${escapeHtml(it.name)}</strong> — Pegar Lote FEFO: <code>${escapeHtml(it.fefoLot || 'Estoque')}</code></span>
+          </label>`;
+        }).join('');
+
+        return `<article class="pv-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <strong style="font-size:15.5px">PEDIDO <code>${escapeHtml(pv.code)}</code> :: ${escapeHtml(pv.channel.toUpperCase())}</strong>
+              <div class="row-meta">Cliente: <strong>${escapeHtml(pv.customerName || 'Balcão')}</strong> | Horário: ${escapeHtml(pv.createdAt)}</div>
+            </div>
+            <span class="tag orange">[ STATUS: 🟡 SEPARANDO ]</span>
+          </div>
+          <div class="stack" style="gap:7px">
+            <div style="font-size:12px;font-weight:700;color:var(--muted)">ITENS A SEPARAR (LOTE FEFO SUGERIDO):</div>
+            ${itemsPickHtml}
+          </div>
+          <div class="prototype-note" style="margin:0">
+            <span aria-hidden="true">🛍️</span>
+            <span><strong>Embalagem de Despacho (07):</strong> ${escapeHtml(pv.dispatchPackLabel || '1x Sacola Kraft M (07.00.00050)')} — <em>Baixa automática no estoque ao marcar como despachado</em>.</span>
+          </div>
+          <div class="form-actions" style="justify-content:space-between;margin-top:4px">
+            <button type="button" class="btn small secondary" data-action="kds-print-ticket" data-id="${escapeHtml(pv.id)}">[ 🖨️ Imprimir Comanda ]</button>
+            <button type="button" class="btn small" data-action="kds-mark-dispatched" data-id="${escapeHtml(pv.id)}">[ [V] MARCAR COMO ENTREGUE / DESPACHADO ]</button>
+          </div>
+        </article>`;
+      }).join('') : empty('Nenhum pedido aguardando separação na bancada de expedição.');
+
+      bodyHtml = panel(
+        'ABA 1: [ EXPEDIÇÃO & MONTAGEM — TELA DE DESPACHO KDS ]',
+        '(i) Pedidos pagos prontos para separação física por lote FEFO, baixa automática da embalagem de transporte (07) e entrega ao cliente/motoboy.',
+        `<div class="stack" style="gap:12px">${kdsCards}</div>`
+      );
+    } else if (activeTab === 'scheduled') {
+      const schedCards = scheduledList.length ? scheduledList.map((pv) => {
+        const linkedOp = (state.pcpQueue || []).find((o) => o.code === pv.linkedOpCode);
+        const evalOp = linkedOp ? evaluatePcpOrderMaterials(linkedOp) : null;
+        const pcpBadge = evalOp
+          ? (evalOp.semaphore === 'blocked' ? '<span class="tag red">[ PCP: 🔴 INSUMOS EM FALTA ]</span>' : '<span class="tag green">[ PCP: 🟢 INSUMOS PRONTOS ]</span>')
+          : '<span class="tag green">[ PCP: 🟢 CONCLUÍDA / PRONTA ]</span>';
+
+        return `<article class="pv-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <strong style="font-size:15.5px">ENCOMENDA <code>${escapeHtml(pv.code)}</code> :: Entrega ${escapeHtml(pv.deliveryDateTime || friendlyDate(pv.deliveryDateIso))}</strong>
+              <div class="row-meta">Cliente: <strong>${escapeHtml(pv.customerName)}</strong> | Sinal Pago: <strong>${money(pv.paidAmount)}</strong> | Resta Receber: <strong>${money(pv.remainingAmount)}</strong></div>
+            </div>
+            ${pcpBadge}
+          </div>
+          <div style="font-size:13.5px">
+            <div>Pedido: <strong>${(pv.items || []).map((i) => `${i.qty}x ${i.name} (${i.code9})`).join(' + ')}</strong></div>
+            ${pv.linkedOpCode ? `<div style="margin-top:4px">Vínculo PCP: <code>${escapeHtml(pv.linkedOpCode)}</code> gerada automaticamente → Status: <strong>Pronta para Produção</strong></div>` : ''}
+            ${pv.comodato ? `<div style="margin-top:4px">Comodato Vinculado (<code>11</code>): <strong>${pv.comodato.qty}x ${escapeHtml(pv.comodato.name)}</strong> (Devolução prevista: ${friendlyDate(pv.comodato.returnDueDate)})</div>` : ''}
+          </div>
+          <div class="catalog-card-actions" style="gap:8px">
+            <button type="button" class="btn small secondary" data-page="production">[ Ver OP no PCP ]</button>
+            ${Number(pv.remainingAmount || 0) > 0.01 ? `
+              <button type="button" class="btn small" data-action="pv-settle-remaining" data-id="${escapeHtml(pv.id)}">[ Receber Restante (${money(pv.remainingAmount)}) ]</button>
+            ` : ''}
+            ${pv.dispatchStatus === 'scheduled' ? `
+              <button type="button" class="btn small secondary" data-action="kds-send-scheduled-to-sep" data-id="${escapeHtml(pv.id)}">[ Enviar p/ Expedição KDS ]</button>
+            ` : ''}
+            ${pv.comodato && !pv.comodato.returned ? `
+              <button type="button" class="btn small secondary" data-action="pv-return-comodato" data-id="${escapeHtml(pv.id)}">[ Registrar Retorno Comodato ]</button>
+            ` : ''}
+          </div>
+        </article>`;
+      }).join('') : empty('Nenhuma encomenda futura agendada no momento.');
+
+      bodyHtml = panel(
+        'ABA 2: [ ENCOMENDAS AGENDADAS & INTEGRAÇÃO DIRETA COM PCP ]',
+        'Acompanhe o status dos insumos no PCP, receba os 50% restantes na entrega e libere para expedição.',
+        `<div style="margin-bottom:12px"><button type="button" class="btn small" data-action="orders-new-future-in-pos">[ + Lançar Nova Encomenda no PDV ]</button></div>
+         <div class="stack" style="gap:12px">${schedCards}</div>`
+      );
+    } else {
+      const comCards = openComodatos.length ? openComodatos.map((pv) => `
+        <article class="pv-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <strong><code>${escapeHtml(pv.comodato.code9 || '11.00.00001')}</code> - ${pv.comodato.qty}x ${escapeHtml(pv.comodato.name)}</strong>
+              <div class="row-meta">Vinculado ao Pedido <code>${escapeHtml(pv.code)}</code> · Cliente: <strong>${escapeHtml(pv.customerName)}</strong></div>
+            </div>
+            <span class="tag orange">Devolução até: ${friendlyDate(pv.comodato.returnDueDate)}</span>
+          </div>
+          <div class="catalog-card-actions" style="gap:8px">
+            <button type="button" class="btn small secondary" data-action="pv-print-receipt" data-id="${escapeHtml(pv.id)}">[ 📄 Imprimir Termo de Comodato ]</button>
+            <button type="button" class="btn small" data-action="pv-return-comodato" data-id="${escapeHtml(pv.id)}">[ ↩️ Confirmar Devolução Física à Loja ]</button>
+          </div>
+        </article>
+      `).join('') : empty('Todas as bandejas e suportes em comodato (11) já foram devolvidos à loja!');
+
+      bodyHtml = panel(
+        'ABA 3: [ CONTROLE DE ACERVO EM COMODATO FORA DA LOJA (TIPO 11) ]',
+        'Rastreie bandejas, suportes provençais e peças emprestadas em festas e dê baixa no retorno.',
+        `<div class="stack" style="gap:12px">${comCards}</div>`
+      );
+    }
+
+    return `${pageHeading('KITCHEN :: COMERCIAL > EXPEDIÇÃO, ENCOMENDAS & COMODATOS', 'Despacho KDS com Lote FEFO e Baixa de Sacola (07), Encomendas Vinculadas ao PCP e Controle de Comodatos (11)', 'Separe pedidos pagos sem erro de validade, monitore OPs de encomendas futuras e acompanhe o retorno de bandejas emprestadas.')}
+      <div class="products-single-col">
+        ${tabsNavHtml}
+        ${bodyHtml}
+      </div>`;
   }
 
   function renderQuotes() {
@@ -7000,58 +10418,785 @@
     return computeBaseUnitCost(product);
   }
 
+  const pricingUiState = {
+    activeTab: 'channels', // 'channels' | 'breakeven' | 'cmv_audit'
+    selectedProductId: 'finished-brigadeiro-pote-3un',
+    targetMarginPct: 35,
+    taxRatePct: 6,
+    cardFeePct: 3.2,
+    deliveryAppFeePct: 18,
+    dispatchPackCost: 0.95,
+    simulatedPriceOverride: 0
+  };
+
+  const payablesUiState = {
+    activeTab: 'titles', // 'titles' | 'dfc_projected' | 'reconciliation'
+    filterKind: 'all', // 'all' | 'expense' | 'income' | 'open'
+    availableBankBalance: 1120.0
+  };
+
+  const reportsUiState = {
+    activeTab: 'dre', // 'dre' | 'stock_capital' | 'tax_partners'
+    convertReceiptsSim: false
+  };
+
+  function computeChannelMarginBreakdown(product, baseSalePrice, taxPct, cardPct, appPct, packCost) {
+    const cmvRecipe = costPerUnit(product?.id) || computeBaseUnitCost(product) || 0;
+    const price = Math.max(0.01, Number(baseSalePrice) || Number(product?.suggestedPrice) || 12);
+
+    const buildChannel = (name, feePct, includeDispatchPack, appliesTax) => {
+      const pack = includeDispatchPack ? Number(packCost || 0) : 0;
+      const taxAmt = appliesTax ? (price * (Number(taxPct || 0) / 100)) : 0;
+      const feeAmt = price * (Number(feePct || 0) / 100);
+      const totalVarCost = cmvRecipe + pack + taxAmt + feeAmt;
+      const contributionR = price - totalVarCost;
+      const contributionPct = price > 0 ? ((contributionR / price) * 100) : 0;
+      return {
+        name,
+        price,
+        cmvRecipe,
+        pack,
+        taxAmt,
+        feePct,
+        feeAmt,
+        totalVarCost,
+        contributionR,
+        contributionPct
+      };
+    };
+
+    return [
+      buildChannel('Balcão / Pix Direto (D+0)', 0, false, true),
+      buildChannel(`WhatsApp / Cartão Créd. (${cardPct}%)`, cardPct, true, true),
+      buildChannel(`App Delivery / Plataforma (${appPct}%)`, appPct, true, true)
+    ];
+  }
+
+  function computeCatalogWeightedContributionMarginPct() {
+    const prods = menuProducts().filter((p) => p.typeCode !== '10');
+    if (!prods.length) return 48;
+    const taxRate = Number(state.settings?.taxRate || 6) / 100;
+    const avgCardRate = Number(state.settings?.cardRate || 2.5) / 100;
+    let sumPrice = 0;
+    let sumContrib = 0;
+    prods.forEach((p) => {
+      const pr = Number(p.suggestedPrice) || 10;
+      const cmv = costPerUnit(p.id) || computeBaseUnitCost(p) || 0;
+      const varDeductions = cmv + pr * (taxRate + avgCardRate);
+      sumPrice += pr;
+      sumContrib += (pr - varDeductions);
+    });
+    return sumPrice > 0 ? Math.max(10, Math.min(85, (sumContrib / sumPrice) * 100)) : 48;
+  }
+
+  function computeStockImmobilizedCapital() {
+    const groups = {
+      '01': { label: '01 · Matérias-Primas e Insumos Secos/Frios', value: 0, skus: 0 },
+      '02_03': { label: '02/03 · Massas Semi-Acabadas (WIP) e Subprodutos', value: 0, skus: 0 },
+      '04_05': { label: '04/05 · Produtos Acabados Prontos e Revenda', value: 0, skus: 0 },
+      '07': { label: '07 · Embalagens Primárias e Sacolas de Despacho', value: 0, skus: 0 },
+      '08_09': { label: '08/09 · Consumíveis MRO e Utensílios', value: 0, skus: 0 }
+    };
+
+    const topItems = [];
+    let totalStockValue = 0;
+
+    (state.products || []).forEach((p) => {
+      if (p.movesStock === false || p.typeCode === '10' || p.typeCode === '06' || p.typeCode === '11') return;
+      const qty = Math.max(0, Number(p.stock) || 0);
+      const unitC = p.typeCode === '04' ? (costPerUnit(p.id) || computeBaseUnitCost(p)) : computeBaseUnitCost(p);
+      const val = Number((qty * unitC).toFixed(2));
+      if (val <= 0) return;
+
+      totalStockValue += val;
+      const t = String(p.typeCode || '01').padStart(2, '0');
+      const gKey = t === '01' ? '01' : (t === '02' || t === '03') ? '02_03' : (t === '04' || t === '05') ? '04_05' : t === '07' ? '07' : '08_09';
+      groups[gKey].value += val;
+      groups[gKey].skus += 1;
+
+      topItems.push({
+        id: p.id,
+        code9: formatProductCode9(ensureProductCode(p)),
+        name: p.name,
+        stockFormatted: formatComfortStock(qty, p.unit),
+        unitCostFormatted: formatBaseCost6(unitC, p.unit),
+        totalValue: val,
+        controlsFefo: Boolean(p.controlsFefo)
+      });
+    });
+
+    topItems.sort((a, b) => b.totalValue - a.totalValue);
+    return {
+      totalStockValue: Number(totalStockValue.toFixed(2)),
+      groups: Object.values(groups),
+      topItems: topItems.slice(0, 8)
+    };
+  }
+
+  function computeComprehensiveDreMetrics(simulateAllReceiptsAsNf = false) {
+    const shiftSummary = computeShiftSummaryMatrix();
+    const ledgerPaid = (state.ledger || []).filter((l) => l.paid);
+
+    // Base revenue from historical paid ledger (excluding individual PV entries already counted in shiftSummary if needed)
+    const historicalMonthRevenue = ledgerPaid
+      .filter((l) => l.kind === 'income' && l.id === 'demo-rev-shift')
+      .reduce((s, l) => s + Number(l.amount || 0), 0);
+
+    // Split between Fiscal Billed (with NF) vs Operational Receipt (Por Fora)
+    const shiftWithNfGross = shiftSummary.totals.withNf;
+    const shiftReceiptOnlyGross = shiftSummary.totals.receiptOnly;
+    const grossWithNf = Number((historicalMonthRevenue * 0.72 + shiftWithNfGross + (simulateAllReceiptsAsNf ? shiftReceiptOnlyGross : 0)).toFixed(2));
+    const grossReceiptOnly = simulateAllReceiptsAsNf ? 0 : Number((historicalMonthRevenue * 0.28 + shiftReceiptOnlyGross).toFixed(2));
+    const totalGrossRevenue = Number((grossWithNf + grossReceiptOnly).toFixed(2));
+
+    // Pillar 5: Tax Provision strictly over Fiscal Billed Revenue (Simples / DAS)
+    const dasRatePct = Number(state.settings?.taxRate || 6);
+    const taxProvisionDas = Number(((grossWithNf * dasRatePct) / 100).toFixed(2));
+
+    // Pillar 2: Acquirer theoretical fees + Bank Reconciliation extra fees
+    const shiftAcquirerFees = Number((shiftSummary.totals.gross - shiftSummary.totals.net).toFixed(2));
+    const reconciliationExtraFees = (state.bankReconciliations || [])
+      .reduce((acc, rec) => acc + Math.max(0, Number((rec.expectedNet - rec.actualBankCredited).toFixed(2))), 0);
+    const totalAcquirerAndAppFees = Number((historicalMonthRevenue * 0.018 + shiftAcquirerFees + reconciliationExtraFees).toFixed(2));
+
+    const netOperatingRevenue = Number((totalGrossRevenue - taxProvisionDas - totalAcquirerAndAppFees).toFixed(2));
+
+    // True Accrual CMV (Consumption of sold PVs + KDS Dispatch Packaging — NOT raw stock purchases!)
+    const pvCmvConsumed = (state.salesOrders || [])
+      .filter((pv) => !pv.canceled)
+      .reduce((acc, pv) => {
+        const itemsCmv = (pv.items || []).reduce((s, it) => {
+          if (it.typeCode === '10') return s;
+          return s + (costPerUnit(it.productId) || 0) * Number(it.qty || 1);
+        }, 0);
+        const kdsPackCost = pv.dispatchStatus === 'dispatched' ? 0.95 : 0;
+        return acc + itemsCmv + kdsPackCost;
+      }, 0);
+    const totalAccrualCmv = Number((historicalMonthRevenue * 0.34 + pvCmvConsumed).toFixed(2));
+
+    // Losses & Waste (01 to 06)
+    const totalLossesCost = Number(((state.losses || []).reduce((s, l) => s + Number(l.cost || 0), 0)).toFixed(2));
+
+    const grossProfitContribution = Number((netOperatingRevenue - totalAccrualCmv - totalLossesCost).toFixed(2));
+    const contributionMarginPct = totalGrossRevenue > 0 ? ((grossProfitContribution / totalGrossRevenue) * 100) : 0;
+
+    // Operating Expenses & Fixed Pro-Labore (EXCLUDING raw inventory purchases & EXCLUDING partner profit withdrawals!)
+    const fixedAndOpExpenses = ledgerPaid
+      .filter((l) =>
+        l.kind === 'expense' &&
+        l.dreCategory !== 'inventory_purchase' &&
+        l.dreCategory !== 'profit_distribution' &&
+        l.dreCategory !== 'pro_labore' &&
+        !String(l.source || '').startsWith('Perda') &&
+        l.source !== 'Ajuste Inventário' &&
+        l.source !== 'Compra OCR NF' &&
+        l.source !== 'Compra Estoque'
+      )
+      .reduce((s, l) => s + Number(l.amount || 0), 0);
+
+    const proLaboreFixed = ledgerPaid
+      .filter((l) => l.kind === 'expense' && l.dreCategory === 'pro_labore')
+      .reduce((s, l) => s + Number(l.amount || 0), 0);
+
+    const netEconomicProfit = Number((grossProfitContribution - fixedAndOpExpenses - proLaboreFixed).toFixed(2));
+    const netProfitMarginPct = totalGrossRevenue > 0 ? ((netEconomicProfit / totalGrossRevenue) * 100) : 0;
+
+    // Below-the-line: Partner Profit Distribution
+    const profitDistributions = ledgerPaid
+      .filter((l) => l.kind === 'expense' && l.dreCategory === 'profit_distribution')
+      .reduce((s, l) => s + Number(l.amount || 0), 0);
+
+    const retainedCashGeneration = Number((netEconomicProfit - profitDistributions).toFixed(2));
+
+    return {
+      grossWithNf,
+      grossReceiptOnly,
+      totalGrossRevenue,
+      dasRatePct,
+      taxProvisionDas,
+      totalAcquirerAndAppFees,
+      reconciliationExtraFees,
+      netOperatingRevenue,
+      totalAccrualCmv,
+      totalLossesCost,
+      grossProfitContribution,
+      contributionMarginPct,
+      fixedAndOpExpenses,
+      proLaboreFixed,
+      netEconomicProfit,
+      netProfitMarginPct,
+      profitDistributions,
+      retainedCashGeneration
+    };
+  }
+
   function renderPricing() {
-    const rows = finishedProducts().map((product) => `<tr><td><strong>${escapeHtml(product.name)}</strong></td><td>${escapeHtml(formatBaseCost6(costPerUnit(product.id), product.unit))}</td><td>${money(product.suggestedPrice || 0)}</td><td>${escapeHtml(formatComfortStock(product.stock, product.unit))}</td></tr>`);
-    return `${pageHeading('Faturamento e financeiro', 'Precificação inteligente', 'Simule preço a partir do custo, impostos, taxa de cartão e margem desejada.')}
-      <div class="grid section-grid">
-        ${panel('Simulador de markup', 'Fórmula: custo ÷ (1 − impostos − cartão − margem).', `<form id="pricing-form"><div class="form-grid">
-          ${field('Produto acabado', 'pricing-product', `<select name="productId" required>${productOptions('finished')}</select>`)}
-          ${field('Margem desejada (%)', 'margin', '<input name="margin" type="number" min="0" max="80" step="0.1" value="25" required>')}
-          ${field('Taxas fiscais (%)', 'pricing-tax', `<input name="tax" type="number" min="0" max="40" step="0.01" value="${Number(state.settings.taxRate)}" required>`)}
-          ${field('Cartão / gateway (%)', 'pricing-card', `<input name="card" type="number" min="0" max="20" step="0.01" value="${Number(state.settings.cardRate)}" required>`)}
-        </div><div class="form-actions"><button class="btn" type="submit">Calcular preço sugerido</button></div><div id="pricing-result" class="calc-result" hidden><span>Preço sugerido / unidade</span><strong></strong></div></form>`)}
-        ${panel('Custo estimado dos produtos', 'Sem ficha técnica, o custo aparece como zero.', table(['Produto','Custo un.','Preço simulado','Estoque'], rows, 'Cadastre produtos acabados.'))}
+    const activeTab = pricingUiState.activeTab || 'channels';
+    const sellableProds = menuProducts().filter((p) => p.typeCode !== '10');
+    const selectedProd = sellableProds.find((p) => p.id === pricingUiState.selectedProductId) || sellableProds[0];
+
+    const tabsNavHtml = `
+      <nav class="products-tabs-bar" aria-label="Navegação de Precificação, Margem por Canal e Break-even">
+        <button type="button" class="products-tab-btn ${activeTab === 'channels' ? 'is-active' : ''}" data-action="switch-pricing-tab" data-tab="channels">
+          <span class="tab-title">MARGEM REAL POR CANAL</span>
+          <span class="tab-sub">(Balcão vs. Cartão vs. Delivery)</span>
+        </button>
+        <button type="button" class="products-tab-btn ${activeTab === 'breakeven' ? 'is-active' : ''}" data-action="switch-pricing-tab" data-tab="breakeven">
+          <span class="tab-title">PONTO DE EQUILÍBRIO</span>
+          <span class="tab-sub">(Break-even &amp; Custos Fixos)</span>
+        </button>
+        <button type="button" class="products-tab-btn ${activeTab === 'cmv_audit' ? 'is-active' : ''}" data-action="switch-pricing-tab" data-tab="cmv_audit">
+          <span class="tab-title">AUDITORIA DE CMV DO CARDÁPIO</span>
+          <span class="tab-sub">(${sellableProds.length} SKUs de Venda)</span>
+        </button>
+      </nav>`;
+
+    let bodyHtml = '';
+    if (activeTab === 'channels') {
+      const unitCmv = selectedProd ? (costPerUnit(selectedProd.id) || computeBaseUnitCost(selectedProd)) : 2.28;
+      const taxPct = Number(pricingUiState.taxRatePct ?? state.settings?.taxRate ?? 6);
+      const cardPct = Number(pricingUiState.cardFeePct ?? state.settings?.cardRate ?? 3.2);
+      const appPct = Number(pricingUiState.deliveryAppFeePct ?? 18);
+      const packCost = Number(pricingUiState.dispatchPackCost ?? 0.95);
+      const desiredMargin = Number(pricingUiState.targetMarginPct ?? 35);
+
+      const denomBalcao = Math.max(0.05, 1 - (taxPct + cardPct + desiredMargin) / 100);
+      const suggestedCardPrice = (unitCmv + packCost) / denomBalcao;
+      const denomApp = Math.max(0.05, 1 - (taxPct + appPct + desiredMargin) / 100);
+      const suggestedAppPrice = (unitCmv + packCost) / denomApp;
+
+      const currentMenuPrice = pricingUiState.simulatedPriceOverride > 0
+        ? pricingUiState.simulatedPriceOverride
+        : (Number(selectedProd?.suggestedPrice) || Number(suggestedCardPrice.toFixed(2)));
+
+      const channelCards = computeChannelMarginBreakdown(selectedProd, currentMenuPrice, taxPct, cardPct, appPct, packCost);
+
+      const channelCardsHtml = channelCards.map((ch) => {
+        const cls = ch.contributionR < 0 ? 'is-danger' : ch.contributionPct < 20 ? 'is-warning' : '';
+        return `<article class="channel-sim-card ${cls}">
+          <strong style="font-size:14px">${escapeHtml(ch.name)}</strong>
+          <div class="row-meta">Preço Praticado: <strong>${money(ch.price)}</strong></div>
+          <div style="font-size:12px;border-top:1px dashed var(--line);padding-top:6px;display:grid;gap:3px">
+            <div>(-) CMV Ficha Técnica: <strong>${money(ch.cmvRecipe)}</strong></div>
+            <div>(-) Sacola Despacho KDS (07): <strong>${money(ch.pack)}</strong></div>
+            <div>(-) Imposto Fiscal (${taxPct}%): <strong>${money(ch.taxAmt)}</strong></div>
+            <div>(-) Taxa Canal/Adquirente (${ch.feePct}%): <strong>${money(ch.feeAmt)}</strong></div>
+          </div>
+          <div style="margin-top:6px;padding-top:6px;border-top:1.5px solid var(--line);display:flex;justify-content:space-between;align-items:baseline">
+            <span style="font-size:12px;font-weight:700">Margem Contrib.:</span>
+            <strong style="font-size:15px;color:${ch.contributionR < 0 ? 'var(--red,#b91c1c)' : 'var(--green,#15803d)'}">${money(ch.contributionR)} (${ch.contributionPct.toFixed(1)}%)</strong>
+          </div>
+        </article>`;
+      }).join('');
+
+      bodyHtml = panel(
+        'ABA 1: [ SIMULADOR DE PRECIFICAÇÃO & MARGEM DE CONTRIBUIÇÃO POR CANAL ]',
+        'Evite a armadilha do doce com bom CMV na panela que dá prejuízo no Delivery após somar Sacola Kraft (07), taxa de aplicativo e imposto.',
+        `<form id="pricing-form" class="stack" style="gap:16px">
+          <div class="form-grid">
+            ${field('Produto de Venda (04, 05 ou 06) *:', 'pricing-product', `<select id="pricing-product" name="productId" required>${sellableProds.map((p) => `<option value="${escapeHtml(p.id)}"${p.id === selectedProd?.id ? ' selected' : ''}>${escapeHtml(formatProductCode9(ensureProductCode(p)))} - ${escapeHtml(p.name)} (Atual: ${money(p.suggestedPrice || 0)})</option>`).join('')}</select>`, true)}
+            ${field('Margem Líquida Desejada (%):', 'pricing-margin', `<input id="pricing-margin" name="margin" type="number" min="5" max="75" step="0.5" value="${desiredMargin}" required>`)}
+            ${field('Alíquota Imposto NF / DAS (%):', 'pricing-tax', `<input id="pricing-tax" name="tax" type="number" min="0" max="30" step="0.1" value="${taxPct}" required>`)}
+            ${field('Taxa Cartão Loja (%):', 'pricing-card', `<input id="pricing-card" name="card" type="number" min="0" max="20" step="0.1" value="${cardPct}" required>`)}
+            ${field('Taxa App Delivery / iFood (%):', 'pricing-app-fee', `<input id="pricing-app-fee" name="appFee" type="number" min="0" max="35" step="0.5" value="${appPct}">`)}
+            ${field('Custo Embalagem Despacho KDS (R$):', 'pricing-pack-cost', `<input id="pricing-pack-cost" name="packCost" type="number" min="0" max="20" step="0.05" value="${packCost.toFixed(2)}">`)}
+          </div>
+
+          <div class="alert-banner-green" id="pricing-result">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+              <div>
+                <div>Preço Sugerido Loja / WhatsApp (p/ ${desiredMargin}% livre): <strong>${money(suggestedCardPrice)}</strong></div>
+                <div style="font-size:12.5px">Preço Sugerido App Delivery (compensando taxa de ${appPct}% + Sacola): <strong>${money(suggestedAppPrice)}</strong></div>
+              </div>
+              <button class="btn small" type="submit">[ Salvar Preço Sugerido (${money(suggestedCardPrice)}) no Cardápio PDV ]</button>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="subpanel-title" style="margin-bottom:6px">RAIO-X DE MARGEM REAL DO PREÇO ATUAL (${money(currentMenuPrice)}) EM CADA CANAL:</h3>
+            <div class="channel-sim-grid">
+              ${channelCardsHtml}
+            </div>
+          </div>
+        </form>`
+      );
+    } else if (activeTab === 'breakeven') {
+      const fixedList = Array.isArray(state.fixedCosts) ? state.fixedCosts : [];
+      const totalFixedMonthly = fixedList.reduce((s, f) => s + Number(f.monthlyAmount || 0), 0);
+      const weightedMcPct = computeCatalogWeightedContributionMarginPct();
+      const breakEvenRevenueMonthly = weightedMcPct > 0 ? (totalFixedMonthly / (weightedMcPct / 100)) : 0;
+      const breakEvenDaily = breakEvenRevenueMonthly / 26; // 26 operating days
+      const avgTicketUnit = 12.0;
+      const unitsPerMonth = Math.ceil(breakEvenRevenueMonthly / avgTicketUnit);
+      const unitsPerDay = Math.ceil(unitsPerMonth / 26);
+
+      const dre = computeComprehensiveDreMetrics(false);
+      const progressPct = breakEvenRevenueMonthly > 0
+        ? Math.min(100, Math.max(0, (dre.totalGrossRevenue / breakEvenRevenueMonthly) * 100))
+        : 100;
+
+      const fixedRows = fixedList.map((fc) => `<tr>
+        <td><strong>${escapeHtml(fc.name)}</strong></td>
+        <td><strong>${money(fc.monthlyAmount)}</strong></td>
+        <td><button type="button" class="btn small danger" data-action="pricing-remove-fixed-cost" data-id="${escapeHtml(fc.id)}">×</button></td>
+      </tr>`);
+
+      bodyHtml = panel(
+        'ABA 2: [ PONTO DE EQUILÍBRIO (BREAK-EVEN) & CUSTOS FIXOS MENSAIS ]',
+        'Descubra exatamente quanto a cozinha precisa faturar (e quantos potes vender por dia) para cobrir 100% dos custos fixos e pró-labore antes de gerar lucro livre.',
+        `<div class="stack" style="gap:16px">
+          <div class="grid metrics">
+            ${metric('Custos Fixos Mensais', money(totalFixedMonthly), 'Aluguel + Luz/Gás + Equipe + Pró-Labore')}
+            ${metric('Margem Contrib. Média', `${weightedMcPct.toFixed(1)}%`, 'Após CMV, impostos e maquininha')}
+            ${metric('Faturamento Break-even', money(breakEvenRevenueMonthly), `Meta diária (26d): ${money(breakEvenDaily)}/dia`)}
+            ${metric('Volume de Equilíbrio', `${unitsPerDay} un/dia`, `~${unitsPerMonth} potes/mês (Ticket base R$ 12)`)}
+          </div>
+
+          <div class="subpanel" style="margin:0">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px">
+              <strong> Termômetro do Mês Atual vs. Ponto de Equilíbrio:</strong>
+              <span>Faturado: <strong>${money(dre.totalGrossRevenue)}</strong> de <strong>${money(breakEvenRevenueMonthly)}</strong> (${progressPct.toFixed(1)}%)</span>
+            </div>
+            <div class="breakeven-meter">
+              <div class="breakeven-meter-fill" style="width:${progressPct}%"></div>
+            </div>
+            <div class="row-meta" style="margin-top:6px">
+              ${dre.totalGrossRevenue >= breakEvenRevenueMonthly
+                ? `🟢 Ponto de equilíbrio superado em ${money(dre.totalGrossRevenue - breakEvenRevenueMonthly)}! A cozinha já opera na zona de geração de lucro líquido.`
+                : `🟡 Faltam ${money(breakEvenRevenueMonthly - dre.totalGrossRevenue)} em vendas para quitar todos os custos fixos deste mês.`}
+            </div>
+          </div>
+
+          <div class="grid section-grid">
+            <div>
+              <h3 class="subpanel-title" style="margin-bottom:8px">ESTRUTURA DE CUSTOS FIXOS MENSAIS:</h3>
+              ${table(['Conta de Custo Fixo / Pró-Labore', 'Valor Mensal', ''], fixedRows, 'Nenhum custo fixo cadastrado.')}
+            </div>
+            <div class="subpanel" style="margin:0">
+              <h3 class="subpanel-title">[ + Adicionar Custo Fixo Mensal ]</h3>
+              <form id="fixed-cost-add-form" class="stack" style="gap:10px;margin-top:8px">
+                ${field('Descrição do Custo Fixo *:', 'fc-name', '<input id="fc-name" name="name" required placeholder="Ex: Seguro Loja / Manutenção Frio">')}
+                ${field('Valor Mensal (R$) *:', 'fc-amount', '<input id="fc-amount" name="monthlyAmount" type="number" min="1" step="1" value="250" required>')}
+                <button type="submit" class="btn small">[ Incluir no Cálculo de Break-even ]</button>
+              </form>
+            </div>
+          </div>
+        </div>`
+      );
+    } else {
+      const auditRows = sellableProds.map((p) => {
+        const cmv = costPerUnit(p.id) || computeBaseUnitCost(p) || 0;
+        const price = Number(p.suggestedPrice || 0);
+        const grossMarginPct = price > 0 ? (((price - cmv) / price) * 100) : 0;
+        return `<tr>
+          <td><strong><code>${escapeHtml(formatProductCode9(ensureProductCode(p)))}</code> - ${escapeHtml(p.name)}</strong></td>
+          <td>${money(cmv)}</td>
+          <td><strong>${money(price)}</strong></td>
+          <td><span class="tag ${grossMarginPct < 45 ? 'orange' : 'green'}">${grossMarginPct.toFixed(1)}% (${money(price - cmv)}/un)</span></td>
+          <td>${escapeHtml(formatComfortStock(p.stock, p.unit))}</td>
+        </tr>`;
+      });
+
+      bodyHtml = panel(
+        'ABA 3: [ AUDITORIA DE CMV & RENTABILIDADE DO CARDÁPIO ]',
+        'Cruzamento direto entre o Custo Médio Ponderado atual dos insumos comprados e o preço praticado no PDV.',
+        table(['SKU Cardápio', 'CMV Atual (Ficha/UEP)', 'Preço PDV', 'Margem Bruta s/ Insumo', 'Saldo Pronto'], auditRows, 'Cadastre produtos acabados.')
+      );
+    }
+
+    return `${pageHeading('KITCHEN :: FINANCEIRO > PRECIFICAÇÃO, CANAIS & BREAK-EVEN', 'Margem de Contribuição por Canal (Balcão vs. Cartão vs. App Delivery) e Ponto de Equilíbrio Operacional', 'Garanta que nenhum canal corroa o lucro da Ficha Técnica e acompanhe a meta diária para cobrir os custos fixos.')}
+      <div class="products-single-col">
+        ${tabsNavHtml}
+        ${bodyHtml}
       </div>`;
   }
 
   function renderPayables() {
-    const rows = state.ledger.slice().reverse().map((item) => {
-      const rebateAlertBadge = item.rebatePendingAmount > 0
-        ? `<br><span class="tag red">⚠️ Cobrar Abatimento / NF Devolução / Cashback: ${money(item.rebatePendingAmount)}</span>`
-        : item.rebateAppliedAmount > 0
-          ? `<br><span class="tag green">✔ Líquido pós-glosa (-${money(item.rebateAppliedAmount)} recusado na doca)</span>`
+    const activeTab = payablesUiState.activeTab || 'titles';
+    const divergReconciliations = (state.bankReconciliations || []).filter((r) => r.status === 'divergent').length;
+
+    const tabsNavHtml = `
+      <nav class="products-tabs-bar" aria-label="Navegação de Contas, Fluxo Projetado DFC e Conciliação">
+        <button type="button" class="products-tab-btn ${activeTab === 'titles' ? 'is-active' : ''}" data-action="switch-payables-tab" data-tab="titles">
+          <span class="tab-title">TÍTULOS A PAGAR &amp; RECEBER</span>
+          <span class="tab-sub">(Fornecedores, Glosas &amp; Sócios)</span>
+        </button>
+        <button type="button" class="products-tab-btn ${activeTab === 'dfc_projected' ? 'is-active' : ''}" data-action="switch-payables-tab" data-tab="dfc_projected">
+          <span class="tab-title">FLUXO PROJETADO (DFC)</span>
+          <span class="tab-sub">(Descasamento Boletos × D+30)</span>
+        </button>
+        <button type="button" class="products-tab-btn ${activeTab === 'reconciliation' ? 'is-active' : ''}" data-action="switch-payables-tab" data-tab="reconciliation">
+          <span class="tab-title">CONCILIAÇÃO BANCÁRIA &amp; CARTÕES</span>
+          <span class="tab-sub">(${divergReconciliations ? `⚠️ ${divergReconciliations} Divergência(s)` : '🟢 100% Conciliado'})</span>
+        </button>
+      </nav>`;
+
+    let bodyHtml = '';
+    if (activeTab === 'titles') {
+      const fKind = payablesUiState.filterKind || 'all';
+      const filteredLedger = (state.ledger || []).slice().reverse().filter((item) => {
+        if (fKind === 'expense' && item.kind !== 'expense') return false;
+        if (fKind === 'income' && item.kind !== 'income') return false;
+        if (fKind === 'open' && item.paid) return false;
+        return true;
+      });
+
+      const catLabels = {
+        inventory_purchase: 'Compra Estoque (Ativo → CMV no consumo)',
+        fixed_expense: 'Despesa / Custo Fixo (DRE)',
+        pro_labore: 'Pró-Labore Fixo (Custo DRE)',
+        profit_distribution: 'Retirada de Lucro Sócio (Pós-DRE)',
+        revenue: 'Receita de Vendas / PV'
+      };
+
+      const rows = filteredLedger.map((item) => {
+        const rebateAlertBadge = item.rebatePendingAmount > 0
+          ? `<br><span class="tag red">⚠️ Cobrar Abatimento / NF Devolução / Cashback: ${money(item.rebatePendingAmount)}</span>`
+          : item.rebateAppliedAmount > 0
+            ? `<br><span class="tag green">✔ Líquido pós-glosa (-${money(item.rebateAppliedAmount)} recusado na doca)</span>`
+            : '';
+        const catTag = item.dreCategory && catLabels[item.dreCategory]
+          ? `<br><span class="row-meta">Classificação: <strong>${escapeHtml(catLabels[item.dreCategory])}</strong></span>`
           : '';
-      return `<tr><td>${friendlyDate(item.dueDate)}</td><td><span class="tag ${item.kind === 'income' ? 'green' : 'orange'}">${item.kind === 'income' ? 'A receber' : 'A pagar'}</span></td><td><strong>${escapeHtml(item.description)}</strong>${rebateAlertBadge}</td><td><strong>${money(item.amount)}</strong></td><td>${item.paid ? '<span class="tag green">Pago/recebido</span>' : '<span class="tag orange">Em aberto</span>'}</td><td>${item.source === 'Venda' ? 'Venda' : `<button class="btn small secondary" data-action="toggle-ledger" data-id="${escapeHtml(item.id)}">${item.paid ? 'Reabrir' : 'Liquidar'}</button>`}</td></tr>`;
-    });
-    return `${pageHeading('Faturamento e financeiro', 'Contas a pagar e receber', 'Organize compromissos e previsão de recebimento.')}
-      <div class="grid section-grid">
-        ${panel('Novo lançamento', 'Lançamentos são locais e não geram boleto ou cobrança.', `<form id="ledger-form"><div class="form-grid">
-          ${field('Tipo', 'ledger-kind', `<select name="kind">${selectOptions([['expense','Conta a pagar'],['income','Conta a receber']],'expense')}</select>`)}
-          ${field('Descrição', 'ledger-description', '<input name="description" required maxlength="80" placeholder="Ex.: Fornecedor ou conta de energia">')}
-          ${field('Valor (R$)', 'ledger-amount', '<input name="amount" type="number" min="0.01" step="0.01" required>')}
-          ${field('Vencimento / previsão', 'ledger-date', `<input name="dueDate" type="date" value="${isoToday()}" required>`)}
-          ${field('Prazo cartão (D+ dias)', 'ledger-settlement', `<input name="settlement" type="number" min="0" max="90" value="${Number(state.settings.cardSettlementDays)}">`)}
-        </div><div class="form-actions"><button class="btn" type="submit">Adicionar lançamento</button></div></form>`)}
-        ${panel('Lançamentos', 'Marque pagamentos e recebimentos para atualizar o fluxo.', table(['Data','Tipo','Descrição','Valor','Situação','Ação'], rows, 'Nenhum lançamento registrado.'))}
+        return `<tr>
+          <td>${friendlyDate(item.dueDate)}${item.settlementDate && item.settlementDate !== item.dueDate ? `<br><span class="row-meta">Liq: ${friendlyDate(item.settlementDate)}</span>` : ''}</td>
+          <td><span class="tag ${item.kind === 'income' ? 'green' : 'orange'}">${item.kind === 'income' ? 'A receber' : 'A pagar'}</span></td>
+          <td><strong>${escapeHtml(item.description)}</strong>${catTag}${rebateAlertBadge}</td>
+          <td><strong>${money(item.amount)}</strong></td>
+          <td>${item.paid ? '<span class="tag green">Liquidado</span>' : '<span class="tag orange">Em aberto</span>'}</td>
+          <td><button class="btn small secondary" data-action="toggle-ledger" data-id="${escapeHtml(item.id)}">${item.paid ? 'Reabrir' : 'Liquidar'}</button></td>
+        </tr>`;
+      });
+
+      bodyHtml = `<div class="stack" style="gap:16px">
+        ${panel(
+          'NOVO TÍTULO FINANCEIRO (COM SEPARAÇÃO CONTÁBIL P/ DRE E CAIXA)',
+          'Separe compras de estoque, despesas fixas, Pró-Labore (salário na cozinha) e Retirada de Lucros dos sócios.',
+          `<form id="ledger-form">
+            <div class="form-grid">
+              ${field('Natureza *:', 'ledger-kind', `<select id="ledger-kind" name="kind">${selectOptions([['expense', 'Conta a Pagar (Saída)'], ['income', 'Conta a Receber (Entrada)']], 'expense')}</select>`)}
+              ${field('Classificação no DRE *:', 'ledger-dre-cat', `<select id="ledger-dre-cat" name="dreCategory">${selectOptions([
+                ['fixed_expense', 'Despesa Operacional / Fixa (Entra no DRE)'],
+                ['inventory_purchase', 'Compra de Insumos / Estoque (Ativo — Vai ao DRE via CMV)'],
+                ['pro_labore', 'Pró-Labore Fixo dos Sócios (Salário Operacional no DRE)'],
+                ['profit_distribution', 'Distribuição de Lucro aos Sócios (Não distorce o DRE operacional)'],
+                ['revenue', 'Recebível Comercial / Cartão / Encomenda']
+              ], 'fixed_expense')}</select>`)}
+              ${field('Descrição *:', 'ledger-description', '<input id="ledger-description" name="description" required maxlength="90" placeholder="Ex.: Boleto Fornecedor / Conta de Gás / Pró-Labore">')}
+              ${field('Valor (R$) *:', 'ledger-amount', '<input id="ledger-amount" name="amount" type="number" min="0.01" step="0.01" required>')}
+              ${field('Data Vencimento / Liquidação *:', 'ledger-date', `<input id="ledger-date" name="dueDate" type="date" value="${isoToday()}" required>`)}
+              ${field('Prazo Maquininha (D+ dias):', 'ledger-settlement', `<input id="ledger-settlement" name="settlement" type="number" min="0" max="90" value="0">`)}
+            </div>
+            <div class="form-actions"><button class="btn" type="submit">[ + Registrar Título ]</button></div>
+          </form>`
+        )}
+        ${panel(
+          'CARTEIRA DE CONTAS A PAGAR E RECEBER',
+          'Liquide títulos e acompanhe glosas pendentes de fornecedores.',
+          `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+            ${[['all', 'Todos'], ['open', 'Em Aberto'], ['expense', 'Contas a Pagar'], ['income', 'Contas a Receber']].map(([k, lbl]) => `<button type="button" class="btn small ${fKind === k ? '' : 'secondary'}" data-action="payables-filter-kind" data-kind="${k}">${lbl}</button>`).join('')}
+          </div>
+          ${table(['Vencimento', 'Tipo', 'Descrição / Classificação DRE', 'Valor', 'Status', 'Ação'], rows, 'Nenhum lançamento registrado.')}`
+        )}
+      </div>`;
+    } else if (activeTab === 'dfc_projected') {
+      // Pillar 1: Projected Cash Flow (DFC) crossing open payables vs D+1/D+30 settlements
+      const openItems = (state.ledger || []).filter((l) => !l.paid);
+      const startBalance = Number(payablesUiState.availableBankBalance || 1120) + computeShiftSummaryMatrix().expectedCashInDrawer;
+
+      const windows = [
+        { label: '1) Hoje a +7 Dias (Curto Prazo Crítico)', minD: -365, maxD: 7 },
+        { label: '2) +8 a +15 Dias', minD: 8, maxD: 15 },
+        { label: '3) +16 a +30 Dias (Liquidação Crédito D+30)', minD: 16, maxD: 90 }
+      ];
+
+      let runningBalance = startBalance;
+      let hasCashCrunch = false;
+      const dfcRows = windows.map((w) => {
+        let inflows = 0;
+        let outflows = 0;
+        openItems.forEach((it) => {
+          const targetIso = it.settlementDate || it.dueDate || isoToday();
+          const diffDays = Math.round((new Date(`${targetIso}T12:00:00`) - new Date(`${isoToday()}T12:00:00`)) / 86400000);
+          if (diffDays >= w.minD && diffDays <= w.maxD) {
+            if (it.kind === 'income') inflows += Number(it.amount || 0);
+            else outflows += Number(it.amount || 0);
+          }
+        });
+        const netWindow = inflows - outflows;
+        runningBalance = Number((runningBalance + netWindow).toFixed(2));
+        if (runningBalance < 0) hasCashCrunch = true;
+        return `<tr>
+          <td><strong>${escapeHtml(w.label)}</strong></td>
+          <td style="color:var(--green,#15803d)">+ ${money(inflows)}</td>
+          <td style="color:var(--red,#b91c1c)">- ${money(outflows)}</td>
+          <td><strong>${netWindow >= 0 ? '+ ' : '- '}${money(Math.abs(netWindow))}</strong></td>
+          <td style="font-weight:700;color:${runningBalance < 0 ? 'var(--red,#b91c1c)' : 'var(--ink)'}">${money(runningBalance)} ${runningBalance < 0 ? '⚠️ Furo de Giro' : ''}</td>
+        </tr>`;
+      });
+
+      bodyHtml = panel(
+        'ABA 2: [ FLUXO DE CAIXA PROJETADO (DFC) — PREVENÇÃO DE DESCASAMENTO DE CAIXA ]',
+        '(i) O DRE pode dar lucro no mês, mas a conta ficar negativa na próxima semana se o boleto do fornecedor vencer em 5 dias e o cartão de crédito só cair em D+30.',
+        `<div class="stack" style="gap:16px">
+          <div class="form-grid">
+            ${field('Saldo Atual Disponível em Conta Bancária (R$):', 'dfc-bank-balance', `<input id="dfc-bank-balance" type="number" min="0" step="10" value="${Number(payablesUiState.availableBankBalance || 1120).toFixed(2)}">`)}
+            ${field('Saldo Consolidado Inicial (Banco + Gaveta Turno):', 'dfc-total-start', `<div class="tag green" style="padding:10px 12px;font-size:13.5px"><strong>${money(startBalance)}</strong> disponíveis hoje</div>`)}
+          </div>
+
+          ${hasCashCrunch ? `
+            <div class="alert-banner-amber">
+              <strong>⚠️ ALERTA DE DESCASAMENTO DE CAPITAL DE GIRO DETECTADO NOS PRÓXIMOS 7 DIAS:</strong> Você possui boletos de fornecedores vencendo antes da liquidação dos recebíveis de cartão (<code>D+30</code>). Evite antecipação automática cara na maquininha ou renegocie o vencimento da compra!
+            </div>` : `
+            <div class="alert-banner-green">
+              <strong>🟢 LIQUIDEZ SAUDÁVEL NOS PRÓXIMOS 30 DIAS:</strong> O saldo inicial + recebimentos líquidos cobrem todos os vencimentos projetados sem necessidade de antecipar recebíveis.
+            </div>`}
+
+          ${table(['Janela Temporal', 'Entradas Liquidadas (Pix / Sinais / D+1 / D+30)', 'Saídas Previstas (Boletos / Fixos)', 'Geração na Janela', 'Saldo Projetado Acumulado'], dfcRows, 'Sem projeções.')}
+        </div>`
+      );
+    } else {
+      // Pillar 2: Bank & Card Acquirer / Delivery Platform Reconciliation
+      const recs = Array.isArray(state.bankReconciliations) ? state.bankReconciliations : [];
+      const recRows = recs.map((r) => {
+        const diff = Number((Number(r.actualBankCredited || 0) - Number(r.expectedNet || 0)).toFixed(2));
+        const isDiv = Math.abs(diff) > 0.01 && r.status === 'divergent';
+        return `<tr>
+          <td><strong>${escapeHtml(r.channelLabel)}</strong><br><span class="row-meta">Período: ${escapeHtml(r.periodLabel)} · ${escapeHtml(r.divergenceNote)}</span></td>
+          <td>${money(r.grossSales)}<br><span class="row-meta">Taxa config.: ${r.expectedFeeRate}%</span></td>
+          <td><strong>${money(r.expectedNet)}</strong></td>
+          <td><strong>${money(r.actualBankCredited)}</strong></td>
+          <td style="font-weight:700;color:${diff < -0.01 ? 'var(--red,#b91c1c)' : 'var(--green,#15803d)'}">${Math.abs(diff) < 0.01 ? 'R$ 0,00 (100%)' : `${diff < 0 ? '- ' : '+ '}${money(Math.abs(diff))}`}</td>
+          <td>${isDiv
+            ? `<button type="button" class="btn small" data-action="reconcile-bank-batch" data-id="${escapeHtml(r.id)}">[ Conciliar &amp; Lançar Taxa/Glosa no DRE ]</button>`
+            : '<span class="tag green">[ 🟢 Conciliado ]</span>'}</td>
+        </tr>`;
+      });
+
+      bodyHtml = panel(
+        'ABA 3: [ CONCILIAÇÃO BANCÁRIA, MAQUININHAS E PLATAFORMAS DE DELIVERY ]',
+        '(i) Compare o Líquido Esperado pelo PDV contra o valor que realmente caiu no extrato bancário (capturando antecipações automáticas, aluguel de POS ou chargebacks).',
+        table(['Adquirente / Canal / Observação', 'Bruto Vendido', 'Líquido Esperado (PDV)', 'Creditado no Extrato', 'Diferença Real', 'Ação de Auditoria'], recRows, 'Nenhum lote para conciliar.')
+      );
+    }
+
+    return `${pageHeading('KITCHEN :: FINANCEIRO > CONTAS, DFC PROJETADO & CONCILIAÇÃO', 'Gestão de Títulos, Previsão de Capital de Giro (Boletos vs. D+30) e Auditoria de Extrato/Maquininhas', 'Antecipe furos de caixa por descasamento de datas e impeça que taxas ocultas de operadoras distorçam seu saldo bancário.')}
+      <div class="products-single-col">
+        ${tabsNavHtml}
+        ${bodyHtml}
       </div>`;
   }
 
   function renderReports() {
-    const paid = state.ledger.filter((item) => item.paid);
-    const income = paid.filter((item) => item.kind === 'income').reduce((sum, item) => sum + Number(item.amount), 0);
-    const expense = paid.filter((item) => item.kind === 'expense').reduce((sum, item) => sum + Number(item.amount), 0);
-    const pending = state.ledger.filter((item) => !item.paid).reduce((sum, item) => sum + (item.kind === 'income' ? 1 : -1) * Number(item.amount), 0);
-    const lossCost = state.losses.reduce((sum, loss) => sum + Number(loss.cost), 0);
-    const rows = [
-      `<tr><td>Entradas recebidas</td><td>${money(income)}</td></tr>`,
-      `<tr><td>Saídas pagas</td><td>${money(expense)}</td></tr>`,
-      `<tr><td>Perdas registradas</td><td>${money(lossCost)}</td></tr>`,
-      `<tr><td><strong>Resultado demonstrativo</strong></td><td><strong>${money(income - expense - lossCost)}</strong></td></tr>`,
-      `<tr><td>Saldo previsto em aberto</td><td>${money(pending)}</td></tr>`
-    ];
-    return `${pageHeading('Faturamento e financeiro', 'Fluxo de caixa e DRE', 'Resumo simples dos lançamentos marcados como pagos/recebidos.')}
-      <div class="grid metrics">${metric('Entradas realizadas', money(income), 'Valores demonstrativos')}${metric('Saídas realizadas', money(expense), 'Contas liquidadas')}${metric('Perdas e quebras', money(lossCost), 'Custo estimado')}${metric('Resultado do período', money(income - expense - lossCost), 'Não é DRE contábil')}</div>
-      ${panel('Resumo gerencial', 'Não substitui escrituração contábil nem extrato bancário.', table(['Indicador','Valor'], rows, 'Sem movimentos.'))}`;
+    const activeTab = reportsUiState.activeTab || 'dre';
+    const dre = computeComprehensiveDreMetrics(reportsUiState.convertReceiptsSim);
+    const stockCap = computeStockImmobilizedCapital();
+
+    const tabsNavHtml = `
+      <nav class="products-tabs-bar" aria-label="Navegação de DRE Competência, Capital em Estoque e Provisão Tributária">
+        <button type="button" class="products-tab-btn ${activeTab === 'dre' ? 'is-active' : ''}" data-action="switch-reports-tab" data-tab="dre">
+          <span class="tab-title">DRE POR COMPETÊNCIA</span>
+          <span class="tab-sub">(Lucro Real: ${money(dre.netEconomicProfit)})</span>
+        </button>
+        <button type="button" class="products-tab-btn ${activeTab === 'stock_capital' ? 'is-active' : ''}" data-action="switch-reports-tab" data-tab="stock_capital">
+          <span class="tab-title">CAPITAL EM ESTOQUE &amp; GIRO</span>
+          <span class="tab-sub">(Imobilizado: ${money(stockCap.totalStockValue)})</span>
+        </button>
+        <button type="button" class="products-tab-btn ${activeTab === 'tax_partners' ? 'is-active' : ''}" data-action="switch-reports-tab" data-tab="tax_partners">
+          <span class="tab-title">RESERVA FISCAL &amp; SÓCIOS</span>
+          <span class="tab-sub">(DAS: ${money(dre.taxProvisionDas)} · Pró-Labore × Lucro)</span>
+        </button>
+      </nav>`;
+
+    let bodyHtml = '';
+    if (activeTab === 'dre') {
+      const lossBreakdownRows = STANDARDIZED_LOSS_REASONS.map((r) => {
+        const itemsInCat = (state.losses || []).filter((l) => getLossReasonMeta(l.reasonCode || l.reason).code === r.code);
+        const sumCat = itemsInCat.reduce((acc, l) => acc + Number(l.cost || 0), 0);
+        const pct = dre.totalLossesCost > 0 ? ((sumCat / dre.totalLossesCost) * 100) : 0;
+        return `<tr>
+          <td><strong>${escapeHtml(r.dreGroup)}</strong></td>
+          <td>${itemsInCat.length} evento(s)</td>
+          <td><strong>${money(sumCat)}</strong></td>
+          <td>${pct.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%</td>
+        </tr>`;
+      });
+
+      const dreTableHtml = `
+        <div class="table-wrap">
+          <table class="dre-table">
+            <thead>
+              <tr><th>Estrutura do DRE Gerencial (Regime de Competência)</th><th>Valor (R$)</th><th>% s/ Bruto</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. (+) RECEITA OPERACIONAL BRUTA TOTAL (PVs)</strong><br><span class="row-meta">Vendas Faturadas c/ NF: ${money(dre.grossWithNf)} | Vendas Recibo (Por Fora): ${money(dre.grossReceiptOnly)}</span></td>
+                <td><strong>${money(dre.totalGrossRevenue)}</strong></td>
+                <td>100,0%</td>
+              </tr>
+              <tr>
+                <td>(-) Provisão de Impostos s/ Faturamento Fiscal (${dre.dasRatePct}% Simples/DAS estritamente s/ vendas c/ NF)</td>
+                <td style="color:var(--amber,#b45309)">- ${money(dre.taxProvisionDas)}</td>
+                <td>${((dre.taxProvisionDas / Math.max(1, dre.totalGrossRevenue)) * 100).toFixed(1)}%</td>
+              </tr>
+              <tr>
+                <td>(-) Taxas de Adquirentes, Maquininhas, Apps e Ajustes de Conciliação</td>
+                <td style="color:var(--amber,#b45309)">- ${money(dre.totalAcquirerAndAppFees)}</td>
+                <td>${((dre.totalAcquirerAndAppFees / Math.max(1, dre.totalGrossRevenue)) * 100).toFixed(1)}%</td>
+              </tr>
+              <tr class="dre-subtotal">
+                <td>(=) RECEITA OPERACIONAL LÍQUIDA</td>
+                <td>${money(dre.netOperatingRevenue)}</td>
+                <td>${((dre.netOperatingRevenue / Math.max(1, dre.totalGrossRevenue)) * 100).toFixed(1)}%</td>
+              </tr>
+              <tr>
+                <td>(-) CMV Real Consumido (Insumos das Fichas Técnicas + Revenda 05 + Sacolas KDS 07)</td>
+                <td style="color:var(--red,#b91c1c)">- ${money(dre.totalAccrualCmv)}</td>
+                <td>${((dre.totalAccrualCmv / Math.max(1, dre.totalGrossRevenue)) * 100).toFixed(1)}%</td>
+              </tr>
+              <tr>
+                <td>(-) Perdas, Quebras, Furos de Inventário Cego e Amostras (Categorias 01 a 06)</td>
+                <td style="color:var(--red,#b91c1c)">- ${money(dre.totalLossesCost)}</td>
+                <td>${((dre.totalLossesCost / Math.max(1, dre.totalGrossRevenue)) * 100).toFixed(1)}%</td>
+              </tr>
+              <tr class="dre-subtotal">
+                <td>(=) LUCRO BRUTO / MARGEM DE CONTRIBUIÇÃO OPERACIONAL</td>
+                <td>${money(dre.grossProfitContribution)}</td>
+                <td>${dre.contributionMarginPct.toFixed(1)}%</td>
+              </tr>
+              <tr>
+                <td>(-) Despesas Operacionais Fixas (Aluguel, Energia, Gás, MRO 08)</td>
+                <td>- ${money(dre.fixedAndOpExpenses)}</td>
+                <td>${((dre.fixedAndOpExpenses / Math.max(1, dre.totalGrossRevenue)) * 100).toFixed(1)}%</td>
+              </tr>
+              <tr>
+                <td>(-) Pró-Labore Fixo (Remuneração pelo Trabalho Operacional na Cozinha)</td>
+                <td>- ${money(dre.proLaboreFixed)}</td>
+                <td>${((dre.proLaboreFixed / Math.max(1, dre.totalGrossRevenue)) * 100).toFixed(1)}%</td>
+              </tr>
+              <tr class="dre-net-profit">
+                <td>(=) RESULTADO ECONÔMICO LÍQUIDO DO EXERCÍCIO (LUCRO / PREJUÍZO REAL)</td>
+                <td style="color:${dre.netEconomicProfit >= 0 ? 'var(--green,#15803d)' : 'var(--red,#b91c1c)'}">${money(dre.netEconomicProfit)}</td>
+                <td>${dre.netProfitMarginPct.toFixed(1)}%</td>
+              </tr>
+              <tr>
+                <td><em>(-) Destinação Abaixo da Linha: Distribuição / Retirada de Lucros aos Sócios</em></td>
+                <td>- ${money(dre.profitDistributions)}</td>
+                <td>—</td>
+              </tr>
+              <tr class="dre-subtotal">
+                <td>(=) GERAÇÃO ECONÔMICA RETIDA NA EMPRESA (RESERVA DE EXPANSÃO / GIRO)</td>
+                <td>${money(dre.retainedCashGeneration)}</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>`;
+
+      bodyHtml = `<div class="stack" style="gap:16px">
+        <div class="grid metrics">
+          ${metric('Receita Bruta Total', money(dre.totalGrossRevenue), `NF: ${money(dre.grossWithNf)} | Recibo: ${money(dre.grossReceiptOnly)}`)}
+          ${metric('CMV + Perdas Reais', money(dre.totalAccrualCmv + dre.totalLossesCost), `Perdas: ${money(dre.totalLossesCost)}`)}
+          ${metric('Margem Contribuição', `${dre.contributionMarginPct.toFixed(1)}%`, money(dre.grossProfitContribution))}
+          ${metric('Lucro Líquido (DRE)', money(dre.netEconomicProfit), `Margem líquida: ${dre.netProfitMarginPct.toFixed(1)}%`)}
+        </div>
+        ${panel('DEMONSTRATIVO DE RESULTADO DO EXERCÍCIO (DRE POR COMPETÊNCIA)', 'Compras estocadas na prateleira ficam no Ativo e só entram no CMV quando vendidas; retiradas de lucro de sócios ficam abaixo do Lucro Líquido.', dreTableHtml)}
+        ${panel('Auditoria de Perdas no DRE por Categoria (01 a 06)', 'Permite identificar exatamente onde a margem está vazando (validade FEFO vs. queima na panela vs. degustação).', table(['Categoria Padronizada de Perda / Consumo Não-Faturado', 'Ocorrências', 'Impacto no DRE', '% das Perdas'], lossBreakdownRows, 'Nenhuma perda classificada.'))}
+      </div>`;
+    } else if (activeTab === 'stock_capital') {
+      // Pillar 3: Capital Immobilized in Stock & Turnover / Loss Ratio
+      const lossOverStockPct = stockCap.totalStockValue > 0 ? ((dre.totalLossesCost / stockCap.totalStockValue) * 100) : 0;
+      const monthlyCmv = Math.max(1, dre.totalAccrualCmv);
+      const stockCoverageDays = Math.round((stockCap.totalStockValue / monthlyCmv) * 30);
+
+      const groupRows = stockCap.groups.map((g) => {
+        const share = stockCap.totalStockValue > 0 ? ((g.value / stockCap.totalStockValue) * 100) : 0;
+        return `<tr>
+          <td><strong>${escapeHtml(g.label)}</strong></td>
+          <td>${g.skus} SKU(s)</td>
+          <td><strong>${money(g.value)}</strong></td>
+          <td>${share.toFixed(1)}%</td>
+        </tr>`;
+      });
+
+      const topItemRows = stockCap.topItems.map((it) => `<tr>
+        <td><strong><code>${escapeHtml(it.code9)}</code> - ${escapeHtml(it.name)}</strong></td>
+        <td>${escapeHtml(it.stockFormatted)}</td>
+        <td>${escapeHtml(it.unitCostFormatted)}</td>
+        <td><strong>${money(it.totalValue)}</strong></td>
+        <td>${it.controlsFefo ? '<span class="tag orange">Monitorar FEFO</span>' : '<span class="tag">Não Perecível</span>'}</td>
+      </tr>`);
+
+      bodyHtml = `<div class="stack" style="gap:16px">
+        <div class="grid metrics">
+          ${metric('Capital Imobilizado Total', money(stockCap.totalStockValue), 'Dinheiro estacionado na prateleira')}
+          ${metric('Cobertura Estimada', `${stockCoverageDays} dias`, 'Estoque atual ÷ CMV mensal')}
+          ${metric('Índice Perdas / Estoque', `${lossOverStockPct.toFixed(2)}%`, lossOverStockPct > 3 ? '⚠️ Acima da meta (< 2%)' : '🟢 Sob controle')}
+        </div>
+        ${panel('CAPITAL ESTACIONADO NO ESTOQUE POR GRUPO DA MATRIZ (SALDO UEP × CMP)', 'Comprar 10 caixas em promoção não vira custo no DRE na hora, mas drena o caixa e aumenta o risco de vencimento FEFO.', table(['Grupo de Estoque', 'SKUs c/ Saldo', 'Valor Financeiro Imobilizado', '% do Capital'], groupRows, 'Sem estoque valorizado.'))}
+        ${panel('TOP ITENS COM MAIOR DINHEIRO PARADO NA PRATELEIRA (CURVA A DE VALOR)', 'Priorize giro rápido em promoções/combos para os perecíveis com maior capital imobilizado.', table(['Código / Item', 'Saldo Físico', 'CMP por UEP', 'Capital Imobilizado', 'Risco Validade'], topItemRows, 'Sem itens.'))}
+      </div>`;
+    } else {
+      // Pillar 5: Tax Provision Reserve (Formal NF vs Receipt) & Partner Separation (Pro-Labore vs Profit)
+      const simDre = computeComprehensiveDreMetrics(true);
+      const extraTaxIfAllConverted = Math.max(0, Number((simDre.taxProvisionDas - dre.taxProvisionDas).toFixed(2)));
+      const freeProfitAfterTaxReserve = Math.max(0, Number((dre.netEconomicProfit - dre.profitDistributions).toFixed(2)));
+
+      bodyHtml = `<div class="stack" style="gap:16px">
+        ${panel(
+          '1. PROVISÃO TRIBUTÁRIA ESTRITA SOBRE BASE FATURADA (NF-e / NFC-e)',
+          'Separe na conta reserva o valor exato da guia de impostos (DAS/Simples) calculada sobre os PVs com documento fiscal antes de considerar o caixa como livre.',
+          `<div class="stack" style="gap:14px">
+            <div class="grid metrics">
+              ${metric('Base Faturada c/ NF', money(dre.grossWithNf), 'NFC-e + NF-e emitidas no período')}
+              ${metric('Vendas s/ NF (Só Recibo)', money(dre.grossReceiptOnly), 'Passíveis de conversão pelo PV')}
+              ${metric(`Reserva Guia DAS (${dre.dasRatePct}%)`, money(dre.taxProvisionDas), 'Separar em conta reserva fiscal')}
+            </div>
+            <label class="check-pill" style="padding:11px 14px">
+              <input type="checkbox" id="reports-sim-convert-nf" ${reportsUiState.convertReceiptsSim ? 'checked' : ''}>
+              <span><strong>Simular conversão de 100% dos PVs "Só Recibo" em Nota Fiscal</strong> (Acréscimo tributário estimado: <strong>+ ${money(extraTaxIfAllConverted)}</strong>)</span>
+            </label>
+          </div>`
+        )}
+
+        ${panel(
+          '2. BLINDAGEM PATRIMONIAL: PRÓ-LABORE (SALÁRIO NA COZINHA) × DISTRIBUIÇÃO DE LUCROS',
+          'Nunca misture a remuneração fixa de quem trabalha na bancada com retirada de lucro dos sócios.',
+          `<div class="grid section-grid">
+            <div class="subpanel" style="margin:0">
+              <h3 class="subpanel-title">Resumo dos Sócios neste Período:</h3>
+              <div style="display:grid;gap:8px;margin-top:10px;font-size:13.5px">
+                <div>1) <strong>Pró-Labore Fixo Pago (Custo no DRE):</strong> ${money(dre.proLaboreFixed)}</div>
+                <div>2) <strong>Lucro Líquido Apurado no DRE:</strong> <strong style="color:var(--green,#15803d)">${money(dre.netEconomicProfit)}</strong></div>
+                <div>3) <strong>Retiradas de Lucro Já Realizadas:</strong> ${money(dre.profitDistributions)}</div>
+                <div style="padding-top:8px;border-top:1.5px solid var(--line)">
+                  <strong>Teto Seguro p/ Nova Retirada de Lucro (s/ descapitalizar o giro): ${money(freeProfitAfterTaxReserve * 0.5)}</strong>
+                  <div class="row-meta">(Recomendação: reter ao menos 50% do lucro líquido remanescente como reserva de capital de giro)</div>
+                </div>
+              </div>
+            </div>
+            <div class="subpanel" style="margin:0">
+              <h3 class="subpanel-title">[ Lançar Pró-Labore ou Retirada de Sócio ]</h3>
+              <form id="partner-payout-form" class="stack" style="gap:10px;margin-top:8px">
+                ${field('Tipo de Remuneração *:', 'partner-pay-type', `<select id="partner-pay-type" name="dreCategory">${selectOptions([
+                  ['pro_labore', 'Pró-Labore Fixo (Trabalho na Cozinha → Entra como Custo no DRE)'],
+                  ['profit_distribution', 'Distribuição de Lucro (Retirada Pós-Fechamento → Abaixo do DRE)']
+                ], 'profit_distribution')}</select>`)}
+                ${field('Sócio / Descrição *:', 'partner-pay-desc', '<input id="partner-pay-desc" name="description" required value="Retirada Mensal Sócio — Pós-Reserva DAS">')}
+                ${field('Valor (R$) *:', 'partner-pay-amount', '<input id="partner-pay-amount" name="amount" type="number" min="1" step="10" value="500" required>')}
+                <button type="submit" class="btn small">[ Registrar Movimentação de Sócio ]</button>
+              </form>
+            </div>
+          </div>`
+        )}
+      </div>`;
+    }
+
+    return `${pageHeading('KITCHEN :: FINANCEIRO > DRE COMPETÊNCIA, ESTOQUE IMOBILIZADO & RESERVA FISCAL', 'Visão Econômica Completa: Lucro Real pós-CMV/Perdas, Capital Parado na Prateleira e Blindagem Tributária/Sócios', 'Cruze vendas formais e por fora, monitore quanto dinheiro está parado em insumos e separe a reserva de impostos e pró-labore.')}
+      <div class="products-single-col">
+        ${tabsNavHtml}
+        ${bodyHtml}
+      </div>`;
   }
 
   function recencyDays(personName) {
@@ -7121,6 +11266,7 @@
     recipes: renderRecipes,
     production: renderProduction,
     losses: renderLosses,
+    express: renderExpress,
     pos: renderPos,
     orders: renderOrders,
     quotes: renderQuotes,
@@ -7153,30 +11299,35 @@
       movements: { templateId: 'tpl-kitchen-movements', title: 'Movimentações de Estoque (Kardex)' },
       recipes: { templateId: 'tpl-kitchen-recipes', title: 'Fichas Técnicas' },
       production: { templateId: 'tpl-kitchen-production', title: 'Ordem de Produção (OP)' },
-      losses: { templateId: 'tpl-kitchen-losses', title: 'Perdas e Quebras' },
-      pos: { templateId: 'tpl-kitchen-pos', title: 'Frente de Caixa (PDV)' },
-      orders: { templateId: 'tpl-kitchen-orders', title: 'Encomendas e Entregas' },
+      losses: { templateId: 'tpl-kitchen-losses', title: 'Inventário e Controle de Perdas' },
+      express: { templateId: 'tpl-kitchen-express', title: 'Kitchen Express (Modo Bancada)' },
+      pos: { templateId: 'tpl-kitchen-pos', title: 'PDV, Caixa e Faturamento (PV)' },
+      orders: { templateId: 'tpl-kitchen-orders', title: 'Expedição KDS, Encomendas e Comodatos' },
       quotes: { templateId: 'tpl-kitchen-quotes', title: 'Orçamentos para Eventos' },
-      pricing: { templateId: 'tpl-kitchen-pricing', title: 'Precificação Inteligente' },
-      payables: { templateId: 'tpl-kitchen-payables', title: 'Contas a Pagar e Receber' },
-      reports: { templateId: 'tpl-kitchen-reports', title: 'Fluxo de Caixa e DRE' },
+      pricing: { templateId: 'tpl-kitchen-pricing', title: 'Precificação, Canais e Break-even' },
+      payables: { templateId: 'tpl-kitchen-payables', title: 'Contas, DFC Projetado e Conciliação' },
+      reports: { templateId: 'tpl-kitchen-reports', title: 'DRE, Capital em Estoque e Impostos' },
       crm: { templateId: 'tpl-kitchen-crm', title: 'Relacionamento e RFM' },
       partnerships: { templateId: 'tpl-kitchen-partnerships', title: 'Parcerias B2B' }
     },
     renderTemplate(pageKey, container) {
       const route = this.routes[pageKey] || this.routes.dashboard;
       const template = document.getElementById(route.templateId);
+      const allowed = isPageAllowedForCurrentRole(pageKey);
+      const pinBanner = renderPinGuardBannerHtml();
+      const pageHtml = pinBanner + (allowed ? renderers[pageKey]() : renderRbacBlockedView(route.title || pageKey));
       container.innerHTML = '';
       if (template && template.content) {
         const clone = template.content.cloneNode(true);
         const slot = clone.querySelector('[data-template-slot]');
         if (slot) {
-          slot.innerHTML = renderers[pageKey]();
+          slot.innerHTML = pageHtml;
         }
         container.appendChild(clone);
       } else {
-        container.innerHTML = renderers[pageKey]();
+        container.innerHTML = pageHtml;
       }
+      syncTopbarGovernanceChrome();
       document.dispatchEvent(new CustomEvent('kitchenRouteChanged', { detail: { page: pageKey, route } }));
     },
     resolveHashPage() {
@@ -7602,7 +11753,29 @@
         activeOp.status = 'completed';
         state.pcpQueue = queue.filter((o) => o.id !== activeOp.id);
       }
-      showNotice(`Apontamento concluído! Lote ${generatedLotCode} (Validade FEFO: ${friendlyDate(expiryDate)}) entrou no estoque com +${realPortionsQty} un (Fator de Cocção: ${cookingFactor.toLocaleString('pt-BR')}).`);
+      if (!Array.isArray(state.printedLabels)) state.printedLabels = [];
+      const autoProdLabel = {
+        id: makeId(),
+        layoutId: 'layout-anvisa-60x40',
+        sourceType: 'production',
+        productId: targetProduct?.id || 'finished-brigadeiro-pote-3un',
+        productCode9: targetProduct ? formatProductCode9(ensureProductCode(targetProduct)) : '04.00.00015',
+        productName: targetProduct?.name || activeOp?.productName || 'Produto Produzido',
+        supplierLot: generatedLotCode,
+        subLotCode: generatedLotCode,
+        qtyFormatted: `${realPortionsQty} ${targetProduct?.unit || 'un'} (${realCookedWeightG} g massa)`,
+        receivedDate: isoToday(),
+        openedDate: isoToday(),
+        originalExpiryDate: expiryDate,
+        secondaryExpiryDate: expiryDate,
+        temperatureBand: deriveTemperatureBand(storageLocation, targetProduct),
+        allergensText: deriveProductAllergenBanner(targetProduct),
+        storageLocation,
+        operator: activeOp?.responsible || user?.name || 'Maria Confeiteira',
+        copies: Math.min(30, Math.max(1, realPortionsQty))
+      };
+      state.printedLabels.unshift(autoProdLabel);
+      showNotice(`Apontamento concluído! Lote ${generatedLotCode} (+${realPortionsQty} un · FC ${cookingFactor.toLocaleString('pt-BR')}) entrou no estoque e Etiqueta Térmica RDC 216 foi gerada automaticamente!`);
       pcpUiState.activeTab = 'cooking';
       activePage = 'production';
     } else if (form.id === 'production-form') {
@@ -7713,13 +11886,17 @@
       state.ledger.push({ id: makeId(), kind: 'expense', description: `Custo real da OP: ${recipe.name} (${formatComfortStock(realOutputQty, targetProduct?.unit)} · Fator Cocção ${number(cookingFactor * 100, 1)}%)`, amount: totalBatchConsumedCost, dueDate: isoToday(), paid: true, source: 'Produção' });
       activePage = 'production';
     } else if (form.id === 'loss-form') {
+      const mKey = value('measureKey') || 'uep';
+      const factor = mKey.startsWith('pkg:') ? Math.max(1, Number(mKey.split(':')[1]) || 1) : 1;
+      const baseQty = (Number(value('inputQty')) || Number(value('qty')) || 0) * factor;
+      const rMeta = getLossReasonMeta(value('reasonCode') || value('reason'));
       const response = await apiRequest('/api/kitchen/inventory/losses', {
         method: 'POST',
         body: JSON.stringify({
           idempotencyKey,
           productId: value('productId'),
-          qty: Number(value('qty')),
-          reason: value('reason')
+          qty: baseQty,
+          reason: rMeta.label
         })
       });
       if (response.loss) {
@@ -7772,7 +11949,141 @@
       }
       return;
     }
-    if (form.id === 'user-form') {
+    if (form.id === 'manager-pin-authorize-form') {
+      const pin = value('managerPin');
+      const reason = value('auditReason') || 'Autorizado com PIN do Gestor';
+      if (!verifyManagerPinCode(pin)) {
+        pinGuardUiState.errorMsg = '❌ PIN do Gestor incorreto! Confira a senha numérica (padrão demo: 1234).';
+        render(activePage);
+        throw new Error('PIN do Gestor inválido.');
+      }
+      const pending = pinGuardUiState.pendingOp;
+      pinGuardUiState.pendingOp = null;
+      pinGuardUiState.errorMsg = '';
+      if (state.rbac) state.rbac.lastPinVerifiedAt = new Date().toISOString();
+
+      if (pending?.type === 'pv_cancel_reverse') {
+        const pv = (state.salesOrders || []).find((p) => p.id === pending.payload.pvId);
+        if (pv && !pv.canceled) {
+          assertPeriodOpenForDate(pv.dateIso || isoToday(), `Estorno do pedido ${pv.code}`);
+          if (pv.linkedOpCode) {
+            state.pcpQueue = (state.pcpQueue || []).filter((o) => o.code !== pv.linkedOpCode);
+          } else {
+            (pv.items || []).forEach((it) => {
+              const prod = currentProduct(it.productId);
+              if (!prod || it.typeCode === '10') return;
+              if (it.typeCode === '06' && Array.isArray(prod.kitComponents)) {
+                prod.kitComponents.forEach((comp) => {
+                  const child = currentProduct(comp.productId);
+                  if (child && child.movesStock !== false) {
+                    updateProductStock(child.id, Number(comp.qty) * Number(it.qty), 'reversal_in', `Estorno ${pv.code}`);
+                  }
+                });
+              } else if (prod.movesStock !== false) {
+                updateProductStock(prod.id, Number(it.qty), 'reversal_in', `Estorno ${pv.code}`);
+              }
+            });
+          }
+          if (pv.comodato && !pv.comodato.returned) {
+            const cp = currentProduct(pv.comodato.productId);
+            if (cp) {
+              updateProductStock(cp.id, Number(pv.comodato.qty || 1), 'loan_return', `Estorno Comodato ${pv.code}`);
+              cp.loanedOutQty = Math.max(0, (Number(cp.loanedOutQty) || 0) - Number(pv.comodato.qty || 1));
+            }
+            pv.comodato.returned = true;
+          }
+          if (Number(pv.paidAmount) > 0) {
+            state.ledger.push({
+              id: makeId(),
+              kind: 'expense',
+              pvCode: pv.code,
+              description: `Estorno / Devolução ao Cliente ref. ${pv.code} (${pv.customerName})`,
+              amount: Number(pv.paidAmount),
+              dueDate: isoToday(),
+              paid: true,
+              source: 'Estorno PV'
+            });
+          }
+          pv.canceled = true;
+          pv.dispatchStatus = 'canceled';
+          pv.fiscalDocLabel = `Cancelado / Estornado (${pv.fiscalDocLabel})`;
+          recordAuditLog('PDV / Faturamento', 'Estorno de Pedido de Venda (PV)', `${pv.code} (${pv.customerName} · ${money(pv.total)}) estornado. Motivo: ${reason}`, true);
+          showNotice(`❌ Pedido ${pv.code} estornado com PIN do Gestor e registrado na Trilha Imutável de Auditoria!`);
+        }
+      } else if (pending?.type === 'recipe_delete') {
+        const rec = (state.recipes || []).find((r) => r.id === pending.payload.recipeId);
+        if (rec) {
+          state.recipes = (state.recipes || []).filter((r) => r.id !== rec.id);
+          recordAuditLog('Fichas Técnicas', 'Exclusão de Ficha Técnica', `Ficha ${rec.code || rec.id} ("${rec.name}") excluída. Motivo: ${reason}`, true);
+          showNotice(`🗑️ Ficha Técnica "${rec.name}" excluída mediante PIN do Gestor e registrada na Auditoria!`);
+        }
+      } else if (pending?.type === 'period_unlock') {
+        const ym = pending.payload.period;
+        const cp = (state.closedPeriods || []).find((c) => c.period === ym);
+        if (cp) {
+          cp.locked = false;
+          recordAuditLog('Fechamento Contábil', 'Reabertura Excepcional de Competência', `Competência ${ym} reaberta p/ ajuste contábil. Justificativa: ${reason}`, true);
+          showNotice(`🔓 Competência ${ym} reaberta com PIN do Gestor! Lembre-se de fechar novamente após o ajuste.`);
+        }
+      }
+      if (saveData()) render(activePage);
+      return;
+    } else if (form.id === 'rbac-pin-config-form') {
+      const nextRole = value('activeRole') || 'manager';
+      const nextPin = value('managerPin') || '1234';
+      if (nextPin.length < 4) throw new Error('O PIN do Gestor deve ter no mínimo 4 dígitos.');
+      if (!state.rbac) state.rbac = { activeRole: 'manager', managerPin: '1234' };
+      const pinChanged = state.rbac.managerPin !== nextPin;
+      state.rbac.activeRole = RBAC_ROLES_META[nextRole] ? nextRole : 'manager';
+      state.rbac.managerPin = nextPin;
+      if (pinChanged) {
+        recordAuditLog('Governança RBAC', 'Atualização de PIN do Gestor', 'PIN numérico de alçada gerencial atualizado pelo titular.', true);
+      }
+      syncTopbarGovernanceChrome();
+      showNotice(`Governança atualizada! Perfil ativo: ${RBAC_ROLES_META[state.rbac.activeRole].label}.`);
+      activePage = isPageAllowedForCurrentRole('users') ? 'users' : 'dashboard';
+    } else if (form.id === 'supplier-depara-form') {
+      const supplierName = value('supplierName');
+      const supplierCode = value('supplierCode');
+      const productId = value('productId');
+      const conversionFactor = Math.max(0.001, Number(value('conversionFactor')) || 1);
+      if (!supplierName || !supplierCode || !productId) throw new Error('Preencha fornecedor, código XML (<cProd>) e SKU de 9 dígitos.');
+      const supObj = (state.people || []).find((p) => p.role === 'Fornecedor' && p.name === supplierName);
+      if (!Array.isArray(state.supplierSkuMappings)) state.supplierSkuMappings = [];
+      const existingIdx = state.supplierSkuMappings.findIndex((m) => m.supplierName === supplierName && m.supplierCode.toUpperCase() === supplierCode.toUpperCase());
+      const payload = {
+        id: existingIdx >= 0 ? state.supplierSkuMappings[existingIdx].id : makeId(),
+        supplierName,
+        supplierCnpj: supObj?.cnpj || supObj?.cpf || '',
+        supplierCode,
+        supplierEan: value('supplierEan'),
+        xmlUnit: (value('xmlUnit') || 'UN').toUpperCase(),
+        productId,
+        conversionFactor,
+        note: value('note') || `Vínculo De-Para automático (${conversionFactor} UEP)`
+      };
+      if (existingIdx >= 0) state.supplierSkuMappings[existingIdx] = payload;
+      else state.supplierSkuMappings.unshift(payload);
+      const prod = currentProduct(productId);
+      recordAuditLog('Suprimentos / De-Para', 'Homologação De-Para XML', `${supplierName}: cProd "${supplierCode}" -> ${prod ? formatProductCode9(ensureProductCode(prod)) : productId} (fator ${conversionFactor}).`, false);
+      suppliersUiState.activeTab = 'de_para';
+      showNotice(`Vínculo De-Para salvo! Código XML "${supplierCode}" agora converte automaticamente para "${prod?.name || 'SKU'}" (${conversionFactor} ${prod?.unit || 'UEP'}).`);
+      activePage = 'suppliers';
+    } else if (form.id === 'hardware-bridge-form') {
+      state.hardwareIntegrations = {
+        ...(state.hardwareIntegrations || {}),
+        sefazProvider: value('sefazProvider'),
+        certificateStatus: value('certificateStatus'),
+        scaleModel: value('scaleModel'),
+        barcodeScannerMode: value('barcodeScannerMode'),
+        printer80mm: value('printer80mm'),
+        printerLabels: value('printerLabels')
+      };
+      recordAuditLog('Infraestrutura & Hardware', 'Configuração de Periféricos / SEFAZ', `Ponte atualizada (${value('sefazProvider')} · ${value('printer80mm')}).`, false);
+      settingsUiState.activeTab = 'hardware_offline';
+      showNotice('Configurações de SEFAZ, balança serial, scanner e impressoras térmicas salvas!');
+      activePage = 'settings';
+    } else if (form.id === 'user-form') {
       if (!validateCpf(value('cpf'))) throw new Error('Informe um CPF válido para o usuário.');
       if (!value('name') || !value('email')) throw new Error('Informe o nome completo e o e-mail de acesso do usuário.');
       const titularName = user?.name || user?.email || 'Titular da conta';
@@ -7848,6 +12159,8 @@
           birthday: value('repBirthday')
         } : null
       });
+      clientsUiState.activeTab = 'portfolio';
+      showNotice('Cliente salvo na carteira com endereço padrão e alertas sanitários!');
       activePage = 'clients';
     } else if (form.id === 'supplier-form') {
       const type = value('type');
@@ -8279,6 +12592,7 @@
       const supplierName = purchasesUiState.supplierName || 'Atacadão Distribuidora de Alimentos Ltda';
       const invoiceNumber = purchasesUiState.invoiceNumber || `NF-00${Math.floor(48210 + Math.random() * 900)}`;
       const receivedAt = purchasesUiState.receivedAt || isoToday();
+      assertPeriodOpenForDate(receivedAt, `Entrada de Compra ${invoiceNumber}`);
       const operator = user?.name || user?.email || 'Titular da conta';
       const paymentTermsDays = Number(value('paymentTermsDays') ?? purchasesUiState.paymentTermsDays ?? 15);
       const payableDueDate = value('payableDueDate') || purchasesUiState.payableDueDate || addDays(receivedAt, paymentTermsDays);
@@ -8381,6 +12695,23 @@
             if (op.overrideAvailabilities && op.overrideAvailabilities[prod.id] !== undefined) {
               op.overrideAvailabilities[prod.id] += addedBase;
             }
+          });
+
+          // Record Supplier Price Variation History automatically
+          if (!Array.isArray(state.supplierPriceHistory)) state.supplierPriceHistory = [];
+          const prevEntry = state.supplierPriceHistory.find((h) => h.productId === prod.id);
+          const prevPrice = Number(prevEntry?.unitPrice || unitPkgPrice);
+          const varPct = prevPrice > 0 ? Number((((unitPkgPrice - prevPrice) / prevPrice) * 100).toFixed(2)) : 0;
+          state.supplierPriceHistory.unshift({
+            id: makeId(),
+            date: receivedAt,
+            supplierName,
+            invoiceNumber,
+            productId: prod.id,
+            unitLabel: `${line.unitCode} (${line.pkgFactor} ${line.uep})`,
+            unitPrice: Number(unitPkgPrice.toFixed(2)),
+            prevUnitPrice: Number(prevPrice.toFixed(2)),
+            variationPct: varPct
           });
 
           summaryParts.push(`${prod.name}: +${number(addedBase, 0)} ${line.uep} (Aceito ${accQty}/${invQty} ${line.unitCode})`);
@@ -8762,6 +13093,7 @@
         }
         showNotice(`Nova Ficha Técnica ${newRecipe.code} ${saveMode === 'draft' ? 'salva como rascunho' : 'homologada'}! Massa crua: ${number(rawInputQty, 2)} g → Cozida: ${number(cookedExpectedWeightG, 2)} g (FC ${cookingFactor.toLocaleString('pt-BR', { minimumFractionDigits: 4 })}) · Custo unitário: ${money(unitCost)}.`);
       }
+      recordAuditLog('Fichas Técnicas', targetRec ? 'Edição / Homologação de Ficha Técnica' : 'Criação de Ficha Técnica', `Ficha "${value('name') || draft.name}" salva (${saveMode === 'draft' ? 'Rascunho' : 'Homologada'} · Massa crua ${rawInputQty}g -> cozida ${cookedExpectedWeightG}g).`, false);
       recipesUiState.editingRecipeId = null;
       recipesUiState.draftRecipe = null;
       recipesUiState.expandedSubstitutesIdx = null;
@@ -8847,23 +13179,622 @@
       state.ledger.push({ id: makeId(), kind: 'expense', description: `Custo real da OP: ${recipe.name} (${formatComfortStock(realOutputQty, targetProduct?.unit)}${subSummary ? ` · Subst.: ${subSummary}` : ''})`, amount: totalBatchConsumedCost, dueDate: isoToday(), paid: true, source: 'Produção' });
       activePage = 'production';
     } else if (form.id === 'loss-form') {
+      assertPeriodOpenForDate(value('lossDate') || isoToday(), 'Baixa de Perda / Descarte');
       const product = currentProduct(value('productId'));
-      const qty = Number(value('qty'));
+      const mKey = value('measureKey') || 'uep';
+      const factor = mKey.startsWith('pkg:') ? Math.max(1, Number(mKey.split(':')[1]) || 1) : 1;
+      const inputQty = Number(value('inputQty')) || Number(value('qty')) || 0;
+      const qty = Number((inputQty * factor).toFixed(3));
       if (!product || qty <= 0) throw new Error('Selecione o item e informe uma quantidade válida.');
+      const rMeta = getLossReasonMeta(value('reasonCode') || value('reason'));
+      const lotCode = value('lotCode') || 'FEFO';
+      const notes = value('notes') || '';
       const baseCost = costPerUnit(product.id) || computeBaseUnitCost(product);
-      updateProductStock(product.id, -qty, 'loss', value('reason'), {
-        commercialUnit: product.unit,
-        commercialQty: qty,
-        commercialUnitValue: baseCost,
-        factorUsed: 1,
+
+      updateProductStock(product.id, -qty, rMeta.code === '06' ? 'tasting_out' : 'loss', `${rMeta.label} · Lote ${lotCode}${notes ? ` (${notes})` : ''}`, {
+        commercialUnit: mKey.startsWith('pkg:') ? mKey.split(':')[2] : product.unit,
+        commercialQty: inputQty,
+        commercialUnitValue: baseCost * factor,
+        factorUsed: factor,
         baseUnit: product.unit,
         baseQty: -qty,
-        baseUnitCost: baseCost
+        baseUnitCost: baseCost,
+        operator: user?.name || 'Bancada'
       });
-      const cost = baseCost * qty;
-      state.losses.push({ id: makeId(), productId: product.id, qty, reason: value('reason'), cost, date: isoToday() });
-      state.ledger.push({ id: makeId(), kind: 'expense', description: `Perda: ${product.name}`, amount: cost, dueDate: isoToday(), paid: true, source: 'Perda' });
+
+      const activeLot = (state.stockLots || []).find((l) => l.productId === product.id && l.lotCode === lotCode);
+      if (activeLot) {
+        activeLot.qtyBase = Math.max(0, Number(activeLot.qtyBase || 0) - qty);
+      }
+
+      const cost = Number((baseCost * qty).toFixed(2));
+      state.losses.push({
+        id: makeId(),
+        productId: product.id,
+        lotCode,
+        qty,
+        reasonCode: rMeta.code,
+        reason: rMeta.label,
+        notes,
+        operator: user?.name || 'Maria Confeiteira',
+        cost,
+        date: isoToday()
+      });
+      state.ledger.push({
+        id: makeId(),
+        kind: 'expense',
+        description: `${rMeta.short}: ${product.name} (-${formatComfortStock(qty, product.unit)} · Lote ${lotCode})`,
+        amount: cost,
+        dueDate: isoToday(),
+        paid: true,
+        source: 'Perda'
+      });
+      recordAuditLog('Inventário & Perdas', 'Baixa Rápida de Perda / Descarte', `${product.name}: -${formatComfortStock(qty, product.unit)} (Lote ${lotCode} · ${rMeta.short} · ${money(cost)}).`, false);
+      showNotice(`Baixa registrada! -${formatComfortStock(qty, product.unit)} de "${product.name}" (Lote ${lotCode}) lançada em "${rMeta.short}" (${money(cost)} no DRE).`);
+      inventoryUiState.activeTab = 'quick_loss';
       activePage = 'losses';
+    } else if (form.id === 'inv-add-extra-item-form') {
+      const prod = currentProduct(value('productId'));
+      if (!prod) throw new Error('Selecione um produto válido.');
+      const lines = ensureBlindSectorLines(inventoryUiState.selectedSectorId);
+      if (!lines.some((l) => l.productId === prod.id)) {
+        lines.push(buildBlindLineForProduct(prod, inventoryUiState.selectedSectorId));
+      }
+      inventoryUiState.showAddExtraModal = false;
+      showNotice(`Item "${prod.name}" adicionado à Folha de Contagem Cega do setor!`);
+      activePage = 'losses';
+    } else if (form.id === 'inv-homologate-adjustment-form') {
+      assertPeriodOpenForDate(isoToday(), 'Homologação de Ajuste de Inventário');
+      if (!verifyManagerPinCode(value('managerPin'))) {
+        throw new Error('🔐 PIN do Gestor inválido! Ajustes de inventário que impactam o Kardex e o DRE exigem autorização do Gestor (padrão demo: 1234).');
+      }
+      const session = (state.inventorySessions || []).find((s) => s.id === (value('sessionId') || inventoryUiState.selectedSessionId)) || (state.inventorySessions || [])[0];
+      const line = session?.lines?.find((l) => l.id === (value('lineId') || inventoryUiState.adjustingLineId)) || session?.lines?.find((l) => !l.adjusted && Math.abs(l.diffQty) > 0.001);
+      if (!session || !line) throw new Error('Linha de conciliação não encontrada.');
+      const prod = currentProduct(line.productId);
+      const rMeta = getLossReasonMeta(value('reasonCode') || '02');
+
+      if (prod && Math.abs(line.diffQty) > 0.001) {
+        prod.stock = Math.max(0, Number(line.countedQty) || 0);
+        recordLocalMovement(prod, Number(line.diffQty), 'inventory_adjustment', `Conciliação ${session.code} · ${rMeta.label}`, {
+          commercialUnit: 'Contagem Cega Homologada',
+          commercialQty: 1,
+          commercialUnitValue: Math.abs(line.financialImpact),
+          factorUsed: Math.abs(line.diffQty),
+          baseUnit: prod.unit,
+          baseQty: line.diffQty,
+          baseUnitCost: line.unitCost || computeBaseUnitCost(prod),
+          operator: user?.name || 'Gestor Auditor'
+        });
+      }
+
+      if (line.diffQty < 0) {
+        const lossAmount = Math.abs(Number(line.financialImpact) || 0);
+        state.losses.push({
+          id: makeId(),
+          productId: line.productId,
+          lotCode: line.lotCode || 'INV',
+          qty: Math.abs(line.diffQty),
+          reasonCode: rMeta.code,
+          reason: rMeta.label,
+          notes: `Ajuste homologado na sessão ${session.code} (${line.diffCommercialHint || 'Contagem Cega'})`,
+          operator: session.operator || 'Auditoria',
+          cost: lossAmount,
+          date: isoToday()
+        });
+        state.ledger.push({
+          id: makeId(),
+          kind: 'expense',
+          description: `Ajuste Inventário ${session.code} · ${prod?.name || 'Item'} (${rMeta.short})`,
+          amount: lossAmount,
+          dueDate: isoToday(),
+          paid: true,
+          source: 'Ajuste Inventário'
+        });
+      }
+
+      line.adjusted = true;
+      line.reasonCode = rMeta.code;
+      line.reasonLabel = rMeta.label;
+      if (session.lines.every((l) => l.adjusted || Math.abs(l.diffQty) <= 0.001)) {
+        session.status = 'homologated';
+      }
+      recordAuditLog('Inventário Cego', 'Homologação de Ajuste de Estoque', `Sessão ${session.code}: "${prod?.name || 'Item'}" ajustado (${line.diffQty > 0 ? '+' : ''}${line.diffQty} ${line.uep} · Impacto ${money(line.financialImpact)} · ${rMeta.short}).`, true);
+      inventoryUiState.adjustingLineId = '';
+      showNotice(`Ajuste de estoque homologado com PIN do Gestor! Saldo de "${prod?.name || 'Item'}" atualizado para ${number(line.countedQty, 0)} ${line.uep} e gravado na Auditoria.`);
+      inventoryUiState.activeTab = 'conciliation';
+      activePage = 'losses';
+    } else if (form.id === 'kitchen-express-form') {
+      const op = value('operation') || expressUiState.operation || 'finish_pan';
+      const prod = currentProduct(value('productId') || expressUiState.productId);
+      if (!prod) throw new Error('Selecione o item da operação rápida.');
+      const uKey = value('unitKey') || expressUiState.unitKey || 'uep';
+      const factor = uKey.startsWith('pkg:') ? Math.max(1, Number(uKey.split(':')[1]) || 1) : 1;
+      const inputQty = Math.max(0.01, Number(value('qty')) || Number(expressUiState.qty) || 1);
+      const baseQty = Number((inputQty * factor).toFixed(2));
+      const destOrReason = value('destOrReason') || expressUiState.destOrReason || 'Câmara Fria A';
+      const yymmdd = isoToday().replace(/-/g, '').slice(2);
+
+      if (op === 'quick_loss') {
+        const rMeta = getLossReasonMeta(destOrReason);
+        const baseCost = costPerUnit(prod.id) || computeBaseUnitCost(prod);
+        const cost = Number((baseCost * baseQty).toFixed(2));
+        updateProductStock(prod.id, -baseQty, rMeta.code === '06' ? 'tasting_out' : 'loss', `Kitchen Express · ${rMeta.label}`, {
+          commercialUnit: prod.unit,
+          commercialQty: baseQty,
+          commercialUnitValue: baseCost,
+          factorUsed: 1,
+          baseUnit: prod.unit,
+          baseQty: -baseQty,
+          baseUnitCost: baseCost,
+          operator: expressUiState.operator
+        });
+        state.losses.push({
+          id: makeId(),
+          productId: prod.id,
+          lotCode: `EXP-${yymmdd}`,
+          qty: baseQty,
+          reasonCode: rMeta.code,
+          reason: rMeta.label,
+          notes: 'Lançamento rápido via Kitchen Express (Modo Bancada)',
+          operator: expressUiState.operator,
+          cost,
+          date: isoToday()
+        });
+        state.ledger.push({
+          id: makeId(),
+          kind: 'expense',
+          description: `Express Perda (${rMeta.short}): ${prod.name}`,
+          amount: cost,
+          dueDate: isoToday(),
+          paid: true,
+          source: 'Perda'
+        });
+        showNotice(`⚡ Baixa Express concluída! -${formatComfortStock(baseQty, prod.unit)} de "${prod.name}" lançada no DRE (${rMeta.short} · ${money(cost)}).`);
+      } else if (op === 'finish_pan') {
+        const lotCode = `L-${yymmdd}-${String((state.printedLabels?.length || 0) + 1).padStart(2, '0')}`;
+        const shelfDays = destOrReason.includes('Freezer') ? 30 : destOrReason.includes('Bancada') ? 3 : (Number(prod.shelfLifeDays) || 5);
+        const expIso = addDays(isoToday(), shelfDays);
+        const baseCost = costPerUnit(prod.id) || computeBaseUnitCost(prod);
+
+        updateProductStock(prod.id, baseQty, 'production_in', `Kitchen Express Panela · Lote ${lotCode} (${destOrReason})`, {
+          commercialUnit: 'Panela / Batelada Express',
+          commercialQty: inputQty,
+          commercialUnitValue: baseCost * factor,
+          factorUsed: factor,
+          baseUnit: prod.unit,
+          baseQty,
+          baseUnitCost: baseCost,
+          operator: expressUiState.operator
+        });
+        if (!Array.isArray(state.stockLots)) state.stockLots = [];
+        state.stockLots.unshift({
+          id: makeId(),
+          productId: prod.id,
+          lotCode,
+          sourceType: 'production',
+          entryDate: isoToday(),
+          expiryDate: expIso,
+          qtyBase: baseQty,
+          baseUnit: prod.unit,
+          note: `Kitchen Express · Destino: ${destOrReason}`
+        });
+
+        const newLbl = {
+          id: makeId(),
+          layoutId: 'layout-anvisa-60x40',
+          sourceType: 'production',
+          productId: prod.id,
+          productCode9: formatProductCode9(ensureProductCode(prod)),
+          productName: prod.name,
+          supplierLot: lotCode,
+          subLotCode: lotCode,
+          qtyFormatted: formatComfortStock(baseQty, prod.unit),
+          receivedDate: isoToday(),
+          openedDate: isoToday(),
+          originalExpiryDate: expIso,
+          secondaryExpiryDate: expIso,
+          temperatureBand: deriveTemperatureBand(destOrReason, prod),
+          allergensText: deriveProductAllergenBanner(prod),
+          storageLocation: destOrReason,
+          operator: expressUiState.operator,
+          copies: 1
+        };
+        if (!Array.isArray(state.printedLabels)) state.printedLabels = [];
+        state.printedLabels.unshift(newLbl);
+        expressUiState.lastGeneratedLabelId = newLbl.id;
+        openPrintWindowForLabels([newLbl]);
+        showNotice(`⚡ Panela finalizada! +${formatComfortStock(baseQty, prod.unit)} de "${prod.name}" (Lote ${lotCode} · Validade ${friendlyDate(expIso)}) entrou no estoque e etiqueta RDC 216 enviada p/ impressão!`);
+      } else {
+        const secDays = destOrReason.includes('+30d') ? 30 : destOrReason.includes('+15d') ? 15 : 5;
+        const activeLot = (state.stockLots || []).find((l) => l.productId === prod.id);
+        const origExp = activeLot?.expiryDate || addDays(isoToday(), 180);
+        const secExp = computeSecondaryAnvisaExpiry(isoToday(), secDays, origExp);
+        const subLotCode = `FRAC-${yymmdd}-${String((state.printedLabels?.length || 0) + 1).padStart(2, '0')}`;
+
+        recordLocalMovement(prod, 0, 'internal_fractioning', `Kitchen Express Abertura Pacote · Sub-lote ${subLotCode} (${destOrReason})`, {
+          commercialUnit: 'Abertura / Fracionamento ANVISA',
+          commercialQty: 1,
+          commercialUnitValue: 0,
+          factorUsed: baseQty,
+          baseUnit: prod.unit,
+          baseQty,
+          baseUnitCost: computeBaseUnitCost(prod),
+          operator: expressUiState.operator
+        });
+
+        const newLbl = {
+          id: makeId(),
+          layoutId: 'layout-anvisa-60x40',
+          sourceType: 'fractioning',
+          productId: prod.id,
+          productCode9: formatProductCode9(ensureProductCode(prod)),
+          productName: prod.name,
+          supplierLot: activeLot?.lotCode || `FORN-${yymmdd}`,
+          subLotCode,
+          qtyFormatted: formatComfortStock(baseQty, prod.unit),
+          receivedDate: activeLot?.entryDate || isoToday(),
+          openedDate: isoToday(),
+          originalExpiryDate: origExp,
+          secondaryExpiryDate: secExp,
+          temperatureBand: deriveTemperatureBand(destOrReason, prod),
+          allergensText: deriveProductAllergenBanner(prod),
+          storageLocation: destOrReason,
+          operator: expressUiState.operator,
+          copies: 1
+        };
+        if (!Array.isArray(state.printedLabels)) state.printedLabels = [];
+        state.printedLabels.unshift(newLbl);
+        expressUiState.lastGeneratedLabelId = newLbl.id;
+        openPrintWindowForLabels([newLbl]);
+        showNotice(`⚡ Pacote aberto e rastreado! Sub-lote ${subLotCode} (Validade ANVISA pós-abertura: ${friendlyDate(secExp)}) gerado e etiqueta enviada p/ impressão!`);
+      }
+      if (op === 'quick_loss') {
+        recordAuditLog('Kitchen Express', 'Baixa Rápida de Bancada', `${prod.name}: -${formatComfortStock(baseQty, prod.unit)} (${destOrReason}).`, false);
+      }
+      if (isOfflineActive()) {
+        enqueueOfflineOperation('Kitchen Express (Bancada)', `EXP-${yymmdd}-${String((state.offlineSyncQueue?.length || 0) + 1).padStart(2, '0')}`, `${op === 'finish_pan' ? 'Panela finalizada' : op === 'quick_loss' ? 'Perda registrada' : 'Pacote aberto'}: ${prod.name} (${formatComfortStock(baseQty, prod.unit)})`);
+      }
+      activePage = 'express';
+    } else if (form.id === 'pos-checkout-form') {
+      assertPeriodOpenForDate(isoToday(), 'Faturamento de Pedido de Venda (PV)');
+      if (!posUiState.cart.length) throw new Error('Adicione ao menos um item do cardápio (04, 05, 06 ou 10) ao carrinho.');
+      const channel = value('posChannel') || posUiState.channel || 'Balcão';
+      const isFuture = channel === 'Encomenda Futura';
+      const saleProfile = value('saleProfile') || posUiState.saleProfile || 'standard';
+      const customerName = value('customerName') || posUiState.customerName || (isFuture ? '' : 'Consumidor Final');
+      const customerDoc = value('customerDoc') || posUiState.customerDoc || '';
+      const fiscalChoice = saleProfile === 'direct_no_nf' ? 'receipt_only' : (value('posFiscalChoice') || posUiState.fiscalChoice || 'receipt_only');
+
+      if ((isFuture || posUiState.attachedComodato || fiscalChoice === 'pending_nfe') && (!customerName || customerName === 'Consumidor Final')) {
+        throw new Error('Selecione um cliente cadastrado para Encomenda Futura, Comodato (11) ou Faturamento NF-e.');
+      }
+
+      const totals = computeCartTotals();
+      if (posUiState.paymentCondition !== 'term_b2b' && totals.paidNow + 0.01 < totals.dueNow) {
+        throw new Error(`O valor informado nos meios de pagamento (${money(totals.paidNow)}) é menor que o exigido agora (${money(totals.dueNow)}).`);
+      }
+
+      // Validate immediate stock for 05 (Revenda) and 04/06 when NOT future order
+      if (!isFuture) {
+        for (const cLine of posUiState.cart) {
+          const prod = currentProduct(cLine.productId);
+          if (!prod) continue;
+          const tCode = String(prod.typeCode || productKindMeta(prod.kind).code || '04').padStart(2, '0');
+          if (tCode === '05' && Number(prod.stock) < Number(cLine.qty)) {
+            throw new Error(`Saldo insuficiente para revenda 1:1 de "${prod.name}". Disponível: ${formatComfortStock(prod.stock, prod.unit)}.`);
+          }
+          if (tCode === '06' && Array.isArray(prod.kitComponents)) {
+            for (const comp of prod.kitComponents) {
+              const child = currentProduct(comp.productId);
+              const req = Number(comp.qty) * Number(cLine.qty);
+              if (child && child.movesStock !== false && Number(child.stock) < req) {
+                throw new Error(`Saldo insuficiente do componente "${child.name}" p/ montar o Kit "${prod.name}". Necessário: ${req} ${child.unit}.`);
+              }
+            }
+          }
+        }
+      }
+
+      const codes = nextPvSequenceCodes();
+      const pvItems = [];
+      const stockNotes = [];
+      let linkedOpCode = '';
+
+      // Track 1: Stock FEFO / Kit Explosion / PCP Queue
+      posUiState.cart.forEach((cLine) => {
+        const prod = currentProduct(cLine.productId);
+        if (!prod) return;
+        const code9 = formatProductCode9(ensureProductCode(prod));
+        const tCode = String(prod.typeCode || productKindMeta(prod.kind).code || '04').padStart(2, '0');
+        const qty = Number(cLine.qty) || 1;
+        const unitPrice = Number(cLine.unitPrice) || Number(prod.suggestedPrice) || 0;
+        const fefoLot = suggestFefoLotLabelForProduct(prod);
+
+        pvItems.push({
+          productId: prod.id,
+          code9,
+          name: prod.shortAlias || prod.name,
+          typeCode: tCode,
+          qty,
+          unitPrice,
+          subtotal: Number((qty * unitPrice).toFixed(2)),
+          fefoLot
+        });
+
+        if (tCode === '10') return; // Service: zero stock impact
+
+        if (isFuture && (tCode === '04' || tCode === '06') && Number(prod.stock || 0) < qty) {
+          if (!Array.isArray(state.pcpQueue)) state.pcpQueue = [];
+          const rec = (state.recipes || []).find((r) => r.productId === prod.id) || state.recipes[0];
+          const opCode = `OP-${String(135 + state.pcpQueue.length).padStart(5, '0')}`;
+          linkedOpCode = linkedOpCode || opCode;
+          state.pcpQueue.unshift({
+            id: makeId(),
+            code: opCode,
+            recipeId: rec?.id || '',
+            productId: prod.id,
+            productName: `${prod.name} — Encomenda ${codes.pvCode} (${customerName})`,
+            demandUnits: tCode === '06' ? qty * 50 : qty,
+            originLabel: `Encomenda ${codes.pvCode}`,
+            deliveryLabel: `${friendlyDate(posUiState.deliveryDateIso || addDays(isoToday(), 2))} às ${posUiState.deliveryTimeStr || '14:00'}`,
+            responsible: 'Equipe Confeitaria',
+            lotCode: `L-ENC-${codes.seqNum}`,
+            status: 'open'
+          });
+          stockNotes.push(`${opCode} aberta no PCP`);
+        } else if (tCode === '06' && Array.isArray(prod.kitComponents) && prod.kitComponents.length) {
+          prod.kitComponents.forEach((comp) => {
+            const child = currentProduct(comp.productId);
+            if (!child || child.movesStock === false) return;
+            const needed = Number(comp.qty) * qty;
+            updateProductStock(child.id, -needed, 'sale', `Explosão Kit ${prod.name} (${codes.pvCode})`, {
+              commercialUnit: 'Kit Virtual (06)',
+              commercialQty: qty,
+              commercialUnitValue: unitPrice,
+              factorUsed: Number(comp.qty),
+              baseUnit: child.unit,
+              baseQty: -needed,
+              baseUnitCost: computeBaseUnitCost(child),
+              operator: state.cashShift?.operator || 'Caixa'
+            });
+          });
+          stockNotes.push(`Kit ${prod.shortAlias || prod.name} explodido`);
+        } else if (prod.movesStock !== false) {
+          const deductQty = Math.min(Number(prod.stock) || qty, qty);
+          if (Number(prod.stock) >= deductQty && deductQty > 0) {
+            updateProductStock(prod.id, -deductQty, 'sale', `Venda ${codes.pvCode} · Lote ${fefoLot}`, {
+              commercialUnit: prod.unit,
+              commercialQty: deductQty,
+              commercialUnitValue: unitPrice,
+              factorUsed: 1,
+              baseUnit: prod.unit,
+              baseQty: -deductQty,
+              baseUnitCost: computeBaseUnitCost(prod),
+              operator: state.cashShift?.operator || 'Caixa'
+            });
+            const activeLot = (state.stockLots || []).find((l) => l.productId === prod.id && Number(l.qtyBase) > 0);
+            if (activeLot) activeLot.qtyBase = Math.max(0, Number(activeLot.qtyBase) - deductQty);
+            stockNotes.push(`${deductQty}× ${prod.shortAlias || prod.name} baixado FEFO`);
+          } else if (!isFuture) {
+            // Auto-open OP if finished product had 0 ready stock
+            if (!Array.isArray(state.pcpQueue)) state.pcpQueue = [];
+            const opCode = `OP-${String(135 + state.pcpQueue.length).padStart(5, '0')}`;
+            linkedOpCode = linkedOpCode || opCode;
+            state.pcpQueue.unshift({
+              id: makeId(),
+              code: opCode,
+              recipeId: (state.recipes || []).find((r) => r.productId === prod.id)?.id || '',
+              productId: prod.id,
+              productName: `${prod.name} — Demanda ${codes.pvCode}`,
+              demandUnits: qty,
+              originLabel: codes.pvCode,
+              deliveryLabel: 'Hoje (Urgente PDV)',
+              responsible: 'Equipe Confeitaria',
+              lotCode: `L-PDV-${codes.seqNum}`,
+              status: 'open'
+            });
+            stockNotes.push(`Sem saldo pronto → ${opCode} enviada ao PCP`);
+          }
+        }
+      });
+
+      // Comodato (11) Custody Outbound
+      let comodatoRecord = null;
+      if (posUiState.attachedComodato) {
+        const cp = currentProduct(posUiState.attachedComodato.productId);
+        if (cp) {
+          const cQty = Math.max(1, Number(posUiState.attachedComodato.qty) || 1);
+          updateProductStock(cp.id, -cQty, 'loan_out', `Saída Comodato (11) vinculada ao ${codes.pvCode}`, {
+            commercialUnit: 'Comodato Retornável',
+            commercialQty: cQty,
+            commercialUnitValue: 0,
+            factorUsed: 1,
+            baseUnit: cp.unit || 'un',
+            baseQty: -cQty,
+            baseUnitCost: computeBaseUnitCost(cp),
+            operator: state.cashShift?.operator || 'Caixa'
+          });
+          cp.loanedOutQty = (Number(cp.loanedOutQty) || 0) + cQty;
+          comodatoRecord = {
+            productId: cp.id,
+            code9: formatProductCode9(ensureProductCode(cp)),
+            name: cp.name,
+            qty: cQty,
+            returnDueDate: posUiState.attachedComodato.returnDueDate || addDays(isoToday(), 2),
+            returned: false
+          };
+          stockNotes.push(`1 Comodato (${cp.shortAlias || cp.name}) em aberto`);
+        }
+      }
+
+      // Track 2: Financial Split & Accounts Receivable
+      const recordedPayments = posUiState.paymentCondition === 'term_b2b'
+        ? []
+        : posUiState.splitPayments.map((sp) => {
+          const meta = getPosPaymentMeta(sp.method);
+          const rawAmt = Math.max(0, Number(sp.amount) || 0);
+          const effectiveAmt = sp.method === 'cash' && totals.changeAmount > 0
+            ? Math.max(0, Number((rawAmt - totals.changeAmount).toFixed(2)))
+            : rawAmt;
+          const feeAmount = Number(((effectiveAmt * meta.feeRate) / 100).toFixed(2));
+          return {
+            method: sp.method,
+            label: meta.label,
+            amount: effectiveAmt,
+            feeRate: meta.feeRate,
+            feeAmount,
+            netAmount: Number((effectiveAmt - feeAmount).toFixed(2)),
+            settlement: meta.settlement
+          };
+        }).filter((p) => p.amount > 0);
+
+      if (totals.netNow > 0) {
+        state.ledger.push({
+          id: makeId(),
+          kind: 'income',
+          pvCode: codes.pvCode,
+          description: `Recebimento ${codes.pvCode} (${customerName} · ${recordedPayments.map((p) => p.label.split(' ')[0]).join('+')} · Bruto ${money(totals.effectivePaidTowardsOrder)})`,
+          amount: totals.netNow,
+          dueDate: isoToday(),
+          paid: true,
+          source: 'Venda'
+        });
+      }
+      if (totals.remainingAmount > 0.01) {
+        state.ledger.push({
+          id: makeId(),
+          kind: 'income',
+          pvCode: codes.pvCode,
+          description: `Saldo a Receber ${codes.pvCode} (${customerName} · ${posUiState.paymentCondition === 'deposit_50' ? '50% na Entrega' : 'Faturado a Prazo'})`,
+          amount: totals.remainingAmount,
+          dueDate: isFuture ? (posUiState.deliveryDateIso || addDays(isoToday(), 2)) : addDays(isoToday(), 15),
+          paid: false,
+          source: 'Contas a Receber PV'
+        });
+      }
+
+      // Track 3: Fiscal Document Status
+      const fiscalKey = fiscalChoice === 'nfce_now'
+        ? `3526 1214 5585 0001 9065 0010 0000 ${codes.seqNum} 1928 3746 10`
+        : '';
+      const fiscalDocLabel = fiscalChoice === 'nfce_now'
+        ? `NFC-e #00${codes.seqNum} Autorizada SEFAZ${customerDoc ? ` (Doc: ${customerDoc})` : ''}`
+        : fiscalChoice === 'pending_nfe'
+          ? 'Aguardando Faturamento NF-e Posterior (Puxar pelo código PV)'
+          : `Recibo #${codes.receiptNumber} gerado — Sem documento SEFAZ vinculado`;
+
+      const newPv = {
+        id: makeId(),
+        code: codes.pvCode,
+        receiptNumber: codes.receiptNumber,
+        createdAt: `${friendlyDate(isoToday())} - Agora`,
+        dateIso: isoToday(),
+        channel,
+        saleProfile,
+        isFutureOrder: isFuture,
+        deliveryDateIso: isFuture ? (posUiState.deliveryDateIso || addDays(isoToday(), 2)) : isoToday(),
+        deliveryDateTime: isFuture ? `${friendlyDate(posUiState.deliveryDateIso || addDays(isoToday(), 2))} às ${posUiState.deliveryTimeStr || '14:00'}` : 'Imediata',
+        customerName,
+        customerDoc,
+        items: pvItems,
+        comodato: comodatoRecord,
+        subtotal: totals.subtotal,
+        discount: totals.discount,
+        total: totals.total,
+        paymentCondition: posUiState.paymentCondition,
+        paidAmount: totals.effectivePaidTowardsOrder,
+        remainingAmount: totals.remainingAmount,
+        feeTotal: totals.feeTotal,
+        netAmount: totals.netNow,
+        payments: recordedPayments,
+        stockProcessed: true,
+        financeProcessed: true,
+        stockTrackStatus: linkedOpCode ? 'pcp_queued' : 'fefo_deducted',
+        stockTrackSummary: stockNotes.join('; ') || 'Serviço faturado (sem estoque físico)',
+        linkedOpCode,
+        dispatchStatus: isFuture ? 'scheduled' : 'separating',
+        dispatchPackProductId: 'packaging-sacola-kraft',
+        dispatchPackLabel: '1x Sacola Kraft M (07.00.00050)',
+        fiscalStatus: fiscalChoice === 'nfce_now' ? 'nfce_issued' : fiscalChoice,
+        fiscalKey,
+        fiscalDocLabel,
+        canceled: false
+      };
+
+      if (!Array.isArray(state.salesOrders)) state.salesOrders = [];
+      state.salesOrders.unshift(newPv);
+
+      // Sync summary entry in state.orders for Dashboard KPIs
+      state.orders.unshift({
+        id: makeId(),
+        pvCode: newPv.code,
+        customer: customerName,
+        productId: pvItems[0]?.productId || 'finished-brigadeiro-pote-3un',
+        qty: pvItems.reduce((s, i) => s + i.qty, 0),
+        total: newPv.total,
+        date: isoToday(),
+        deliveryDate: newPv.deliveryDateIso,
+        status: isFuture ? 'kitchen' : 'ready',
+        channel,
+        allergy: ''
+      });
+
+      if (isOfflineActive()) {
+        if (newPv.fiscalStatus === 'nfce_issued') {
+          newPv.fiscalDocLabel = 'Contingência Offline NFC-e (tpEmis=9) — Aguardando Transmissão SEFAZ';
+        }
+        enqueueOfflineOperation('Venda PDV (Contingência)', newPv.code, `${newPv.customerName} · Total ${money(newPv.total)} (${newPv.fiscalStatus === 'nfce_issued' ? 'NFC-e em Contingência' : 'Recibo Local'})`);
+      }
+      posUiState.attachedComodato = null;
+      posUiState.discount = 0;
+      posUiState.inspectingReceiptPvId = newPv.id;
+      posUiState.activeTab = 'pv_center';
+      showNotice(`Pedido ${newPv.code} concluído${isOfflineActive() ? ' [GRAVADO NA FILA OFFLINE PWA]' : ''}! Estoque/PCP processado, líquido ${money(newPv.netAmount)} registrado no caixa e ${isFuture ? 'encomenda agendada' : 'enviado p/ Expedição KDS'}!`);
+      activePage = 'pos';
+    } else if (form.id === 'pos-drawer-movement-form') {
+      const mType = value('movementType') === 'bleed' ? 'bleed' : 'supply';
+      const amt = Math.max(0.01, Number(value('amount')) || 0);
+      const noteText = value('note') || (mType === 'supply' ? 'Suprimento de troco' : 'Sangria p/ cofre');
+      if (!state.cashShift) state.cashShift = initialData(true).cashShift;
+      if (!Array.isArray(state.cashShift.drawerMovements)) state.cashShift.drawerMovements = [];
+      state.cashShift.drawerMovements.push({
+        id: makeId(),
+        type: mType,
+        amount: amt,
+        note: noteText,
+        time: 'Agora',
+        operator: state.cashShift.operator || user?.name || 'Ana Caixa'
+      });
+      posUiState.showDrawerModal = '';
+      showNotice(`${mType === 'supply' ? 'Suprimento' : 'Sangria'} de ${money(amt)} registrado na gaveta do Turno #${state.cashShift.shiftNumber}!`);
+      posUiState.activeTab = 'treasury';
+      activePage = 'pos';
+    } else if (form.id === 'pos-close-shift-form') {
+      const counted = Math.max(0, Number(value('countedCash')) || 0);
+      const summary = computeShiftSummaryMatrix();
+      const diff = Number((counted - summary.expectedCashInDrawer).toFixed(2));
+      const oldNum = state.cashShift?.shiftNumber || 18;
+      if (!Array.isArray(state.cashShift.closedHistory)) state.cashShift.closedHistory = [];
+      state.cashShift.closedHistory.unshift({
+        shiftNumber: oldNum,
+        closedAt: friendlyDate(isoToday()),
+        expectedCash: summary.expectedCashInDrawer,
+        countedCash: counted,
+        diff,
+        grossTotal: summary.totals.gross,
+        netTotal: summary.totals.net
+      });
+      state.cashShift.shiftNumber = oldNum + 1;
+      state.cashShift.openedAt = `${friendlyDate(isoToday())} - Novo Turno`;
+      state.cashShift.baselineSales = [];
+      state.cashShift.drawerMovements = [
+        { id: makeId(), type: 'opening', amount: state.cashShift.openingFloat || 150, note: `Abertura automática do Turno #${oldNum + 1}`, time: 'Agora', operator: state.cashShift.operator }
+      ];
+      posUiState.showDrawerModal = '';
+      showNotice(`Turno #${oldNum} encerrado e conferido (Gaveta contada: ${money(counted)} · Diferença: ${money(diff)})! Turno #${oldNum + 1} iniciado.`);
+      posUiState.activeTab = 'treasury';
+      activePage = 'pos';
     } else if (form.id === 'pos-form') {
       const product = currentProduct(value('productId'));
       const qty = Number(value('qty'));
@@ -9101,29 +14032,79 @@
       state.quotes.push({ id: makeId(), event: value('event'), customer: value('customer'), productId, qty, cost, price, margin: price > 0 ? ((price - cost) / price) * 100 : 0 });
       activePage = 'quotes';
     } else if (form.id === 'pricing-form') {
-      const productId = value('productId');
-      const cost = costPerUnit(productId);
-      const tax = Number(value('tax')) / 100;
-      const card = Number(value('card')) / 100;
-      const margin = Number(value('margin')) / 100;
-      const denominator = 1 - tax - card - margin;
-      if (cost <= 0) throw new Error('Cadastre uma ficha técnica antes de calcular o preço.');
-      if (denominator <= 0) throw new Error('A soma de impostos, taxa e margem deve ser menor que 100%.');
-      const price = cost / denominator;
-      const result = document.getElementById('pricing-result');
-      result.querySelector('strong').textContent = money(price);
-      result.hidden = false;
+      const productId = value('productId') || pricingUiState.selectedProductId;
       const product = currentProduct(productId);
-      product.suggestedPrice = price;
-      saveData();
-      return;
+      const cost = costPerUnit(productId) || computeBaseUnitCost(product);
+      const taxPct = Number(value('tax') ?? pricingUiState.taxRatePct ?? 6);
+      const cardPct = Number(value('card') ?? pricingUiState.cardFeePct ?? 3.2);
+      const marginPct = Number(value('margin') ?? pricingUiState.targetMarginPct ?? 35);
+      const packCost = Number(value('packCost') ?? pricingUiState.dispatchPackCost ?? 0.95);
+      const denominator = 1 - (taxPct + cardPct + marginPct) / 100;
+      if (cost <= 0) throw new Error('Cadastre uma ficha técnica ou custo base antes de calcular o preço.');
+      if (denominator <= 0.02) throw new Error('A soma de impostos, taxa de cartão e margem desejada deve ser menor que 98%.');
+      const suggestedPrice = Number(((cost + packCost) / denominator).toFixed(2));
+      if (product) {
+        const oldPrice = Number(product.suggestedPrice || 0);
+        product.suggestedPrice = suggestedPrice;
+        recordAuditLog('Precificação & PDV', 'Alteração de Preço de Cardápio', `${product.name}: de ${money(oldPrice)} para ${money(suggestedPrice)} (Margem alvo ${marginPct}%).`, false);
+      }
+      pricingUiState.selectedProductId = productId;
+      pricingUiState.targetMarginPct = marginPct;
+      pricingUiState.taxRatePct = taxPct;
+      pricingUiState.cardFeePct = cardPct;
+      pricingUiState.deliveryAppFeePct = Number(value('appFee') ?? pricingUiState.deliveryAppFeePct ?? 18);
+      pricingUiState.dispatchPackCost = packCost;
+      showNotice(`Preço sugerido de ${money(suggestedPrice)} aplicado ao produto "${product?.name || 'Item'}" no cardápio do PDV!`);
+      activePage = 'pricing';
+    } else if (form.id === 'fixed-cost-add-form') {
+      const nameVal = value('name');
+      const amt = Math.max(1, Number(value('monthlyAmount')) || 0);
+      if (!nameVal) throw new Error('Informe a descrição do custo fixo.');
+      if (!Array.isArray(state.fixedCosts)) state.fixedCosts = [];
+      state.fixedCosts.push({ id: makeId(), name: nameVal, monthlyAmount: amt });
+      showNotice(`Custo fixo "${nameVal}" (${money(amt)}/mês) incluído no cálculo do Ponto de Equilíbrio!`);
+      pricingUiState.activeTab = 'breakeven';
+      activePage = 'pricing';
     } else if (form.id === 'ledger-form') {
-      const date = value('dueDate');
+      const due = value('dueDate') || isoToday();
+      assertPeriodOpenForDate(due, 'Lançamento de Título Financeiro');
+      const settleDays = Math.max(0, Number(value('settlement')) || 0);
+      const settlementDate = settleDays > 0 ? addDays(due, settleDays) : due;
+      const kind = value('kind') || 'expense';
+      const dreCat = value('dreCategory') || (kind === 'income' ? 'revenue' : 'fixed_expense');
+      const amt = Math.max(0.01, Number(value('amount')) || 0);
       state.ledger.push({
-        id: makeId(), kind: value('kind'), description: value('description'), amount: Number(value('amount')),
-        dueDate: date, paid: false, source: value('kind') === 'income' && Number(value('settlement')) ? `Cartão D+${value('settlement')}` : 'Manual'
+        id: makeId(),
+        kind,
+        dreCategory: dreCat,
+        description: value('description') || 'Título Financeiro',
+        amount: amt,
+        dueDate: due,
+        settlementDate,
+        paid: false,
+        source: kind === 'income' && settleDays > 0 ? `Cartão D+${settleDays}` : 'Manual'
       });
+      showNotice(`Título de ${money(amt)} registrado! Provisão de liquidação em ${friendlyDate(settlementDate)} atualizada no DFC Projetado.`);
       activePage = 'payables';
+    } else if (form.id === 'partner-payout-form') {
+      assertPeriodOpenForDate(isoToday(), 'Remuneração / Retirada de Sócios');
+      const dreCat = value('dreCategory') === 'pro_labore' ? 'pro_labore' : 'profit_distribution';
+      const amt = Math.max(1, Number(value('amount')) || 0);
+      const desc = value('description') || (dreCat === 'pro_labore' ? 'Pró-Labore Sócio' : 'Distribuição de Lucro');
+      state.ledger.push({
+        id: makeId(),
+        kind: 'expense',
+        dreCategory: dreCat,
+        description: desc,
+        amount: amt,
+        dueDate: isoToday(),
+        settlementDate: isoToday(),
+        paid: true,
+        source: dreCat === 'pro_labore' ? 'Pró-Labore Sócios' : 'Retirada de Lucro'
+      });
+      showNotice(`${dreCat === 'pro_labore' ? 'Pró-Labore Operacional (Custo no DRE)' : 'Distribuição de Lucro (Abaixo da linha do DRE)'} de ${money(amt)} registrado!`);
+      reportsUiState.activeTab = 'tax_partners';
+      activePage = 'reports';
     } else if (form.id === 'partnership-form') {
       state.partnerships.push({ id: makeId(), company: value('company'), contact: value('contact'), type: value('type'), followUp: value('followUp'), stage: 'Lead' });
       activePage = 'partnerships';
@@ -9792,6 +14773,113 @@
         hintEl.textContent = warn || 'Regra A atendida: nome específico com propriedade técnica.';
         hintEl.style.color = warn ? 'var(--red, #b91c1c)' : '';
       }
+    } else if (
+      target.matches('#pos-checkout-form input[name="posChannel"]') ||
+      target.id === 'pos-sale-profile' ||
+      target.id === 'pos-customer-select' ||
+      target.id === 'pos-customer-doc' ||
+      target.id === 'pos-delivery-date' ||
+      target.id === 'pos-delivery-time' ||
+      target.id === 'pos-menu-search' ||
+      target.id === 'pos-discount-input' ||
+      target.matches('#pos-checkout-form input[name="posPaymentCondition"]') ||
+      target.matches('[data-pos-split]') ||
+      target.matches('#pos-checkout-form input[name="posFiscalChoice"]') ||
+      target.id === 'pv-center-search' ||
+      target.id === 'pv-center-filter' ||
+      target.id === 'shift-counted-cash' ||
+      target.matches('[data-kds-pick]')
+    ) {
+      if (target.matches('#pos-checkout-form input[name="posChannel"]')) {
+        posUiState.channel = target.value;
+        if (target.value === 'Encomenda Futura' && !posUiState.deliveryDateIso) {
+          posUiState.deliveryDateIso = addDays(isoToday(), 2);
+        }
+        render('pos');
+        return;
+      }
+      if (target.id === 'pos-sale-profile') {
+        posUiState.saleProfile = target.value;
+        if (target.value === 'direct_no_nf') posUiState.fiscalChoice = 'receipt_only';
+        render('pos');
+        return;
+      }
+      if (target.id === 'pos-customer-select') {
+        posUiState.customerName = target.value;
+        render('pos');
+        return;
+      }
+      if (target.id === 'pos-customer-doc') {
+        posUiState.customerDoc = target.value;
+        return;
+      }
+      if (target.id === 'pos-delivery-date') {
+        posUiState.deliveryDateIso = target.value;
+        return;
+      }
+      if (target.id === 'pos-delivery-time') {
+        posUiState.deliveryTimeStr = target.value;
+        return;
+      }
+      if (target.id === 'pos-menu-search') {
+        posUiState.menuSearch = target.value;
+        render('pos');
+        return;
+      }
+      if (target.id === 'pos-discount-input') {
+        posUiState.discount = Math.max(0, Number(target.value) || 0);
+        syncFirstSplitPaymentWithDueNow();
+        render('pos');
+        return;
+      }
+      if (target.matches('#pos-checkout-form input[name="posPaymentCondition"]')) {
+        posUiState.paymentCondition = target.value;
+        syncFirstSplitPaymentWithDueNow();
+        render('pos');
+        return;
+      }
+      if (target.matches('[data-pos-split]')) {
+        const idx = Number(target.dataset.posSplit);
+        const sp = posUiState.splitPayments[idx];
+        if (sp) {
+          if (target.dataset.splitField === 'method') {
+            sp.method = target.value;
+            render('pos');
+            return;
+          }
+          if (target.dataset.splitField === 'amount') {
+            sp.amount = Math.max(0, Number(target.value) || 0);
+            const t = computeCartTotals();
+            const chip = document.getElementById('pos-payment-summary-chip');
+            if (chip) {
+              chip.innerHTML = `--&gt; Pago Agora: <strong>${money(t.paidNow)}</strong> | Líquido Real: <strong>${money(t.netNow)}</strong> | Troco: <strong>${money(t.changeAmount)}</strong> | Saldo Restante: <strong>${money(t.remainingAmount)}</strong>`;
+            }
+            return;
+          }
+        }
+      }
+      if (target.matches('#pos-checkout-form input[name="posFiscalChoice"]')) {
+        posUiState.fiscalChoice = target.value;
+        return;
+      }
+      if (target.id === 'pv-center-search') {
+        posUiState.pvSearchQuery = target.value;
+        render('pos');
+        return;
+      }
+      if (target.id === 'pv-center-filter') {
+        posUiState.pvFiscalFilter = target.value;
+        render('pos');
+        return;
+      }
+      if (target.id === 'shift-counted-cash') {
+        posUiState.physicalCashCounted = Math.max(0, Number(target.value) || 0);
+        return;
+      }
+      if (target.matches('[data-kds-pick]')) {
+        ordersUiState.checkedPickItems[target.dataset.kdsPick] = Boolean(target.checked);
+        return;
+      }
     } else if (target.id === 'pos-product') {
       const prod = currentProduct(target.value);
       if (!prod) return;
@@ -9810,6 +14898,189 @@
       if (opt && priceInput && Number(opt.dataset.price) > 0) {
         priceInput.value = Number(opt.dataset.price).toFixed(2);
       }
+    } else if (
+      target.id === 'inv-sector-select' ||
+      target.id === 'inv-operator-input' ||
+      target.id === 'inv-blind-search' ||
+      target.id === 'inv-session-select' ||
+      target.matches('[data-blind-line]') ||
+      target.id === 'loss-product' ||
+      target.id === 'loss-lot' ||
+      target.id === 'loss-input-qty' ||
+      target.id === 'loss-measure' ||
+      target.id === 'loss-notes' ||
+      target.matches('#loss-form input[name="reasonCode"]') ||
+      target.matches('#inv-homologate-adjustment-form input[name="reasonCode"]')
+    ) {
+      if (target.id === 'inv-sector-select') {
+        inventoryUiState.selectedSectorId = target.value;
+        render('losses');
+        return;
+      }
+      if (target.id === 'inv-operator-input') {
+        inventoryUiState.operatorName = target.value;
+        return;
+      }
+      if (target.id === 'inv-blind-search') {
+        inventoryUiState.searchBarcodeQuery = target.value;
+        render('losses');
+        return;
+      }
+      if (target.id === 'inv-session-select') {
+        inventoryUiState.selectedSessionId = target.value;
+        inventoryUiState.adjustingLineId = '';
+        render('losses');
+        return;
+      }
+      if (target.matches('[data-blind-line]')) {
+        const idx = Number(target.dataset.blindLine);
+        const lines = ensureBlindSectorLines(inventoryUiState.selectedSectorId);
+        const line = lines[idx];
+        if (line) {
+          const fld = target.dataset.blindField;
+          if (fld === 'closedQty') {
+            line.closedQty = Math.max(0, Number(target.value) || 0);
+            updateBlindCountLiveDom(idx);
+            return;
+          }
+          if (fld === 'looseQty') {
+            line.looseQty = Math.max(0, Number(target.value) || 0);
+            updateBlindCountLiveDom(idx);
+            return;
+          }
+          if (fld === 'closedFactor') {
+            line.closedFactor = Math.max(1, Number(target.value) || 1);
+            const opt = target.selectedOptions?.[0];
+            if (opt?.dataset?.label) line.closedLabel = opt.dataset.label;
+            updateBlindCountLiveDom(idx);
+            return;
+          }
+          if (fld === 'looseFactor') {
+            line.looseFactor = Math.max(0.001, Number(target.value) || 1);
+            const opt = target.selectedOptions?.[0];
+            if (opt?.dataset?.label) line.looseLabel = opt.dataset.label;
+            updateBlindCountLiveDom(idx);
+            return;
+          }
+        }
+      }
+      if (target.id === 'loss-product') {
+        inventoryUiState.quickLossProductId = target.value;
+        inventoryUiState.quickLossMeasureKey = 'uep';
+        render('losses');
+        return;
+      }
+      if (target.id === 'loss-lot') {
+        inventoryUiState.quickLossLotCode = target.value;
+        return;
+      }
+      if (target.id === 'loss-input-qty') {
+        inventoryUiState.quickLossInputQty = Math.max(0, Number(target.value) || 0);
+        return;
+      }
+      if (target.id === 'loss-measure') {
+        inventoryUiState.quickLossMeasureKey = target.value;
+        render('losses');
+        return;
+      }
+      if (target.id === 'loss-notes') {
+        inventoryUiState.quickLossNotes = target.value;
+        return;
+      }
+      if (target.matches('#loss-form input[name="reasonCode"]')) {
+        inventoryUiState.quickLossReasonCode = target.value;
+        return;
+      }
+      if (target.matches('#inv-homologate-adjustment-form input[name="reasonCode"]')) {
+        inventoryUiState.adjustingReasonCode = target.value;
+        return;
+      }
+    } else if (
+      target.id === 'express-product' ||
+      target.id === 'express-qty' ||
+      target.id === 'express-unit' ||
+      target.id === 'express-dest-reason'
+    ) {
+      if (target.id === 'express-product') {
+        expressUiState.productId = target.value;
+        expressUiState.unitKey = 'uep';
+        render('express');
+        return;
+      }
+      if (target.id === 'express-qty') {
+        expressUiState.qty = Math.max(0, Number(target.value) || 0);
+        return;
+      }
+      if (target.id === 'express-unit') {
+        expressUiState.unitKey = target.value;
+        return;
+      }
+      if (target.id === 'express-dest-reason') {
+        expressUiState.destOrReason = target.value;
+        return;
+      }
+    } else if (
+      target.id === 'pricing-product' ||
+      target.id === 'pricing-margin' ||
+      target.id === 'pricing-tax' ||
+      target.id === 'pricing-card' ||
+      target.id === 'pricing-app-fee' ||
+      target.id === 'pricing-pack-cost'
+    ) {
+      if (target.id === 'pricing-product') {
+        pricingUiState.selectedProductId = target.value;
+        pricingUiState.simulatedPriceOverride = 0;
+        render('pricing');
+        return;
+      }
+      if (target.id === 'pricing-margin') pricingUiState.targetMarginPct = Number(target.value) || 0;
+      if (target.id === 'pricing-tax') pricingUiState.taxRatePct = Number(target.value) || 0;
+      if (target.id === 'pricing-card') pricingUiState.cardFeePct = Number(target.value) || 0;
+      if (target.id === 'pricing-app-fee') pricingUiState.deliveryAppFeePct = Number(target.value) || 0;
+      if (target.id === 'pricing-pack-cost') pricingUiState.dispatchPackCost = Number(target.value) || 0;
+      render('pricing');
+      return;
+    } else if (target.id === 'dfc-bank-balance') {
+      payablesUiState.availableBankBalance = Math.max(0, Number(target.value) || 0);
+      render('payables');
+      return;
+    } else if (target.id === 'rbac-role-switcher') {
+      const nextRole = target.value;
+      if (!state.rbac) state.rbac = { activeRole: 'manager', managerPin: '1234' };
+      state.rbac.activeRole = RBAC_ROLES_META[nextRole] ? nextRole : 'manager';
+      saveData();
+      syncTopbarGovernanceChrome();
+      const targetPage = isPageAllowedForCurrentRole(activePage) ? activePage : 'dashboard';
+      showNotice(`Perfil RBAC alterado para: ${RBAC_ROLES_META[state.rbac.activeRole].label}.`);
+      render(targetPage);
+      return;
+    } else if (target.matches('[data-user-access]')) {
+      const member = (state.users || []).find((u) => u.id === target.dataset.userAccess);
+      if (member) {
+        const oldLevel = member.accessLevel;
+        member.accessLevel = target.value;
+        recordAuditLog('Governança RBAC', 'Alteração de Perfil de Usuário', `${member.name}: perfil alterado de "${oldLevel}" para "${target.value}".`, false);
+        saveData();
+        showNotice(`Perfil de acesso de ${member.name} atualizado!`);
+        render('users');
+      }
+      return;
+    } else if (target.id === 'audit-module-filter') {
+      usersUiState.auditModuleFilter = target.value;
+      render('users');
+      return;
+    } else if (target.id === 'clients-portfolio-search') {
+      clientsUiState.search = target.value;
+      render('clients');
+      return;
+    } else if (target.id === 'acc-period-select') {
+      settingsUiState.selectedPeriod = target.value;
+      render('settings');
+      return;
+    } else if (target.id === 'reports-sim-convert-nf') {
+      reportsUiState.convertReceiptsSim = Boolean(target.checked);
+      render('reports');
+      return;
     } else if (target.id === 'inverse-recipe-select') {
       selectedInverseRecipeId = target.value;
       render('mrp');
@@ -9839,6 +15110,14 @@
       document.getElementById('adjustment-fields').hidden = isReceipt;
       document.querySelector('#receipt-fields [name="purchaseQuantity"]').required = isReceipt;
       document.querySelector('#adjustment-fields [name="qty"]').required = !isReceipt;
+    } else if (target.id === 'pos-customer-select') {
+      posUiState.customerName = target.value;
+      const clientObj = (state.people || []).find((p) => p.role === 'Cliente' && p.name === target.value);
+      if (clientObj) {
+        posUiState.customerDoc = clientObj.type === 'pj' ? (clientObj.cnpj || '') : (clientObj.cpf || '');
+      }
+      render('pos');
+      return;
     } else if (target.matches('#pos-form [name="customer"]')) {
       const person = state.people.find((item) => item.name === target.value);
       const warning = document.getElementById('allergy-warning');
@@ -10230,6 +15509,176 @@
     } else if (action.dataset.action === 'pcp-cancel-cooking') {
       pcpUiState.activeTab = 'queue';
       render('production');
+    } else if (action.dataset.action === 'pcp-print-batch-label' || action.dataset.action === 'pcp-preview-print-current-label') {
+      const isCurrent = action.dataset.action === 'pcp-preview-print-current-label';
+      const queue = Array.isArray(state.pcpQueue) ? state.pcpQueue : [];
+      const activeOp = queue.find((o) => o.id === pcpUiState.selectedCookingOpId) || queue[0];
+      const rec = (state.recipes || []).find((r) => r.id === (action.dataset.recipe || activeOp?.recipeId)) || state.recipes[0];
+      const prod = currentProduct(rec?.productId || activeOp?.productId) || currentProduct('semi-brigadeiro-mass');
+      const lotCode = isCurrent
+        ? `L-${prod ? ensureProductCode(prod) : '040000015'}-${isoToday().replace(/-/g, '').slice(2)}`
+        : (action.dataset.lot || 'L-261201-04');
+      const weightG = isCurrent ? (Number(pcpUiState.cookingRealWeightG) || 4210) : (Number(action.dataset.weight) || 4210);
+      const loc = isCurrent ? (pcpUiState.cookingStorageLocation || 'Câmara Fria A') : (action.dataset.loc || 'Câmara Fria A');
+      const exp = isCurrent ? addDays(isoToday(), Number(prod?.shelfLifeDays) || 5) : (action.dataset.exp || addDays(isoToday(), 5));
+
+      const lblObj = {
+        id: makeId(),
+        layoutId: 'layout-anvisa-60x40',
+        sourceType: 'production',
+        productId: prod?.id || 'semi-brigadeiro-mass',
+        productCode9: prod ? formatProductCode9(ensureProductCode(prod)) : '02.00.00001',
+        productName: prod?.name || rec?.name || 'Batelada de Produção',
+        supplierLot: lotCode,
+        subLotCode: lotCode,
+        qtyFormatted: `${number(weightG, 0)} g`,
+        receivedDate: isoToday(),
+        openedDate: isoToday(),
+        originalExpiryDate: exp,
+        secondaryExpiryDate: exp,
+        temperatureBand: deriveTemperatureBand(loc, prod),
+        allergensText: deriveProductAllergenBanner(prod),
+        storageLocation: loc,
+        operator: activeOp?.responsible || user?.name || 'Maria Confeiteira',
+        copies: 1
+      };
+      if (!Array.isArray(state.printedLabels)) state.printedLabels = [];
+      state.printedLabels.unshift(lblObj);
+      saveData();
+      openPrintWindowForLabels([lblObj]);
+      showNotice(`Etiqueta térmica RDC 216 do lote ${lotCode} enviada para impressão!`);
+    } else if (action.dataset.action === 'switch-inventory-tab') {
+      inventoryUiState.activeTab = action.dataset.tab || 'blind_count';
+      render('losses');
+    } else if (action.dataset.action === 'inv-print-blind-sheet') {
+      openPrintWindowForBlindSheet(inventoryUiState.selectedSectorId);
+      showNotice('Folha padronizada de Contagem Cega (prancheta física sem saldo teórico) aberta para impressão!');
+    } else if (action.dataset.action === 'inv-toggle-add-extra') {
+      inventoryUiState.showAddExtraModal = !inventoryUiState.showAddExtraModal;
+      render('losses');
+    } else if (action.dataset.action === 'inv-save-blind-line') {
+      const lines = ensureBlindSectorLines(inventoryUiState.selectedSectorId);
+      const line = lines[Number(action.dataset.index)];
+      if (line) {
+        line.counted = true;
+        const prod = currentProduct(line.productId);
+        showNotice(`Contagem física de "${prod?.name || 'Item'}" salva (${number(computeBlindLineTotalUep(line), line.uep === 'un' ? 0 : 2)} ${line.uep}).`);
+        render('losses');
+      }
+    } else if (action.dataset.action === 'inv-recount-line') {
+      const lines = ensureBlindSectorLines(inventoryUiState.selectedSectorId);
+      const line = lines[Number(action.dataset.index)];
+      if (line) {
+        line.closedQty = 0;
+        line.looseQty = 0;
+        line.counted = false;
+        render('losses');
+      }
+    } else if (action.dataset.action === 'inv-finalize-blind-count') {
+      const sectorId = inventoryUiState.selectedSectorId;
+      const sectorMeta = KITCHEN_PHYSICAL_SECTORS.find((s) => s.id === sectorId) || KITCHEN_PHYSICAL_SECTORS[0];
+      const blindLines = ensureBlindSectorLines(sectorId);
+      if (!Array.isArray(state.inventorySessions)) state.inventorySessions = [];
+
+      const sessionCode = `INV-${isoToday().replace(/-/g, '')}-0${state.inventorySessions.length + 1}`;
+      const evaluatedLines = blindLines.map((bl) => {
+        const prod = currentProduct(bl.productId);
+        const countedQty = computeBlindLineTotalUep(bl);
+        const theoreticalQty = Number(prod?.stock) || 0;
+        const diffQty = Number((countedQty - theoreticalQty).toFixed(2));
+        const unitCostVal = prod ? (costPerUnit(prod.id) || computeBaseUnitCost(prod)) : 0;
+        const financialImpact = Number((diffQty * unitCostVal).toFixed(2));
+        let diffHint = '100% conforme';
+        if (Math.abs(diffQty) > 0.001) {
+          if (bl.looseFactor > 1 && Math.abs(diffQty) >= bl.looseFactor) {
+            diffHint = `~${(Math.abs(diffQty) / bl.looseFactor).toFixed(1)} unid. avulsas`;
+          } else {
+            diffHint = diffQty < 0 ? 'Falta física' : 'Sobra física';
+          }
+        }
+        return {
+          id: makeId(),
+          productId: bl.productId,
+          lotCode: bl.lotCode,
+          location: bl.location,
+          theoreticalQty,
+          countedQty,
+          closedQty: bl.closedQty,
+          closedLabel: bl.closedLabel,
+          closedFactor: bl.closedFactor,
+          looseQty: bl.looseQty,
+          looseLabel: bl.looseLabel,
+          looseFactor: bl.looseFactor,
+          uep: bl.uep,
+          unitCost: unitCostVal,
+          diffQty,
+          diffCommercialHint: diffHint,
+          financialImpact,
+          adjusted: Math.abs(diffQty) <= 0.001,
+          reasonCode: '05',
+          reasonLabel: ''
+        };
+      });
+
+      const newSession = {
+        id: makeId(),
+        code: sessionCode,
+        sectorId,
+        sectorLabel: sectorMeta.label,
+        operator: inventoryUiState.operatorName || 'Maria Confeiteira',
+        finishedAt: `${friendlyDate(isoToday())} - Agora`,
+        status: evaluatedLines.every((l) => l.adjusted) ? 'homologated' : 'pending_review',
+        lines: evaluatedLines,
+        extraConformCount: 0
+      };
+      state.inventorySessions.unshift(newSession);
+      inventoryUiState.selectedSessionId = newSession.id;
+      const firstDiv = evaluatedLines.find((l) => !l.adjusted);
+      inventoryUiState.adjustingLineId = firstDiv ? firstDiv.id : '';
+      inventoryUiState.activeTab = 'conciliation';
+      if (saveData()) {
+        showNotice(`Contagem cega finalizada! Sessão ${sessionCode} enviada para Conciliação Gerencial (Aba 2).`);
+        render('losses');
+      }
+    } else if (action.dataset.action === 'inv-open-adjust-modal') {
+      inventoryUiState.adjustingLineId = action.dataset.lineId || '';
+      render('losses');
+    } else if (action.dataset.action === 'inv-reject-recount') {
+      const sess = (state.inventorySessions || []).find((s) => s.id === action.dataset.sessionId);
+      if (sess) {
+        sess.status = 'recount_requested';
+        const blindLines = ensureBlindSectorLines(sess.sectorId || 'seco');
+        blindLines.forEach((bl) => { bl.counted = false; });
+        inventoryUiState.selectedSectorId = sess.sectorId || 'seco';
+        if (saveData()) {
+          showNotice(`Contagem ${sess.code} rejeitada! 2ª Contagem Cega obrigatória solicitada para o setor.`);
+          render('losses');
+        }
+      }
+    } else if (action.dataset.action === 'loss-reset-quick-form') {
+      inventoryUiState.quickLossInputQty = 100;
+      inventoryUiState.quickLossNotes = '';
+      render('losses');
+    } else if (action.dataset.action === 'express-select-op') {
+      const nextOp = action.dataset.op || 'finish_pan';
+      expressUiState.operation = nextOp;
+      if (nextOp === 'finish_pan') {
+        expressUiState.productId = 'semi-brigadeiro-mass';
+        expressUiState.qty = 450;
+        expressUiState.unitKey = 'uep';
+        expressUiState.destOrReason = 'Câmara Fria A';
+      } else if (nextOp === 'quick_loss') {
+        expressUiState.productId = 'semi-brigadeiro-mass';
+        expressUiState.qty = 250;
+        expressUiState.unitKey = 'uep';
+        expressUiState.destOrReason = '04';
+      } else {
+        expressUiState.productId = 'ingredient-sugar-25kg';
+        expressUiState.qty = 5000;
+        expressUiState.unitKey = 'uep';
+        expressUiState.destOrReason = 'Pote Hermético Seco (+30d)';
+      }
+      render('express');
     } else if (action.dataset.action === 'recipe-add-mass-line') {
       const draft = ensureDraftRecipe();
       draft.massItems.push({
@@ -10263,6 +15712,335 @@
       const idx = Number(action.dataset.index);
       draft.packagingItems.splice(idx, 1);
       render('recipes');
+    } else if (action.dataset.action === 'switch-pos-tab') {
+      posUiState.activeTab = action.dataset.tab || 'checkout';
+      render('pos');
+    } else if (action.dataset.action === 'pos-filter-menu-type') {
+      posUiState.menuTypeFilter = action.dataset.type || 'all';
+      render('pos');
+    } else if (action.dataset.action === 'pos-cart-add') {
+      const prod = currentProduct(action.dataset.productId);
+      if (prod) {
+        const existing = posUiState.cart.find((c) => c.productId === prod.id);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          posUiState.cart.push({
+            id: makeId(),
+            productId: prod.id,
+            qty: 1,
+            unitPrice: Number(prod.suggestedPrice || ensureSalePresentations(prod)[0]?.suggestedPrice || 10)
+          });
+        }
+        syncFirstSplitPaymentWithDueNow();
+        render('pos');
+      }
+    } else if (action.dataset.action === 'pos-cart-step') {
+      const idx = Number(action.dataset.index);
+      const delta = Number(action.dataset.delta) || 0;
+      const item = posUiState.cart[idx];
+      if (item) {
+        item.qty += delta;
+        if (item.qty <= 0) posUiState.cart.splice(idx, 1);
+        syncFirstSplitPaymentWithDueNow();
+        render('pos');
+      }
+    } else if (action.dataset.action === 'pos-cart-remove') {
+      posUiState.cart.splice(Number(action.dataset.index), 1);
+      syncFirstSplitPaymentWithDueNow();
+      render('pos');
+    } else if (action.dataset.action === 'pos-toggle-comodato-picker') {
+      posUiState.showComodatoPicker = !posUiState.showComodatoPicker;
+      render('pos');
+    } else if (action.dataset.action === 'pos-confirm-attach-comodato') {
+      const prodEl = document.getElementById('pos-comodato-prod');
+      const qtyEl = document.getElementById('pos-comodato-qty');
+      const retEl = document.getElementById('pos-comodato-return');
+      posUiState.attachedComodato = {
+        productId: prodEl?.value || 'comodato-bandeja-espelhada',
+        qty: Math.max(1, Number(qtyEl?.value) || 1),
+        returnDueDate: retEl?.value || addDays(isoToday(), 2)
+      };
+      posUiState.showComodatoPicker = false;
+      render('pos');
+    } else if (action.dataset.action === 'pos-remove-comodato') {
+      posUiState.attachedComodato = null;
+      render('pos');
+    } else if (action.dataset.action === 'pos-add-split-line') {
+      const t = computeCartTotals();
+      posUiState.splitPayments.push({
+        id: makeId(),
+        method: 'credit_1x',
+        amount: Math.max(0, Number((t.dueNow - t.paidNow).toFixed(2)))
+      });
+      render('pos');
+    } else if (action.dataset.action === 'pos-remove-split') {
+      if (posUiState.splitPayments.length > 1) {
+        posUiState.splitPayments.splice(Number(action.dataset.index), 1);
+        render('pos');
+      }
+    } else if (action.dataset.action === 'pos-save-as-quote') {
+      const totals = computeCartTotals();
+      const firstItem = posUiState.cart[0];
+      const costEst = posUiState.cart.reduce((s, c) => s + costPerUnit(c.productId) * Number(c.qty || 1), 0);
+      state.quotes.push({
+        id: makeId(),
+        event: `Orçamento PDV (${posUiState.channel})`,
+        customer: posUiState.customerName || 'Consumidor Final',
+        productId: firstItem?.productId || 'finished-brigadeiro-pote-3un',
+        qty: posUiState.cart.reduce((s, c) => s + Number(c.qty || 0), 0) || 1,
+        cost: costEst,
+        price: totals.total,
+        margin: totals.total > 0 ? ((totals.total - costEst) / totals.total) * 100 : 0
+      });
+      if (saveData()) {
+        showNotice(`Orçamento salvo com sucesso (${money(totals.total)}) sem movimentar estoque nem caixa!`);
+        render('quotes');
+      }
+    } else if (action.dataset.action === 'pv-toggle-receipt-preview') {
+      const id = action.dataset.id;
+      posUiState.inspectingReceiptPvId = posUiState.inspectingReceiptPvId === id ? '' : id;
+      render('pos');
+    } else if (action.dataset.action === 'pv-print-receipt') {
+      const pv = (state.salesOrders || []).find((p) => p.id === action.dataset.id);
+      if (pv) {
+        openPrintWindowForReceiptOrOrder(pv, 'receipt');
+        showNotice(`Recibo #${pv.receiptNumber} (${pv.code}) aberto para impressão 80mm / PDF!`);
+      }
+    } else if (action.dataset.action === 'pv-copy-whatsapp') {
+      const pv = (state.salesOrders || []).find((p) => p.id === action.dataset.id);
+      if (pv) {
+        const txt = formatOperationalReceiptText(pv);
+        navigator.clipboard?.writeText?.(txt).catch(() => {});
+        showNotice(`Recibo #${pv.receiptNumber} copiado e pronto para colar no WhatsApp do cliente!`);
+      }
+    } else if (action.dataset.action === 'pv-convert-fiscal-now') {
+      // IDEMPOTENT FISCAL CONVERSION: emits NFC-e / NF-e WITHOUT deducting stock or adding cash twice!
+      const pv = (state.salesOrders || []).find((p) => p.id === action.dataset.id);
+      if (pv && !pv.canceled) {
+        const isPjOrB2b = String(pv.customerDoc || '').replace(/\D/g, '').length === 14 || pv.fiscalStatus === 'pending_nfe';
+        const seqTail = String(pv.code || '0489').slice(-4);
+        pv.fiscalStatus = isPjOrB2b ? 'nfe_issued' : 'nfce_issued';
+        pv.fiscalKey = `3526 1214 5585 0001 90${isPjOrB2b ? '55' : '65'} 0010 0000 ${seqTail} 1928 3746 10`;
+        pv.fiscalDocLabel = isPjOrB2b
+          ? `NF-e DANFE #00${seqTail} Emitida (Idempotente — Estoque e Caixa preservados s/ duplicidade)`
+          : `NFC-e #00${seqTail} Autorizada SEFAZ (Idempotente — Estoque e Caixa preservados s/ duplicidade)`;
+        if (saveData()) {
+          showNotice(`🧾 Documento fiscal emitido para ${pv.code}! Regra de Ouro respeitada: zero baixa duplicada no estoque e zero duplicidade no caixa!`);
+          render(activePage);
+        }
+      }
+    } else if (action.dataset.action === 'pv-settle-remaining') {
+      const pv = (state.salesOrders || []).find((p) => p.id === action.dataset.id);
+      if (pv && !pv.canceled && Number(pv.remainingAmount) > 0) {
+        const paidRest = Number(pv.remainingAmount);
+        pv.paidAmount = Number((Number(pv.paidAmount || 0) + paidRest).toFixed(2));
+        pv.netAmount = Number((Number(pv.netAmount || 0) + paidRest).toFixed(2));
+        pv.remainingAmount = 0;
+        if (!Array.isArray(pv.payments)) pv.payments = [];
+        pv.payments.push({
+          method: 'pix',
+          label: 'Quitação Saldo Restante (Pix)',
+          amount: paidRest,
+          feeRate: 0,
+          feeAmount: 0,
+          netAmount: paidRest,
+          settlement: 'D+0'
+        });
+        const openLedger = (state.ledger || []).find((l) => !l.paid && (l.pvCode === pv.code || String(l.description || '').includes(pv.code)));
+        if (openLedger) {
+          openLedger.paid = true;
+        } else {
+          state.ledger.push({
+            id: makeId(),
+            kind: 'income',
+            pvCode: pv.code,
+            description: `Quitação Saldo Restante ${pv.code} (${pv.customerName})`,
+            amount: paidRest,
+            dueDate: isoToday(),
+            paid: true,
+            source: 'Venda'
+          });
+        }
+        if (saveData()) {
+          showNotice(`💰 Saldo restante de ${money(paidRest)} do pedido ${pv.code} recebido e quitado no turno atual (sem alterar estoque)!`);
+          render(activePage);
+        }
+      }
+    } else if (action.dataset.action === 'pv-return-comodato') {
+      const pv = (state.salesOrders || []).find((p) => p.id === action.dataset.id);
+      if (pv?.comodato && !pv.comodato.returned) {
+        const cp = currentProduct(pv.comodato.productId);
+        const rQty = Math.max(1, Number(pv.comodato.qty) || 1);
+        if (cp) {
+          updateProductStock(cp.id, rQty, 'loan_return', `Retorno de Comodato (11) do pedido ${pv.code} (${pv.customerName})`, {
+            commercialUnit: 'Retorno Comodato',
+            commercialQty: rQty,
+            commercialUnitValue: 0,
+            factorUsed: 1,
+            baseUnit: cp.unit || 'un',
+            baseQty: rQty,
+            baseUnitCost: computeBaseUnitCost(cp),
+            operator: state.cashShift?.operator || 'Recepção'
+          });
+          cp.loanedOutQty = Math.max(0, (Number(cp.loanedOutQty) || 0) - rQty);
+        }
+        pv.comodato.returned = true;
+        if (saveData()) {
+          showNotice(`↩️ Devolução registrada! ${rQty}x "${pv.comodato.name}" retornou ao estoque físico disponível.`);
+          render(activePage);
+        }
+      }
+    } else if (action.dataset.action === 'pv-cancel-reverse') {
+      const pv = (state.salesOrders || []).find((p) => p.id === action.dataset.id);
+      if (pv && !pv.canceled) {
+        assertPeriodOpenForDate(pv.dateIso || isoToday(), `Estorno do pedido ${pv.code}`);
+        requestManagerPinGuard('pv_cancel_reverse', `Estorno / Cancelamento do Pedido ${pv.code} (${pv.customerName} · ${money(pv.total)})`, {
+          pvId: pv.id,
+          defaultReason: `Solicitação de cancelamento/estorno do pedido ${pv.code}`
+        });
+        return;
+      }
+      if (false) {
+        // Reverse stock or cancel unstarted OP
+        if (pv.linkedOpCode) {
+          state.pcpQueue = (state.pcpQueue || []).filter((o) => o.code !== pv.linkedOpCode);
+        } else {
+          (pv.items || []).forEach((it) => {
+            const prod = currentProduct(it.productId);
+            if (!prod || it.typeCode === '10') return;
+            if (it.typeCode === '06' && Array.isArray(prod.kitComponents)) {
+              prod.kitComponents.forEach((comp) => {
+                const child = currentProduct(comp.productId);
+                if (child && child.movesStock !== false) {
+                  updateProductStock(child.id, Number(comp.qty) * Number(it.qty), 'reversal_in', `Estorno ${pv.code}`);
+                }
+              });
+            } else if (prod.movesStock !== false) {
+              updateProductStock(prod.id, Number(it.qty), 'reversal_in', `Estorno ${pv.code}`);
+            }
+          });
+        }
+        if (pv.comodato && !pv.comodato.returned) {
+          const cp = currentProduct(pv.comodato.productId);
+          if (cp) {
+            updateProductStock(cp.id, Number(pv.comodato.qty || 1), 'loan_return', `Estorno Comodato ${pv.code}`);
+            cp.loanedOutQty = Math.max(0, (Number(cp.loanedOutQty) || 0) - Number(pv.comodato.qty || 1));
+          }
+          pv.comodato.returned = true;
+        }
+        if (Number(pv.paidAmount) > 0) {
+          state.ledger.push({
+            id: makeId(),
+            kind: 'expense',
+            pvCode: pv.code,
+            description: `Estorno / Devolução ao Cliente ref. ${pv.code} (${pv.customerName})`,
+            amount: Number(pv.paidAmount),
+            dueDate: isoToday(),
+            paid: true,
+            source: 'Estorno PV'
+          });
+        }
+        pv.canceled = true;
+        pv.dispatchStatus = 'canceled';
+        pv.fiscalDocLabel = `Cancelado / Estornado (${pv.fiscalDocLabel})`;
+        if (saveData()) {
+          showNotice(`❌ Pedido ${pv.code} estornado com segurança: saldo devolvido ao estoque/PCP e lançamento de estorno gravado no caixa!`);
+          render(activePage);
+        }
+      }
+    } else if (action.dataset.action === 'pos-open-drawer-modal') {
+      posUiState.showDrawerModal = action.dataset.mode || '';
+      render('pos');
+    } else if (action.dataset.action === 'switch-orders-tab') {
+      ordersUiState.activeTab = action.dataset.tab || 'expedition';
+      render('orders');
+    } else if (action.dataset.action === 'kds-print-ticket') {
+      const pv = (state.salesOrders || []).find((p) => p.id === action.dataset.id);
+      if (pv) {
+        openPrintWindowForReceiptOrOrder(pv, 'kds');
+        showNotice(`Comanda de separação KDS do pedido ${pv.code} enviada para impressão!`);
+      }
+    } else if (action.dataset.action === 'kds-mark-dispatched') {
+      const pv = (state.salesOrders || []).find((p) => p.id === action.dataset.id);
+      if (pv && pv.dispatchStatus !== 'dispatched') {
+        const packProd = currentProduct(pv.dispatchPackProductId || 'packaging-sacola-kraft');
+        if (packProd && Number(packProd.stock) > 0) {
+          updateProductStock(packProd.id, -1, 'dispatch_packaging', `Baixa automática Embalagem de Despacho (07) · ${pv.code}`, {
+            commercialUnit: 'Sacola Despacho KDS',
+            commercialQty: 1,
+            commercialUnitValue: computeBaseUnitCost(packProd),
+            factorUsed: 1,
+            baseUnit: packProd.unit || 'un',
+            baseQty: -1,
+            baseUnitCost: computeBaseUnitCost(packProd),
+            operator: 'Expedição KDS'
+          });
+        }
+        pv.dispatchStatus = 'dispatched';
+        if (saveData()) {
+          showNotice(`✅ Pedido ${pv.code} despachado/entregue! 1x "${packProd?.name || 'Sacola Kraft M'}" (07) baixada automaticamente no estoque.`);
+          render('orders');
+        }
+      }
+    } else if (action.dataset.action === 'kds-send-scheduled-to-sep') {
+      const pv = (state.salesOrders || []).find((p) => p.id === action.dataset.id);
+      if (pv) {
+        pv.dispatchStatus = 'separating';
+        ordersUiState.activeTab = 'expedition';
+        if (saveData()) {
+          showNotice(`Encomenda ${pv.code} liberada para separação na Aba 1 (Expedição KDS)!`);
+          render('orders');
+        }
+      }
+    } else if (action.dataset.action === 'orders-new-future-in-pos') {
+      posUiState.channel = 'Encomenda Futura';
+      posUiState.deliveryDateIso = addDays(isoToday(), 2);
+      posUiState.paymentCondition = 'deposit_50';
+      posUiState.activeTab = 'checkout';
+      syncFirstSplitPaymentWithDueNow();
+      render('pos');
+    } else if (action.dataset.action === 'switch-pricing-tab') {
+      pricingUiState.activeTab = action.dataset.tab || 'channels';
+      render('pricing');
+    } else if (action.dataset.action === 'pricing-remove-fixed-cost') {
+      state.fixedCosts = (state.fixedCosts || []).filter((f) => f.id !== action.dataset.id);
+      if (saveData()) {
+        showNotice('Custo fixo removido do cálculo de Ponto de Equilíbrio.');
+        render('pricing');
+      }
+    } else if (action.dataset.action === 'switch-payables-tab') {
+      payablesUiState.activeTab = action.dataset.tab || 'titles';
+      render('payables');
+    } else if (action.dataset.action === 'payables-filter-kind') {
+      payablesUiState.filterKind = action.dataset.kind || 'all';
+      render('payables');
+    } else if (action.dataset.action === 'reconcile-bank-batch') {
+      const rec = (state.bankReconciliations || []).find((r) => r.id === action.dataset.id);
+      if (rec && rec.status !== 'reconciled') {
+        const diffLoss = Math.max(0, Number((rec.expectedNet - rec.actualBankCredited).toFixed(2)));
+        rec.status = 'reconciled';
+        if (diffLoss > 0) {
+          state.ledger.push({
+            id: makeId(),
+            kind: 'expense',
+            dreCategory: 'fixed_expense',
+            description: `Ajuste Conciliação Extrato: ${rec.channelLabel} (${rec.divergenceNote})`,
+            amount: diffLoss,
+            dueDate: isoToday(),
+            settlementDate: isoToday(),
+            paid: true,
+            source: 'Conciliação Bancária'
+          });
+        }
+        if (saveData()) {
+          showNotice(`Extrato conciliado! Diferença de ${money(diffLoss)} registrada e auditada para o saldo bancário bater 100%.`);
+          render('payables');
+        }
+      }
+    } else if (action.dataset.action === 'switch-reports-tab') {
+      reportsUiState.activeTab = action.dataset.tab || 'dre';
+      render('reports');
     } else if (action.dataset.action === 'toggle-ledger') {
       const item = state.ledger.find((entry) => entry.id === action.dataset.id);
       if (!item) throw new Error('Lançamento não encontrado.');
@@ -10275,7 +16053,7 @@
       purchasesUiState.entryMode = action.dataset.mode || 'manual';
       render('purchases');
     } else if (action.dataset.action === 'purchase-load-sample-xml') {
-      const sampleXml = `<nfeProc><NFe><infNFe><ide><nNF>0048210</nNF></ide><emit><xNome>Atacadão Distribuidora de Alimentos Ltda</xNome></emit><det nItem="1"><prod><xProd>Leite Condensado Integral 395g</xProd><uCom>CX24LT395</uCom><qCom>2</qCom><vProd>380.00</vProd></prod><rastro><nLote>LOTE-NESTLE-9482B</nLote><dVal>2027-08-15</dVal></rastro></det><det nItem="2"><prod><xProd>Pote Plástico 100ml</xProd><uCom>PCT50PT</uCom><qCom>1</qCom><vProd>21.00</vProd></prod></det><det nItem="3"><prod><xProd>Adesivo Redondo Logo</xProd><uCom>FL30AD</uCom><qCom>2</qCom><vProd>21.00</vProd></prod></det><cobr><dup><dVenc>${addDays(isoToday(), 15)}</dVenc></dup></cobr></infNFe></NFe></nfeProc>`;
+      const sampleXml = `<nfeProc><NFe><infNFe><ide><nNF>0048210</nNF></ide><emit><xNome>Atacadão Distribuidora de Alimentos Ltda</xNome></emit><det nItem="1"><prod><cProd>FORN-LC395-CX24</cProd><cEAN>7891000100103</cEAN><xProd>Leite Condensado Integral 395g</xProd><uCom>CX24LT395</uCom><qCom>2</qCom><vProd>380.00</vProd></prod><rastro><nLote>LOTE-NESTLE-9482B</nLote><dVal>2027-08-15</dVal></rastro></det><det nItem="2"><prod><cProd>EMB-PT100-50</cProd><cEAN>7897000000121</cEAN><xProd>Pote Plástico 100ml</xProd><uCom>PCT50PT</uCom><qCom>1</qCom><vProd>21.00</vProd></prod></det><det nItem="3"><prod><cProd>GRAF-AD30</cProd><cEAN>7897000000152</cEAN><xProd>Adesivo Redondo Logo</xProd><uCom>FL30AD</uCom><qCom>2</qCom><vProd>21.00</vProd></prod></det><cobr><dup><dVenc>${addDays(isoToday(), 15)}</dVenc></dup></cobr></infNFe></NFe></nfeProc>`;
       const parsed = parseNfeXmlToReceiptLines(sampleXml);
       purchasesUiState.supplierName = parsed.supplierName;
       purchasesUiState.invoiceNumber = parsed.invoiceNumber;
@@ -10637,6 +16415,304 @@
         showNotice(`Entrada concluída! Estoque abastecido (${summaryParts.join(' · ')}) e pronto para liberar as Ordens de Produção.`);
         render('mrp');
       }
+    } else if (action.dataset.action === 'pin-guard-cancel') {
+      pinGuardUiState.pendingOp = null;
+      pinGuardUiState.errorMsg = '';
+      render(activePage);
+    } else if (action.dataset.action === 'rbac-switch-to-manager') {
+      if (!state.rbac) state.rbac = { activeRole: 'manager', managerPin: '1234' };
+      state.rbac.activeRole = 'manager';
+      saveData();
+      syncTopbarGovernanceChrome();
+      showNotice('Simulador RBAC alternado para 👑 Gestor (Acesso Total).');
+      render(activePage);
+    } else if (action.dataset.action === 'switch-users-tab') {
+      usersUiState.activeTab = action.dataset.tab || 'team';
+      render('users');
+    } else if (action.dataset.action === 'export-audit-logs-csv') {
+      const rows = [
+        'ID;DATA_HORA;OPERADOR;PERFIL_RBAC;MODULO;ACAO;DETALHE;PIN_VALIDADO',
+        ...(state.auditLogs || []).map((l) => [
+          l.id,
+          l.timestamp,
+          (l.actor || '').replace(/;/g, ','),
+          l.role,
+          (l.module || '').replace(/;/g, ','),
+          (l.action || '').replace(/;/g, ','),
+          (l.detail || '').replace(/;/g, ','),
+          l.pinVerified ? 'SIM' : 'NAO'
+        ].join(';'))
+      ].join('\n');
+      if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL) {
+        const blob = new Blob([rows], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `auditoria_imutavel_kitchen_${isoToday()}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+      showNotice('Trilha de Auditoria Imutável exportada em CSV!');
+    } else if (action.dataset.action === 'recipe-delete-pin') {
+      const rec = (state.recipes || []).find((r) => r.id === action.dataset.id);
+      if (rec) {
+        requestManagerPinGuard('recipe_delete', `Exclusão da Ficha Técnica ${rec.code || ''} (${rec.name})`, {
+          recipeId: rec.id,
+          defaultReason: `Descontinuação de receita ${rec.code || rec.name}`
+        });
+      }
+    } else if (action.dataset.action === 'switch-clients-tab') {
+      clientsUiState.activeTab = action.dataset.tab || 'portfolio';
+      render('clients');
+    } else if (action.dataset.action === 'clients-filter-comodato') {
+      clientsUiState.filterComodato = action.dataset.filter || 'all';
+      render('clients');
+    } else if (action.dataset.action === 'client-start-pos-order') {
+      const cName = action.dataset.name || '';
+      const cObj = (state.people || []).find((p) => p.role === 'Cliente' && p.name === cName);
+      posUiState.customerName = cName;
+      posUiState.customerDoc = cObj ? (cObj.type === 'pj' ? (cObj.cnpj || '') : (cObj.cpf || '')) : '';
+      posUiState.activeTab = 'checkout';
+      const ov = findClientOverdueComodatos(cName);
+      if (ov.length) {
+        showNotice(`🚨 Atenção: ${cName} possui ${ov.length} Comodato(s) em atraso! Confira o alerta vermelho no topo do PDV.`, false);
+      }
+      render('pos');
+    } else if (action.dataset.action === 'switch-suppliers-tab') {
+      suppliersUiState.activeTab = action.dataset.tab || 'directory';
+      render('suppliers');
+    } else if (action.dataset.action === 'delete-supplier-depara') {
+      state.supplierSkuMappings = (state.supplierSkuMappings || []).filter((m) => m.id !== action.dataset.id);
+      if (saveData()) {
+        showNotice('Vínculo De-Para removido.');
+        render('suppliers');
+      }
+    } else if (action.dataset.action === 'switch-settings-tab') {
+      settingsUiState.activeTab = action.dataset.tab || 'fiscal';
+      render('settings');
+    } else if (action.dataset.action === 'topbar-offline-pill') {
+      if (isPageAllowedForCurrentRole('settings')) {
+        settingsUiState.activeTab = 'hardware_offline';
+        render('settings');
+      } else {
+        state.offlineModeSimulated = !state.offlineModeSimulated;
+        syncTopbarGovernanceChrome();
+        showNotice(state.offlineModeSimulated ? '🟠 Contingência Offline ativada! Vendas e apontamentos entram na fila local.' : '🟢 Conexão restabelecida!');
+        render(activePage);
+      }
+    } else if (action.dataset.action === 'offline-toggle-simulation') {
+      state.offlineModeSimulated = !state.offlineModeSimulated;
+      saveData();
+      syncTopbarGovernanceChrome();
+      showNotice(state.offlineModeSimulated
+        ? '🟠 Queda de internet simulada! Feche vendas no PDV ou aponte panelas no Kitchen Express para ver a Fila Offline PWA em ação.'
+        : '🟢 Rede online restabelecida! Clique em Sincronizar caso haja itens na fila.');
+      render(activePage);
+    } else if (action.dataset.action === 'offline-sync-now') {
+      const count = Array.isArray(state.offlineSyncQueue) ? state.offlineSyncQueue.length : 0;
+      state.offlineModeSimulated = false;
+      (state.salesOrders || []).forEach((pv) => {
+        if (String(pv.fiscalDocLabel || '').includes('Contingência Offline NFC-e')) {
+          pv.fiscalDocLabel = `NFC-e Contingência Transmitida & Autorizada SEFAZ (${pv.receiptNumber})`;
+        }
+      });
+      state.offlineSyncQueue = [];
+      if (count > 0) {
+        recordAuditLog('Contingência Offline PWA', 'Sincronização de Fila Local', `${count} operação(ões) offline sincronizadas com sucesso (PDV/SEFAZ/Bancada).`, false);
+      }
+      saveData();
+      syncTopbarGovernanceChrome();
+      showNotice(`🟢 Sincronização concluída! ${count} operação(ões) da fila offline transmitidas e conciliadas sem perda de dados.`);
+      render(activePage);
+    } else if (action.dataset.action === 'hw-test-sefaz') {
+      if (!state.hardwareIntegrations) state.hardwareIntegrations = {};
+      state.hardwareIntegrations.lastSefazPing = `Online · ${95 + Math.floor(Math.random() * 45)}ms (SEFAZ-${state.settings?.uf || 'SP'} Status 107 Serviço em Operação)`;
+      saveData();
+      showNotice(`⚡ Retorno SEFAZ: ${state.hardwareIntegrations.lastSefazPing}!`);
+      render('settings');
+    } else if (action.dataset.action === 'hw-test-scale') {
+      if (!state.hardwareIntegrations) state.hardwareIntegrations = {};
+      const sampleKg = (0.35 + Math.random() * 0.45).toFixed(3).replace('.', ',');
+      state.hardwareIntegrations.lastScaleReading = `${sampleKg} kg estável (WebSerial OK)`;
+      saveData();
+      showNotice(`⚖️ Leitura recebida da balança serial: ${state.hardwareIntegrations.lastScaleReading}!`);
+      render('settings');
+    } else if (action.dataset.action === 'hw-test-printer') {
+      showNotice('🖨️ Cupom de teste 80mm ESC/POS e etiqueta térmica 60×40mm RDC 216 enviados ao spooler local com sucesso!');
+    } else if (action.dataset.action === 'hw-simulate-delivery-order') {
+      const ch = action.dataset.channel || 'iFood App';
+      const prod = currentProduct('finished-brigadeiro-pote-3un') || menuProducts()[0];
+      const codes = nextPvSequenceCodes();
+      const qty = 3;
+      const unitPrice = Number(prod?.suggestedPrice || 12);
+      const total = Number((qty * unitPrice + 8).toFixed(2));
+      const feeAmt = ch.includes('iFood') ? Number((total * 0.12).toFixed(2)) : 0;
+      const netAmt = Number((total - feeAmt).toFixed(2));
+      if (prod && prod.movesStock !== false && Number(prod.stock) >= qty) {
+        updateProductStock(prod.id, -qty, 'sale', `Importação Automática ${ch} (${codes.pvCode})`);
+      }
+      const importedPv = {
+        id: makeId(),
+        code: codes.pvCode,
+        receiptNumber: codes.receiptCode,
+        createdAt: `${friendlyDate(isoToday())} - Agora`,
+        dateIso: isoToday(),
+        channel: ch,
+        saleProfile: 'standard',
+        isFutureOrder: false,
+        deliveryDateTime: `${friendlyDate(isoToday())} - Entrega Imediata (${ch})`,
+        customerName: ch.includes('iFood') ? 'Pedido iFood #8841 ( Fernanda L. )' : 'Pedido WhatsApp Bot ( Lucas M. )',
+        customerDoc: '',
+        items: [
+          { productId: prod?.id || 'finished-brigadeiro-pote-3un', code9: prod ? formatProductCode9(ensureProductCode(prod)) : '04.00.00015', name: prod?.shortAlias || prod?.name || 'Brigadeiro Pote', typeCode: '04', qty, unitPrice, subtotal: qty * unitPrice, fefoLot: 'FEFO Automático API' },
+          { productId: 'service-delivery-fee', code9: '10.00.00002', name: 'Taxa de Entrega Canal', typeCode: '10', qty: 1, unitPrice: 8.0, subtotal: 8.0, fefoLot: 'Serviço' }
+        ],
+        comodato: null,
+        subtotal: total,
+        discount: 0,
+        total,
+        paymentCondition: 'full',
+        paidAmount: total,
+        remainingAmount: 0,
+        feeTotal: feeAmt,
+        netAmount: netAmt,
+        payments: [{ method: 'online_app', label: `Pagamento Online (${ch})`, amount: total, feeRate: ch.includes('iFood') ? 12 : 0, feeAmount: feeAmt, netAmount: netAmt, settlement: ch.includes('iFood') ? 'D+7' : 'D+0' }],
+        stockProcessed: true,
+        financeProcessed: true,
+        stockTrackStatus: 'fefo_deducted',
+        stockTrackSummary: `Importado via Webhook ${ch} -> Enviado direto p/ Expedição KDS`,
+        linkedOpCode: '',
+        dispatchStatus: 'separating',
+        dispatchPackProductId: 'packaging-sacola-kraft',
+        dispatchPackLabel: '1x Sacola Kraft M (07.00.00050)',
+        fiscalStatus: 'nfce_issued',
+        fiscalKey: `3526 1214 5585 0001 9065 0010 0000 ${codes.seqNum} 1928 3746 10`,
+        fiscalDocLabel: `NFC-e #${codes.seqNum} Emitida Automaticamente via API`,
+        canceled: false
+      };
+      state.salesOrders.unshift(importedPv);
+      state.ledger.push({
+        id: makeId(),
+        kind: 'income',
+        dreCategory: 'revenue',
+        pvCode: codes.pvCode,
+        description: `Venda Integrada ${ch} · ${codes.pvCode}`,
+        amount: netAmt,
+        dueDate: isoToday(),
+        paid: !ch.includes('iFood'),
+        source: ch
+      });
+      recordAuditLog('Integração Delivery API', `Pedido Importado (${ch})`, `${codes.pvCode} (${money(total)}) injetado automaticamente na fila do KDS.`, false);
+      saveData();
+      ordersUiState.activeTab = 'expedition';
+      showNotice(`🛵 Pedido externo ${codes.pvCode} (${ch}) recebido via API, baixado no FEFO e enviado direto para a Expedição KDS!`);
+      render('orders');
+    } else if (action.dataset.action === 'accounting-lock-period') {
+      const ym = action.dataset.period || isoToday().slice(0, 7);
+      const dre = computeComprehensiveDreMetrics(false);
+      if (!Array.isArray(state.closedPeriods)) state.closedPeriods = [];
+      const existing = state.closedPeriods.find((c) => c.period === ym);
+      const payload = {
+        period: ym,
+        locked: true,
+        closedAt: `${friendlyDate(isoToday())} ${new Date().toTimeString().slice(0, 5)}`,
+        closedBy: user?.name || 'Titular / Gestor',
+        grossWithNf: dre.grossWithNf,
+        grossReceiptOnly: dre.grossReceiptOnly,
+        dasProvision: dre.taxProvisionDas,
+        netEconomicProfit: dre.netEconomicProfit,
+        note: `Competência ${ym} encerrada no DRE com provisão DAS.`
+      };
+      if (existing) Object.assign(existing, payload);
+      else state.closedPeriods.unshift(payload);
+      settingsUiState.selectedPeriod = ym;
+      recordAuditLog('Fechamento Contábil', 'Trava Mensal de Competência', `Competência ${ym} fechada (DAS ${money(dre.taxProvisionDas)} · Lucro Líquido ${money(dre.netEconomicProfit)}). Retroativos bloqueados.`, false);
+      saveData();
+      showNotice(`🔒 Competência ${ym} fechada com sucesso! Lançamentos e estornos retroativos neste mês estão travados.`);
+      render('settings');
+    } else if (action.dataset.action === 'accounting-unlock-period') {
+      const ym = action.dataset.period || isoToday().slice(0, 7);
+      requestManagerPinGuard('period_unlock', `Reabertura Excepcional da Competência Contábil ${ym}`, {
+        period: ym,
+        defaultReason: `Ajuste contábil autorizado na competência ${ym}`
+      });
+    } else if (action.dataset.action === 'accounting-download-package') {
+      const ym = action.dataset.period || settingsUiState.selectedPeriod || isoToday().slice(0, 7);
+      const pkg = buildAccountantMonthlyPackageObject(ym);
+      const jsonStr = JSON.stringify(pkg, null, 2);
+      if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL) {
+        const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `pacote_contabil_kitchen_${ym}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+      recordAuditLog('Contabilidade', 'Exportação do Pacote do Contador', `Pacote mensal ${ym} exportado (${pkg.inboundPurchaseXmlManifest.count} XMLs entrada, ${pkg.outboundFiscalDocumentsSefaz.count} NFC-e/NF-e saída, DAS ${money(pkg.dasTaxProvisionSimplesNacional.provisionedDasAmount)}).`, false);
+      saveData();
+      showNotice(`📦 Pacote Contábil de ${ym} baixado (.JSON) contendo XMLs de compra, chaves NFC-e/NF-e, turnos de caixa, DAS e DRE!`);
+    } else if (action.dataset.action === 'accounting-download-csv') {
+      const ym = action.dataset.period || settingsUiState.selectedPeriod || isoToday().slice(0, 7);
+      const pkg = buildAccountantMonthlyPackageObject(ym);
+      const dre = pkg.accrualDreAndInventoryValuation.dreSnapshot;
+      const csv = [
+        `PACOTE CONTABIL KITCHEN - COMPETENCIA;${ym}`,
+        `STATUS_TRAVA;${pkg.periodLocked ? 'FECHADA' : 'ABERTA'}`,
+        `FATURAMENTO_COM_NF;${dre.grossWithNf || 0}`,
+        `RECEITA_OPERACIONAL_RECIBO;${dre.grossReceiptOnly || 0}`,
+        `PROVISAO_DAS_SIMPLES;${dre.taxProvisionDas || 0}`,
+        `TAXAS_ADQUIRENTES_E_APPS;${dre.totalAcquirerAndAppFees || 0}`,
+        `CMV_CONSUMIDO_COMPETENCIA;${dre.totalAccrualCmv || 0}`,
+        `PERDAS_E_DESCARTES;${dre.totalLossesCost || 0}`,
+        `DESPESAS_FIXAS_OPERACIONAIS;${dre.fixedAndOpExpenses || 0}`,
+        `PRO_LABORE_FIXO;${dre.proLaboreFixed || 0}`,
+        `LUCRO_LIQUIDO_ECONOMICO;${dre.netEconomicProfit || 0}`,
+        `DISTRIBUICAO_LUCROS_SOCIOS;${dre.profitDistributions || 0}`,
+        `ESTOQUE_IMOBILIZADO_FINAL;${pkg.accrualDreAndInventoryValuation.immobilizedInventoryValue || 0}`
+      ].join('\n');
+      if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL) {
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `resumo_dre_das_kitchen_${ym}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+      showNotice(`📊 Resumo Fiscal & DRE da competência ${ym} exportado em CSV para a contabilidade!`);
+    } else if (action.dataset.action === 'tower-fefo-promo-pos') {
+      const prod = currentProduct(action.dataset.productId) || menuProducts()[0];
+      if (prod) {
+        const basePrice = Number(prod.suggestedPrice || 12);
+        const promoPrice = Number((basePrice * 0.85).toFixed(2));
+        const existing = posUiState.cart.find((c) => c.productId === prod.id);
+        if (existing) existing.qty += 1;
+        else posUiState.cart.push({ productId: prod.id, qty: 1, unitPrice: promoPrice });
+        posUiState.activeTab = 'checkout';
+        syncFirstSplitPaymentWithDueNow();
+        showNotice(`🏷️ Ação FEFO: "${prod.shortAlias || prod.name}" adicionado ao PDV com promoção relâmpago -15% (${money(promoPrice)}) p/ giro imediato!`);
+        render('pos');
+      }
+    } else if (action.dataset.action === 'tower-fefo-open-pcp') {
+      pcpUiState.activeTab = 'queue';
+      showNotice('🥣 Fila do PCP aberta para priorizar o consumo do lote próximo ao vencimento (FEFO)!');
+      render('production');
+    } else if (action.dataset.action === 'tower-open-conciliation') {
+      inventoryUiState.activeTab = 'conciliation';
+      render('losses');
+    } else if (action.dataset.action === 'tower-open-comodatos') {
+      ordersUiState.activeTab = 'comodatos';
+      render('orders');
+    } else if (action.dataset.action === 'tower-open-reconciliation') {
+      payablesUiState.activeTab = 'reconciliation';
+      render('payables');
     } else if (action.dataset.action === 'toggle-user-status') {
       if (!Array.isArray(state.users)) state.users = [];
       const member = state.users.find((entry) => entry.id === action.dataset.id);
@@ -10781,6 +16857,35 @@
       if (!Array.isArray(state.purchaseOrders) || !state.purchaseOrders.length) state.purchaseOrders = initialData(true).purchaseOrders;
       if (!Array.isArray(state.labelLayouts) || !state.labelLayouts.length) state.labelLayouts = initialData(true).labelLayouts;
       if (!Array.isArray(state.printedLabels) || !state.printedLabels.length) state.printedLabels = initialData(true).printedLabels;
+      if (!Array.isArray(state.inventorySessions) || !state.inventorySessions.length) state.inventorySessions = initialData(true).inventorySessions;
+      if (!state.cashShift || typeof state.cashShift !== 'object') state.cashShift = initialData(true).cashShift;
+      if (!Array.isArray(state.salesOrders) || !state.salesOrders.length) state.salesOrders = initialData(true).salesOrders;
+      if (!Array.isArray(state.fixedCosts) || !state.fixedCosts.length) state.fixedCosts = initialData(true).fixedCosts;
+      if (!Array.isArray(state.bankReconciliations) || !state.bankReconciliations.length) state.bankReconciliations = initialData(true).bankReconciliations;
+      const demoFallback = initialData(true);
+      if (!state.rbac || typeof state.rbac !== 'object') state.rbac = demoFallback.rbac;
+      if (!Array.isArray(state.auditLogs) || !state.auditLogs.length) state.auditLogs = demoFallback.auditLogs;
+      if (!Array.isArray(state.supplierSkuMappings) || !state.supplierSkuMappings.length) state.supplierSkuMappings = demoFallback.supplierSkuMappings;
+      if (!Array.isArray(state.supplierPriceHistory) || !state.supplierPriceHistory.length) state.supplierPriceHistory = demoFallback.supplierPriceHistory;
+      if (!Array.isArray(state.offlineSyncQueue)) state.offlineSyncQueue = [];
+      if (!state.hardwareIntegrations || typeof state.hardwareIntegrations !== 'object') state.hardwareIntegrations = demoFallback.hardwareIntegrations;
+      if (!Array.isArray(state.closedPeriods) || !state.closedPeriods.length) state.closedPeriods = demoFallback.closedPeriods;
+      if (Array.isArray(state.people)) {
+        for (const dp of demoFallback.people) {
+          if (!state.people.some((p) => p.id === dp.id || p.name === dp.name)) {
+            state.people.push(dp);
+          }
+        }
+      }
+      if (Array.isArray(state.productionOrders)) {
+        for (const dpo of demoFallback.productionOrders) {
+          if (!state.productionOrders.some((po) => po.id === dpo.id)) {
+            state.productionOrders.push(dpo);
+          }
+        }
+      }
+      window.addEventListener('online', () => { syncTopbarGovernanceChrome(); });
+      window.addEventListener('offline', () => { syncTopbarGovernanceChrome(); });
       if (!Array.isArray(state.inventoryMovements)) state.inventoryMovements = [];
       if (!Array.isArray(state.productionOrders) || !state.productionOrders.length) state.productionOrders = initialData(true).productionOrders;
       if (!Array.isArray(state.pcpQueue) || !state.pcpQueue.length) state.pcpQueue = initialData(true).pcpQueue;

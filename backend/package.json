@@ -9,6 +9,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
+    "db:init": "node src/database/initializeSchema.js",
     "migrate:tenant": "node src/database/migrateTenant.js",
     "migrate:registration-profile": "node src/database/migrateRegistrationProfile.js",
     "migrate:subscription": "node src/database/migrateSubscription.js",

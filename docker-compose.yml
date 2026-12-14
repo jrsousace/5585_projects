@@ -1,0 +1,23 @@
+services:
+  postgres-homolog:
+    image: postgres:18-alpine
+    container_name: postgres5585-homolog
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-root}
+      POSTGRES_DB: ${DB_NAME:-saas_financeiro_homolog}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres5585_homolog_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres5585_homolog_data:

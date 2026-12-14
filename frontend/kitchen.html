@@ -8,7 +8,7 @@
   <title>Kitchen · 5585 Projects</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="css/kitchen.css?v=39">
+  <link rel="stylesheet" href="css/kitchen.css?v=43">
 </head>
 <body>
   <header class="topbar">
@@ -17,17 +17,18 @@
       <span class="brand-copy"><strong>Kitchen</strong><small>by 5585 Projects</small></span>
     </a>
     <nav class="module-nav" aria-label="Módulos do Kitchen">
-      <div class="module-menu">
+      <button class="module-toggle" type="button" data-page="dashboard" title="Torre de Controle (Dashboard Executivo)">🗼 Torre</button>
+      <div class="module-menu" id="nav-menu-cadastros">
         <button class="module-toggle" type="button" aria-expanded="false" aria-controls="menu-cadastros">Cadastros <span class="chevron">▾</span></button>
         <div class="dropdown" id="menu-cadastros" hidden>
-          <button type="button" data-page="users">👤 Usuários</button>
-          <button type="button" data-page="clients">👥 Clientes</button>
-          <button type="button" data-page="suppliers">🏭 Fornecedores</button>
+          <button type="button" data-page="users">👤 Usuários, RBAC e Auditoria</button>
+          <button type="button" data-page="clients">👥 Clientes e Comodatos</button>
+          <button type="button" data-page="suppliers">🏭 Fornecedores, Lead Time e De-Para</button>
           <button type="button" data-page="products">📦 Produtos e insumos</button>
-          <button type="button" data-page="settings">⚙️ Fiscal e recebimentos</button>
+          <button type="button" data-page="settings">⚙️ Fiscal, Periféricos e Fechamento</button>
         </div>
       </div>
-      <div class="module-menu">
+      <div class="module-menu" id="nav-menu-producao">
         <button class="module-toggle" type="button" aria-expanded="false" aria-controls="menu-producao">Produção e estoque <span class="chevron">▾</span></button>
         <div class="dropdown" id="menu-producao" hidden>
           <button type="button" data-page="mrp">🛒 Lista de compras (MRP por Demanda)</button>
@@ -36,26 +37,27 @@
           <button type="button" data-page="movements">🔄 Movimentações de estoque</button>
           <button type="button" data-page="recipes">🧁 Fichas técnicas</button>
           <button type="button" data-page="production">🥣 Ordem de produção</button>
-          <button type="button" data-page="losses">⚠️ Perdas e quebras</button>
+          <button type="button" data-page="losses">📋 Inventário e Controle de Perdas</button>
+          <button type="button" data-page="express">⚡ Kitchen Express (Modo Bancada)</button>
         </div>
       </div>
-      <div class="module-menu">
+      <div class="module-menu" id="nav-menu-comercial">
         <button class="module-toggle" type="button" aria-expanded="false" aria-controls="menu-comercial">Comercial <span class="chevron">▾</span></button>
         <div class="dropdown" id="menu-comercial" hidden>
-          <button type="button" data-page="pos">🛍️ Frente de caixa</button>
-          <button type="button" data-page="orders">📅 Encomendas e entregas</button>
+          <button type="button" data-page="pos">🛍️ PDV, Caixa e Faturamento (PV)</button>
+          <button type="button" data-page="orders">📦 Expedição, Encomendas e Comodatos</button>
           <button type="button" data-page="quotes">🎉 Orçamentos para eventos</button>
         </div>
       </div>
-      <div class="module-menu">
+      <div class="module-menu" id="nav-menu-financeiro">
         <button class="module-toggle" type="button" aria-expanded="false" aria-controls="menu-financeiro">Financeiro <span class="chevron">▾</span></button>
         <div class="dropdown" id="menu-financeiro" hidden>
-          <button type="button" data-page="pricing">🧮 Precificação</button>
-          <button type="button" data-page="payables">💳 Contas a pagar e receber</button>
-          <button type="button" data-page="reports">📈 Fluxo de caixa e DRE</button>
+          <button type="button" data-page="pricing">🧮 Precificação, Canais e Break-even</button>
+          <button type="button" data-page="payables">💳 Contas, DFC Projetado e Conciliação</button>
+          <button type="button" data-page="reports">📈 DRE, Estoque Imobilizado e Impostos</button>
         </div>
       </div>
-      <div class="module-menu">
+      <div class="module-menu" id="nav-menu-crm">
         <button class="module-toggle" type="button" aria-expanded="false" aria-controls="menu-crm">Clientes e CRM <span class="chevron">▾</span></button>
         <div class="dropdown" id="menu-crm" hidden>
           <button type="button" data-page="crm">💚 Relacionamento e RFM</button>
@@ -64,6 +66,13 @@
       </div>
     </nav>
     <div class="topbar-end">
+      <button type="button" class="offline-top-pill is-online" id="offline-sync-pill" data-action="topbar-offline-pill" title="Status de Conectividade PWA e Fila Offline">🟢 Online</button>
+      <select id="rbac-role-switcher" class="rbac-top-select" aria-label="Perfil RBAC Ativo" title="Simulador de Perfil de Acesso (RBAC)">
+        <option value="manager">👑 Gestor</option>
+        <option value="bench_operator">👩‍🍳 Bancada</option>
+        <option value="cashier">🧾 Caixa</option>
+      </select>
+      <button type="button" class="express-top-btn" data-page="express" title="Modo Bancada Rápido (3 Cliques p/ Operador)">⚡ Modo Bancada</button>
       <button type="button" class="theme-toggle" id="btn-theme-toggle" title="Alternar tema claro/escuro" aria-label="Alternar tema claro ou escuro">
         <span id="theme-icon" aria-hidden="true">🌙</span>
       </button>
@@ -224,10 +233,17 @@
     </section>
   </template>
 
-  <!-- Template: Produção e Estoque · Perdas e Quebras -->
+  <!-- Template: Produção e Estoque · Inventário Periódico, Contagem Cega e Controle de Perdas -->
   <template id="tpl-kitchen-losses">
-    <section class="kitchen-view" data-kitchen-view="losses" aria-label="Produção e Estoque · Perdas e Quebras">
+    <section class="kitchen-view" data-kitchen-view="losses" aria-label="Produção e Estoque · Inventário e Controle de Perdas">
       <div data-template-slot="losses"></div>
+    </section>
+  </template>
+
+  <!-- Template: Produção e Estoque · Kitchen Express (Modo Bancada 3 Cliques) -->
+  <template id="tpl-kitchen-express">
+    <section class="kitchen-view" data-kitchen-view="express" aria-label="Produção e Estoque · Kitchen Express Modo Bancada">
+      <div data-template-slot="express"></div>
     </section>
   </template>
 
@@ -287,6 +303,6 @@
     </section>
   </template>
 
-  <script src="js/kitchen.js?v=39"></script>
+  <script src="js/kitchen.js?v=43"></script>
 </body>
 </html>

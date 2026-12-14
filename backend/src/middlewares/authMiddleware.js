@@ -118,6 +118,16 @@ const authMiddleware = async (req, res, next) => {
     };
     return next();
   } catch (error) {
+    const dbDown = typeof db.isDatabaseUnavailableError === 'function'
+      ? db.isDatabaseUnavailableError(error)
+      : ['ECONNREFUSED', 'ETIMEDOUT', 'ENOTFOUND', '57P01', '57P03', '08006'].includes(error?.code);
+    if (dbDown) {
+      console.error('Validação de sessão indisponível por falha de conexão ao PostgreSQL:', error.message);
+      return res.status(503).json({
+        code: 'DATABASE_UNAVAILABLE',
+        message: 'O serviço de banco de dados está temporariamente indisponível.'
+      });
+    }
     console.error('Erro ao validar status da conta:', error);
     return res.status(500).json({ message: 'Não foi possível validar a conta.' });
   }

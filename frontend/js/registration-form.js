@@ -1,5 +1,13 @@
 function registrationDigits(value) {
-  return value.replace(/\D/g, '');
+  return String(value || '').replace(/\D/g, '');
+}
+
+function normalizeBrazilianMobileDigits(value) {
+  const digits = registrationDigits(value);
+  if (digits.length === 13 && digits.startsWith('55')) {
+    return digits.slice(2);
+  }
+  return digits.slice(0, 11);
 }
 
 function isValidBrazilianCpf(value) {
@@ -69,6 +77,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
     typeInputs.forEach((input) => input.addEventListener('change', updateBusinessFields));
+    registerForm.addEventListener('reset', () => {
+      window.setTimeout(updateBusinessFields, 0);
+    });
     updateBusinessFields();
 
     document.getElementById('reg-cpf').addEventListener('input', (event) => {
@@ -88,10 +99,17 @@ document.addEventListener('DOMContentLoaded', () => {
       event.target.value = digits.length > 5 ? `${digits.slice(0, 5)}-${digits.slice(5)}` : digits;
       event.target.setCustomValidity('');
     });
-    for (const id of ['reg-phone', 'reg-birth-date']) {
-      document.getElementById(id).addEventListener('input', (event) => event.target.setCustomValidity(''));
-      document.getElementById(id).addEventListener('change', (event) => event.target.setCustomValidity(''));
-    }
+    const phoneInput = document.getElementById('reg-phone');
+    phoneInput.addEventListener('input', (event) => {
+      event.target.value = normalizeBrazilianMobileDigits(event.target.value);
+      event.target.setCustomValidity('');
+    });
+    phoneInput.addEventListener('change', (event) => {
+      event.target.value = normalizeBrazilianMobileDigits(event.target.value);
+      event.target.setCustomValidity('');
+    });
+    document.getElementById('reg-birth-date').addEventListener('input', (event) => event.target.setCustomValidity(''));
+    document.getElementById('reg-birth-date').addEventListener('change', (event) => event.target.setCustomValidity(''));
 
     registerForm.addEventListener('submit', (event) => {
       validatePersonalFields(registerForm);
@@ -125,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3')
             .replace(/\.(\d{3})(\d{1,2})$/, '.$1-$2');
         } else {
-          input.value = registrationDigits(input.value).slice(0, 11);
+          input.value = normalizeBrazilianMobileDigits(input.value);
         }
       });
       input.addEventListener('change', () => {

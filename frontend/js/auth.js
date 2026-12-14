@@ -31,6 +31,27 @@ document.addEventListener('DOMContentLoaded', () => {
   const registerEmail = document.getElementById('reg-email');
   const resendVerificationButton = document.getElementById('btn-resend-verification');
   const resendVerificationMessage = document.getElementById('resend-verification-message');
+  const requestedNextPath = new URLSearchParams(window.location.search).get('next');
+
+  // Se já houver sessão local ativa, valida no servidor e redireciona direto para o destino solicitado
+  if (!CONFIG.USE_MOCKS && typeof getActiveSession === 'function' && getActiveSession()) {
+    fetch(`${CONFIG.API_BASE_URL}/auth/session`, {
+      credentials: 'same-origin',
+      cache: 'no-store'
+    }).then(async (res) => {
+      if (res.status === 401 || res.status === 403) {
+        if (typeof clearStoredSession === 'function') clearStoredSession();
+        return;
+      }
+      if (!res.ok) return;
+      const activeUser = await res.json().catch(() => null);
+      if (activeUser && activeUser.id) {
+        localStorage.setItem('userData', JSON.stringify(activeUser));
+        if (activeUser.expiresAt) localStorage.setItem('sessionExpiresAt', activeUser.expiresAt);
+        window.location.replace(getLoginDestination(requestedNextPath));
+      }
+    }).catch(() => {});
+  }
 
   const showLogin = () => {
     loginForm.hidden = false;
@@ -75,7 +96,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const nome = document.getElementById('reg-name').value.trim();
     const tipoCadastro = registerForm.querySelector('input[name="tipo_cadastro"]:checked').value;
     const cpf = registrationDigits(document.getElementById('reg-cpf').value);
-    const telefone = `55${registrationDigits(document.getElementById('reg-phone').value)}`;
+    const phoneDigits = typeof normalizeBrazilianMobileDigits === 'function'
+      ? normalizeBrazilianMobileDigits(document.getElementById('reg-phone').value)
+      : registrationDigits(document.getElementById('reg-phone').value);
+    const telefone = `55${phoneDigits}`;
     const dataNascimento = document.getElementById('reg-birth-date').value;
     const logradouro = document.getElementById('reg-street').value.trim();
     const numero = document.getElementById('reg-number').value.trim();
@@ -108,6 +132,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const response = await fetch(`${CONFIG.API_BASE_URL}/auth/register`, {
         method: 'POST',
+        credentials: 'same-origin',
+        cache: 'no-store',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           nome,
@@ -132,9 +158,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const result = await readApiResponse(response, 'Não foi possível criar a conta.');
 
       registerForm.reset();
+      showLogin();
       loginEmail.value = email;
-      registerSuccess.textContent = result.message || 'Conta criada. Agora você já pode entrar.';
-      registerSuccess.hidden = false;
+      resendVerificationMessage.textContent = result.message || 'Conta criada. Confirme seu e-mail antes de entrar.';
+      if (result.emailSent === false) {
+        resendVerificationButton.hidden = false;
+      }
     } catch (error) {
       registerError.textContent = error instanceof TypeError
         ? 'Não foi possível conectar ao servidor. Tente novamente.'
@@ -167,6 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const apiResponse = await fetch(`${CONFIG.API_BASE_URL}/auth/login`, {
           method: 'POST',
           credentials: 'same-origin',
+          cache: 'no-store',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password })
         });
