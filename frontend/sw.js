@@ -1,4 +1,4 @@
-const CACHE_NAME = '5585-projects-v44';
+const CACHE_NAME = '5585-projects-v45';
 const ASSETS_TO_CACHE = [
   '/',
   '/admin',

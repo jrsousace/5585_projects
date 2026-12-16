@@ -9,7 +9,11 @@ const {
 } = require('../validation/registrationValidation');
 const { buildSubscription } = require('../utils/subscription');
 const { createAuthToken } = require('../utils/authTokens');
-const { getEmailConfiguration, sendVerificationEmail } = require('../utils/emailService');
+const emailService = require('../utils/emailService');
+const { getEmailConfiguration, sendVerificationEmail } = emailService;
+const isHomologEmailBypassEnabled = () =>
+  typeof emailService.isHomologEmailBypassEnabled === 'function' &&
+  emailService.isHomologEmailBypassEnabled();
 const { setSessionCookie, sessionDurationMs } = require('../utils/sessionCookie');
 const {
   loginKeys,
@@ -86,9 +90,12 @@ exports.register = async (req, res) => {
   let client;
   let transactionStarted = false;
   let verificationToken;
+  const autoVerifyHomolog = isHomologEmailBypassEnabled();
 
   try {
-    getEmailConfiguration();
+    if (!autoVerifyHomolog) {
+      getEmailConfiguration();
+    }
     client = await db.connect();
     await client.query('BEGIN');
     transactionStarted = true;
@@ -124,11 +131,12 @@ exports.register = async (req, res) => {
          (id_organizacao, nome, email, senha_hash, organization_role, access_level,
           email_verified,
           cpf, data_nascimento, telefone, logradouro, numero, complemento, bairro, municipio, uf, cep)
-       VALUES ($1, $2, $3, $4, 'owner', 'manager', FALSE, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+       VALUES ($1, $2, $3, $4, 'owner', 'manager', $15, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
        RETURNING id_usuario`,
       [
         organizationId, nome, email, senhaHash, cpf, dataNascimento, telefone,
-        logradouro, numero, complemento, bairro, municipio, uf, cep
+        logradouro, numero, complemento, bairro, municipio, uf, cep,
+        autoVerifyHomolog
       ]
     );
     const userId = insertUser.rows[0].id_usuario;
@@ -162,8 +170,27 @@ exports.register = async (req, res) => {
       );
     }
 
+    await client.query(
+      'INSERT INTO Conta (conta, id_cc, usuario_criacao, id_organizacao) VALUES ($1, $2, $3, $4)',
+      ['Carteira Principal', ccPessoal.rows[0].id_cc, userId, organizationId]
+    );
+
+    for (const tipoInvestimento of ['Renda Fixa', 'Renda Variável (Ações)', 'Fundos Imobiliários (FIIs)', 'Previdência Privada']) {
+      await client.query(
+        'INSERT INTO Tipo_Investimento (tipo, usuario_criacao, id_organizacao) VALUES ($1, $2, $3)',
+        [tipoInvestimento, userId, organizationId]
+      );
+    }
+
     await client.query('COMMIT');
     transactionStarted = false;
+    if (autoVerifyHomolog) {
+      return res.status(201).json({
+        emailSent: false,
+        emailVerifiedInHomolog: true,
+        message: 'Conta criada e confirmada automaticamente no ambiente de homologação local. Você já pode entrar.'
+      });
+    }
     try {
       await sendVerificationEmail(email, nome, verificationToken);
       return res.status(201).json({
@@ -243,8 +270,11 @@ exports.acceptInvitation = async (req, res) => {
   let client;
   let transactionStarted = false;
   let verificationToken;
+  const autoVerifyHomolog = isHomologEmailBypassEnabled();
   try {
-    getEmailConfiguration();
+    if (!autoVerifyHomolog) {
+      getEmailConfiguration();
+    }
     client = await db.connect();
     await client.query('BEGIN');
     transactionStarted = true;
@@ -287,14 +317,15 @@ exports.acceptInvitation = async (req, res) => {
          (id_organizacao, nome, email, senha_hash, organization_role, access_level,
           permissions, email_verified,
           cpf, data_nascimento, telefone, logradouro, numero, complemento, bairro, municipio, uf, cep)
-       VALUES ($1, $2, $3, $4, 'member', $5, $6, FALSE, $7, $8, $9, $10, $11, $12, $13, $14, $15)
+       VALUES ($1, $2, $3, $4, 'member', $5, $6, $17, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
        RETURNING id_usuario`,
       [
         invite.id_organizacao, personalData.nome, invite.email, senhaHash,
         invite.access_level, invite.permissions, personalData.cpf,
         personalData.data_nascimento, personalData.telefone, personalData.logradouro,
         personalData.numero, personalData.complemento, personalData.bairro,
-        personalData.municipio, personalData.uf, personalData.cep
+        personalData.municipio, personalData.uf, personalData.cep,
+        autoVerifyHomolog
       ]
     );
     verificationToken = await createAuthToken(client, newUser.rows[0].id_usuario, 'verify_email');
@@ -316,6 +347,13 @@ exports.acceptInvitation = async (req, res) => {
     );
     await client.query('COMMIT');
     transactionStarted = false;
+    if (autoVerifyHomolog) {
+      return res.status(201).json({
+        emailSent: false,
+        emailVerifiedInHomolog: true,
+        message: 'Convite aceito e confirmado automaticamente no ambiente de homologação local. Você já pode entrar.'
+      });
+    }
     try {
       await sendVerificationEmail(invite.email, personalData.nome, verificationToken);
       return res.status(201).json({

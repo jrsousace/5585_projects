@@ -1,6 +1,9 @@
 const crypto = require('crypto');
 const db = require('../config/db');
 const {
+  isAllowedPublicAppUrl
+} = require('../utils/emailService');
+const {
   isAccessLevel,
   permissionsForAccessLevel
 } = require('../middlewares/permissionMiddleware');
@@ -69,7 +72,7 @@ exports.createInvitation = async (req, res) => {
   const token = crypto.randomBytes(32).toString('base64url');
   const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
   const publicAppUrl = (process.env.PUBLIC_APP_URL || '').replace(/\/+$/, '');
-  if (!/^https:\/\//i.test(publicAppUrl)) {
+  if (!isAllowedPublicAppUrl(publicAppUrl)) {
     return res.status(503).json({ message: 'A URL pública segura da aplicação não está configurada.' });
   }
 

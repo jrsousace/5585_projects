@@ -1,5 +1,20 @@
 const nodemailer = require('nodemailer');
 
+function isLocalHomologMode() {
+  return process.env.HOMOLOG_LOCAL_MODE === 'true' &&
+    process.env.NODE_ENV !== 'production' &&
+    process.env.COOKIE_SECURE === 'false';
+}
+
+function isAllowedPublicAppUrl(appUrl) {
+  if (/^https:\/\//i.test(appUrl)) return true;
+  return isLocalHomologMode() && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(appUrl);
+}
+
+function isHomologEmailBypassEnabled() {
+  return isLocalHomologMode() && !process.env.SMTP_HOST;
+}
+
 function getEmailConfiguration() {
   const host = process.env.SMTP_HOST;
   const port = Number(process.env.SMTP_PORT || 587);
@@ -8,7 +23,7 @@ function getEmailConfiguration() {
   if (!host || !Number.isInteger(port) || port < 1 || port > 65535 || !from) {
     throw new Error('Configure SMTP_HOST, SMTP_PORT e MAIL_FROM.');
   }
-  if (!/^https:\/\//i.test(appUrl)) {
+  if (!isAllowedPublicAppUrl(appUrl)) {
     throw new Error('Configure PUBLIC_APP_URL com HTTPS.');
   }
   if (Boolean(process.env.SMTP_USER) !== Boolean(process.env.SMTP_PASS)) {
@@ -63,6 +78,9 @@ async function sendAccountEmail(email, name, token, purpose) {
 }
 
 module.exports = {
+  isLocalHomologMode,
+  isAllowedPublicAppUrl,
+  isHomologEmailBypassEnabled,
   getEmailConfiguration,
   sendVerificationEmail: (email, name, token) => sendAccountEmail(email, name, token, 'verify_email'),
   sendPasswordResetEmail: (email, name, token) => sendAccountEmail(email, name, token, 'reset_password')

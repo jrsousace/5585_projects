@@ -16,6 +16,8 @@
     "migrate:account-security": "node src/database/migrateAccountSecurity.js",
     "migrate:kitchen-inventory": "node src/database/migrateKitchenInventory.js",
     "promote:master": "node src/database/promoteMasterAccount.js",
+    "homolog:seed": "node src/database/seedAccounts.js",
+    "homolog:validate": "node src/database/validateHomologIntegrity.js",
     "test": "node --test"
   },
   "dependencies": {

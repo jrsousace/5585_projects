@@ -94,12 +94,23 @@ const appState = {
         ? { investments: [] }
         : {
             transactions: [],
-            groups: [],
+            costCenters: [
+              { id_cc: 'local-cc-1', centro_custo: 'Pessoal' },
+              { id_cc: 'local-cc-2', centro_custo: 'MEI / Empresa' }
+            ],
+            groups: [
+              { id_grupo: 'local-group-1', grupo: 'Despesas Fixas', id_cc: 'local-cc-1' }
+            ],
             categories: ['Moradia', 'Alimentação', 'Transporte', 'Saúde', 'Lazer']
-              .map((nome_categoria, index) => ({ id_categoria: `local-category-${index + 1}`, nome_categoria })),
-            accounts: [],
+              .map((nome_categoria, index) => ({ id_categoria: `local-category-${index + 1}`, nome_categoria, id_grupo: 'local-group-1' })),
+            accounts: [
+              { id_conta: 'local-account-1', conta: 'Carteira Principal', banco: null, num_conta: null }
+            ],
             paymentMethods: ['PIX', 'Dinheiro', 'Crédito', 'Débito']
-              .map((nome, index) => ({ id_forma_pg: `local-payment-${index + 1}`, nome }))
+              .map((forma_pagamento, index) => ({ id_forma_pg: `local-payment-${index + 1}`, nome: forma_pagamento, forma_pagamento })),
+            investmentTypes: ['Renda Fixa', 'Renda Variável (Ações)', 'Fundos Imobiliários (FIIs)', 'Previdência Privada']
+              .map((tipo, index) => ({ id_tipo_investimento: `local-invtype-${index + 1}`, id: `local-invtype-${index + 1}`, nome: tipo, tipo })),
+            goals: []
           };
     }
 
@@ -111,7 +122,7 @@ const appState = {
       if (moduleName === 'investments') {
         if (!Array.isArray(data.investments)) throw new Error('Invalid investments dataset');
       } else {
-        for (const collection of ['transactions', 'groups', 'categories', 'accounts', 'paymentMethods']) {
+        for (const collection of ['transactions', 'costCenters', 'groups', 'categories', 'accounts', 'paymentMethods', 'investmentTypes', 'goals']) {
           if (data[collection] === undefined) data[collection] = [];
           if (!Array.isArray(data[collection])) throw new Error('Invalid finance dataset');
         }
@@ -135,18 +146,22 @@ const appState = {
 
   async localDataRequest(endpoint, options) {
     const method = (options.method || 'GET').toUpperCase();
+    const txPutMatch = method === 'PUT' && /^\/budget\/transactions\/([^/]+)$/.exec(endpoint);
     const financeEndpoints = new Set([
       '/budget/transactions',
       '/budget/faturas',
       '/budget/assinaturas',
+      '/auxiliary/centros-custo',
       '/auxiliary/categorias',
       '/auxiliary/grupos',
       '/auxiliary/contas',
       '/auxiliary/formas-pagamento',
+      '/auxiliary/tipos-investimento',
+      '/auxiliary/metas',
       '/auxiliary/bancos'
     ]);
     const investmentEndpoint = endpoint === '/investments';
-    if (!financeEndpoints.has(endpoint) && !investmentEndpoint) return undefined;
+    if (!financeEndpoints.has(endpoint) && !investmentEndpoint && !txPutMatch) return undefined;
 
     const moduleName = investmentEndpoint ? 'investments' : 'budget';
     if (!this.hasModuleAccess(moduleName)) throw new Error('Você não tem permissão para acessar este módulo.');
@@ -162,10 +177,13 @@ const appState = {
         '/budget/transactions': data.transactions,
         '/budget/faturas': [],
         '/budget/assinaturas': [],
+        '/auxiliary/centros-custo': data.costCenters,
         '/auxiliary/categorias': data.categories,
         '/auxiliary/grupos': data.groups,
         '/auxiliary/contas': data.accounts,
         '/auxiliary/formas-pagamento': data.paymentMethods,
+        '/auxiliary/tipos-investimento': data.investmentTypes,
+        '/auxiliary/metas': data.goals,
         '/auxiliary/bancos': [
           { compe: '001', ispb: '00000000', nome_curto: 'BCO DO BRASIL S.A.', nome_completo: 'Banco do Brasil S.A.' },
           { compe: '033', ispb: '90400888', nome_curto: 'BCO SANTANDER (BRASIL) S.A.', nome_completo: 'Banco Santander (Brasil) S.A.' },
@@ -189,11 +207,24 @@ const appState = {
     const id = globalThis.crypto && typeof globalThis.crypto.randomUUID === 'function'
       ? globalThis.crypto.randomUUID()
       : `local-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    if (txPutMatch) {
+      const idx = data.transactions.findIndex((t) => t.id_transacao === txPutMatch[1]);
+      if (idx === -1) throw new Error('Transação não encontrada.');
+      data.transactions[idx] = { ...data.transactions[idx], ...payload };
+      this.writeLocalData('finance', data);
+      return data.transactions[idx];
+    }
     if (endpoint === '/budget/transactions') {
       const transaction = { ...payload, id_transacao: id };
       data.transactions.push(transaction);
       this.writeLocalData('finance', data);
       return transaction;
+    }
+    if (endpoint === '/auxiliary/centros-custo') {
+      const cc = { id_cc: id, centro_custo: payload.centro_custo || payload.nome };
+      data.costCenters.push(cc);
+      this.writeLocalData('finance', data);
+      return cc;
     }
     if (endpoint === '/auxiliary/categorias') {
       const category = { ...payload, id_categoria: id };
@@ -206,6 +237,31 @@ const appState = {
       data.groups.push(group);
       this.writeLocalData('finance', data);
       return group;
+    }
+    if (endpoint === '/auxiliary/formas-pagamento') {
+      const nome = payload.forma_pagamento || payload.nome;
+      const fp = { id_forma_pg: id, forma_pagamento: nome, nome };
+      data.paymentMethods.push(fp);
+      this.writeLocalData('finance', data);
+      return fp;
+    }
+    if (endpoint === '/auxiliary/tipos-investimento') {
+      const tipo = payload.tipo || payload.nome;
+      const ti = { id_tipo_investimento: id, id, tipo, nome: tipo };
+      data.investmentTypes.push(ti);
+      this.writeLocalData('finance', data);
+      return ti;
+    }
+    if (endpoint === '/auxiliary/metas') {
+      const goal = {
+        id_meta: id,
+        nome_meta: payload.nome_meta || payload.nome,
+        valor_alvo: Number(payload.valor_alvo ?? payload.alvo ?? 0),
+        saldo_acumulado: Number(payload.saldo_acumulado ?? payload.atual ?? 0)
+      };
+      data.goals.push(goal);
+      this.writeLocalData('finance', data);
+      return goal;
     }
     if (endpoint === '/auxiliary/contas') {
       const account = { ...payload, id_conta: id };
@@ -330,8 +386,7 @@ const appState = {
         { id_grupo: 'g2', grupo: 'Despesas Variáveis' }
       ];
     }
-    if (this.dataMode() === 'local') return this.localDataRequest('/auxiliary/grupos', {});
-    return [];
+    return this.fetchAuth('/auxiliary/grupos');
   },
 
   async fetchContas() {
@@ -345,7 +400,8 @@ const appState = {
 
   async fetchCentrosCusto() {
     if (CONFIG.USE_MOCKS) return [{ id: 'cc1', nome: 'Pessoal' }, { id: 'cc2', nome: 'Empresa' }];
-    return []; 
+    const rows = await this.fetchAuth('/auxiliary/centros-custo');
+    return rows.map((c) => ({ id: c.id_cc || c.id, id_cc: c.id_cc || c.id, nome: c.centro_custo || c.nome, centro_custo: c.centro_custo || c.nome }));
   },
 
   async fetchFormasPgto() {
@@ -361,7 +417,13 @@ const appState = {
       { id: 't3', nome: 'Fundos Imobiliários (FIIs)' },
       { id: 't4', nome: 'Previdência Privada' }
     ];
-    return []; 
+    const rows = await this.fetchAuth('/auxiliary/tipos-investimento');
+    return rows.map((t) => ({
+      id: t.id_tipo_investimento || t.id,
+      id_tipo_investimento: t.id_tipo_investimento || t.id,
+      nome: t.tipo || t.nome,
+      tipo: t.tipo || t.nome
+    }));
   },
 
   // --- MÓDULO DE FATURAS E IMPORTAÇÃO ---
@@ -411,7 +473,14 @@ const appState = {
         { id: 'm3', nome: 'Troca de Carro', alvo: 40000.00, atual: 40000.00, vinculo: 'none' }
       ];
     }
-    return [];
+    const rows = await this.fetchAuth('/auxiliary/metas');
+    return rows.map((m) => ({
+      id: m.id_meta || m.id,
+      nome: m.nome_meta || m.nome,
+      alvo: Number(m.valor_alvo ?? m.alvo ?? 0),
+      atual: Number(m.saldo_acumulado ?? m.atual ?? 0),
+      vinculo: 'none'
+    }));
   },
 
   async fetchOrcamentoMensal() {
@@ -423,8 +492,7 @@ const appState = {
 
   async salvarEntidadeSimples(endpoint, payload) {
     if (CONFIG.USE_MOCKS) return payload;
-    // const res = await this.fetchAuth(endpoint, { method: 'POST', body: JSON.stringify(payload) }); return res;
-    return payload; // Fallback mock
+    return this.fetchAuth(endpoint, { method: 'POST', body: JSON.stringify(payload) });
   }
 
 };

@@ -346,8 +346,9 @@ function abrirModalNovaTransacao(id = null) {
     }
 
     try {
-      await appState.fetchAuth('/budget/transactions', {
-        method: 'POST',
+      const endpoint = id ? `/budget/transactions/${encodeURIComponent(id)}` : '/budget/transactions';
+      await appState.fetchAuth(endpoint, {
+        method: id ? 'PUT' : 'POST',
         body: JSON.stringify(transacao)
       });
       modalBackdrop.style.display = 'none';
@@ -360,6 +361,47 @@ function abrirModalNovaTransacao(id = null) {
       alert('Erro ao salvar: ' + err.message);
       btn.disabled = false;
       btn.textContent = 'Salvar Transação';
+    }
+  });
+
+  modalBackdrop.style.display = 'flex';
+}
+
+function abrirModalPagarTransacao(id, valor) {
+  const modalBackdrop = document.getElementById('modal-backdrop');
+  const modalBody = document.getElementById('modal-body-content');
+  const tplForm = document.getElementById('tpl-form-pagar-transacao');
+  if (!tplForm) return;
+
+  document.getElementById('modal-title').textContent = 'Confirmar Pagamento';
+  modalBody.innerHTML = '';
+  modalBody.appendChild(tplForm.content.cloneNode(true));
+
+  document.getElementById('p-id').value = id || '';
+  document.getElementById('p-valor').value = Number(valor || 0).toFixed(2);
+  document.getElementById('p-data').value = new Date().toISOString().slice(0, 10);
+
+  const form = document.getElementById('form-pagar');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button');
+    btn.disabled = true;
+    try {
+      if (!CONFIG.USE_MOCKS) {
+        await appState.fetchAuth(`/budget/transactions/${encodeURIComponent(id)}`, {
+          method: 'PUT',
+          body: JSON.stringify({
+            valor_total: parseFloat(document.getElementById('p-valor').value),
+            data_pagamento: document.getElementById('p-data').value,
+            transacao_status: 'pago'
+          })
+        });
+      }
+      modalBackdrop.style.display = 'none';
+      document.dispatchEvent(new CustomEvent('routeChanged', { detail: { path: '/transacoes', route: { module: 'budget' } } }));
+    } catch (err) {
+      alert('Erro ao confirmar pagamento: ' + err.message);
+      btn.disabled = false;
     }
   });
 
@@ -575,8 +617,8 @@ async function abrirModalInvestimento(id = null) {
   const selectTipo = document.getElementById('i-tipo');
   tipos.forEach(t => {
     const opt = document.createElement('option');
-    opt.value = t.id;
-    opt.textContent = t.nome;
+    opt.value = t.id_tipo_investimento || t.id;
+    opt.textContent = t.tipo || t.nome;
     selectTipo.appendChild(opt);
   });
 
@@ -588,13 +630,18 @@ async function abrirModalInvestimento(id = null) {
     selectConta.appendChild(opt);
   });
   
-  if (id && CONFIG.USE_MOCKS) {
+  if (id) {
     const invs = await appState.fetchInvestimentos();
-    const i = invs.find(a => a.id === id);
+    const i = invs.find(a => (a.id_investimento || a.id) === id);
     if (i) {
-      document.getElementById('i-ativo').value = i.ativo;
-      document.getElementById('i-valor').value = i.valor_investido;
-      document.getElementById('i-indexador').value = i.indexador;
+      document.getElementById('i-ativo').value = i.ativo || '';
+      document.getElementById('i-valor').value = i.valor_investido || '';
+      if (i.data_aplicacao) document.getElementById('i-data-app').value = String(i.data_aplicacao).slice(0, 10);
+      if (i.vencimento) document.getElementById('i-vencimento').value = String(i.vencimento).slice(0, 10);
+      if (i.indexador) document.getElementById('i-indexador').value = i.indexador;
+      if (i.taxa_contratada != null) document.getElementById('i-taxa').value = i.taxa_contratada;
+      if (i.id_tipo_investimento) selectTipo.value = i.id_tipo_investimento;
+      if (i.id_conta) selectConta.value = i.id_conta;
     }
   }
 
@@ -605,11 +652,32 @@ async function abrirModalInvestimento(id = null) {
     btn.disabled = true;
     btn.textContent = 'Gravando...';
 
-    setTimeout(() => {
+    const payload = {
+      ativo: document.getElementById('i-ativo').value.trim(),
+      id_tipo_investimento: document.getElementById('i-tipo').value || null,
+      valor_investido: parseFloat(document.getElementById('i-valor').value),
+      data_aplicacao: document.getElementById('i-data-app').value,
+      indexador: document.getElementById('i-indexador').value || null,
+      taxa_contratada: document.getElementById('i-taxa').value ? parseFloat(document.getElementById('i-taxa').value) : null,
+      vencimento: document.getElementById('i-vencimento').value || null,
+      id_conta: document.getElementById('i-conta').value || null
+    };
+
+    try {
+      if (!CONFIG.USE_MOCKS) {
+        await appState.fetchAuth('/investments', {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+      }
       modalBackdrop.style.display = 'none';
       const event = new CustomEvent('routeChanged', { detail: { path: '/investimentos' } });
       document.dispatchEvent(event);
-    }, 500);
+    } catch (err) {
+      alert('Erro ao registrar investimento: ' + err.message);
+      btn.disabled = false;
+      btn.textContent = 'Salvar Investimento';
+    }
   });
 
   modalBackdrop.style.display = 'flex';
@@ -809,6 +877,7 @@ async function abrirModalNovaConta() {
 
     const payload = {
       conta: document.getElementById('c-nome').value,
+      codigo_banco: document.getElementById('c-banco-codigo').value || null,
       banco: document.getElementById('c-banco-nome').value || null, // Pode ser null para Carteira
       agencia: document.getElementById('c-agencia').value || null,
       num_conta: document.getElementById('c-num').value || null,
@@ -851,13 +920,26 @@ function abrirModalSimples(title, tipo) {
     e.preventDefault();
     const btn = form.querySelector('button');
     btn.disabled = true;
-    
-    // Aqui acionaríamos a API dependendo do `tipo`
-    setTimeout(() => {
+    const nome = document.getElementById('input-nome-simples').value.trim();
+
+    const routeMap = {
+      'Centros de Custo': { endpoint: '/auxiliary/centros-custo', payload: { centro_custo: nome } },
+      'Formas de Pagamento': { endpoint: '/auxiliary/formas-pagamento', payload: { forma_pagamento: nome } },
+      'Tipos de Investimento': { endpoint: '/auxiliary/tipos-investimento', payload: { tipo: nome } }
+    };
+
+    try {
+      const target = routeMap[tipo];
+      if (target && !CONFIG.USE_MOCKS) {
+        await appState.salvarEntidadeSimples(target.endpoint, target.payload);
+      }
       modalBackdrop.style.display = 'none';
       const event = new CustomEvent('routeChanged', { detail: { path: window.location.hash.replace('#', '') } });
       document.dispatchEvent(event);
-    }, 400); // Simulando o tempo de resposta da API
+    } catch (err) {
+      alert('Erro ao salvar: ' + err.message);
+      btn.disabled = false;
+    }
   });
 
   modalBackdrop.style.display = 'flex';
