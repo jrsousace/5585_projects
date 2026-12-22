@@ -9,6 +9,8 @@ const {
 } = require('../validation/registrationValidation');
 const { buildSubscription } = require('../utils/subscription');
 const { createAuthToken } = require('../utils/authTokens');
+const { applyPessoalPresetToOrganization } = require('../utils/pessoalPresetTaxonomy');
+const { ensureDinheiroFisicoPreset } = require('../utils/banksCatalog');
 const emailService = require('../utils/emailService');
 const { getEmailConfiguration, sendVerificationEmail } = emailService;
 const isHomologEmailBypassEnabled = () =>
@@ -142,26 +144,7 @@ exports.register = async (req, res) => {
     const userId = insertUser.rows[0].id_usuario;
     verificationToken = await createAuthToken(client, userId, 'verify_email');
 
-    const ccPessoal = await client.query(
-      'INSERT INTO Centro_Custo (centro_custo, usuario_criacao, id_organizacao) VALUES ($1, $2, $3) RETURNING id_cc',
-      ['Pessoal', userId, organizationId]
-    );
-    await client.query(
-      'INSERT INTO Centro_Custo (centro_custo, usuario_criacao, id_organizacao) VALUES ($1, $2, $3)',
-      ['MEI / Empresa', userId, organizationId]
-    );
-
-    const grupoFixa = await client.query(
-      'INSERT INTO Grupo (grupo, id_cc, usuario_criacao, id_organizacao) VALUES ($1, $2, $3, $4) RETURNING id_grupo',
-      ['Despesas Fixas', ccPessoal.rows[0].id_cc, userId, organizationId]
-    );
-
-    for (const categoria of ['Moradia', 'Alimentação', 'Transporte', 'Saúde', 'Lazer']) {
-      await client.query(
-        'INSERT INTO Categoria (nome_categoria, id_grupo, usuario_criacao, id_organizacao) VALUES ($1, $2, $3, $4)',
-        [categoria, grupoFixa.rows[0].id_grupo, userId, organizationId]
-      );
-    }
+    await applyPessoalPresetToOrganization(client, organizationId, userId);
 
     for (const formaPagamento of ['PIX', 'Dinheiro', 'Crédito', 'Débito', 'TED', 'Voucher']) {
       await client.query(
@@ -170,10 +153,7 @@ exports.register = async (req, res) => {
       );
     }
 
-    await client.query(
-      'INSERT INTO Conta (conta, id_cc, usuario_criacao, id_organizacao) VALUES ($1, $2, $3, $4)',
-      ['Carteira Principal', ccPessoal.rows[0].id_cc, userId, organizationId]
-    );
+    await ensureDinheiroFisicoPreset(client, organizationId, userId);
 
     for (const tipoInvestimento of ['Renda Fixa', 'Renda Variável (Ações)', 'Fundos Imobiliários (FIIs)', 'Previdência Privada']) {
       await client.query(

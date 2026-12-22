@@ -2,20 +2,8 @@ require('dotenv').config();
 const bcrypt = require('bcryptjs');
 const db = require('../config/db');
 const { permissionsForAccessLevel } = require('../middlewares/permissionMiddleware');
-
-const DEFAULT_BANKS = [
-  { compe: '001', ispb: '00000000', nome_curto: 'BCO DO BRASIL S.A.', nome_completo: 'Banco do Brasil S.A.' },
-  { compe: '033', ispb: '90400888', nome_curto: 'BCO SANTANDER (BRASIL) S.A.', nome_completo: 'Banco Santander (Brasil) S.A.' },
-  { compe: '077', ispb: '00416968', nome_curto: 'BANCO INTER', nome_completo: 'Banco Inter S.A.' },
-  { compe: '104', ispb: '00360305', nome_curto: 'CAIXA ECONOMICA FEDERAL', nome_completo: 'Caixa Econômica Federal' },
-  { compe: '208', ispb: '30306294', nome_curto: 'BANCO BTG PACTUAL S.A.', nome_completo: 'Banco BTG Pactual S.A.' },
-  { compe: '237', ispb: '60746948', nome_curto: 'BCO BRADESCO S.A.', nome_completo: 'Banco Bradesco S.A.' },
-  { compe: '260', ispb: '18236120', nome_curto: 'NU PAGAMENTOS S.A.', nome_completo: 'Nu Pagamentos S.A. - Instituição de Pagamento' },
-  { compe: '336', ispb: '31872495', nome_curto: 'BCO C6 S.A.', nome_completo: 'Banco C6 S.A.' },
-  { compe: '341', ispb: '60701190', nome_curto: 'ITAÚ UNIBANCO S.A.', nome_completo: 'Itaú Unibanco S.A.' },
-  { compe: '748', ispb: '01181521', nome_curto: 'BCO COOPERATIVO SICREDI S.A.', nome_completo: 'Banco Cooperativo Sicredi S.A.' },
-  { compe: '756', ispb: '02038232', nome_curto: 'BANCOOB / SICOOB', nome_completo: 'Banco Cooperativo Sicoob S.A.' }
-];
+const { applyPessoalPresetToOrganization } = require('../utils/pessoalPresetTaxonomy');
+const { upsertCuratedBanks, ensureDinheiroFisicoPreset } = require('../utils/banksCatalog');
 
 function computeCpf(base9) {
   const nums = base9.split('').map(Number);
@@ -31,32 +19,14 @@ function computeCpf(base9) {
 }
 
 async function seedTenantDefaults(client, organizationId, userId) {
-  const existingCc = await client.query(
-    'SELECT id_cc FROM Centro_Custo WHERE id_organizacao = $1 LIMIT 1',
+  await applyPessoalPresetToOrganization(client, organizationId, userId);
+  await ensureDinheiroFisicoPreset(client, organizationId, userId);
+
+  const existingFp = await client.query(
+    'SELECT 1 FROM Forma_Pagamento WHERE id_organizacao = $1 LIMIT 1',
     [organizationId]
   );
-  if (existingCc.rowCount > 0) return;
-
-  const ccPessoal = await client.query(
-    'INSERT INTO Centro_Custo (centro_custo, usuario_criacao, id_organizacao) VALUES ($1, $2, $3) RETURNING id_cc',
-    ['Pessoal', userId, organizationId]
-  );
-  await client.query(
-    'INSERT INTO Centro_Custo (centro_custo, usuario_criacao, id_organizacao) VALUES ($1, $2, $3)',
-    ['Operação Cozinha / Empresa', userId, organizationId]
-  );
-
-  const grupoFixa = await client.query(
-    'INSERT INTO Grupo (grupo, id_cc, usuario_criacao, id_organizacao) VALUES ($1, $2, $3, $4) RETURNING id_grupo',
-    ['Despesas Fixas', ccPessoal.rows[0].id_cc, userId, organizationId]
-  );
-
-  for (const cat of ['Moradia', 'Alimentação', 'Transporte', 'Saúde', 'Lazer']) {
-    await client.query(
-      'INSERT INTO Categoria (nome_categoria, id_grupo, usuario_criacao, id_organizacao) VALUES ($1, $2, $3, $4)',
-      [cat, grupoFixa.rows[0].id_grupo, userId, organizationId]
-    );
-  }
+  if (existingFp.rowCount > 0) return;
 
   for (const fp of ['PIX', 'Dinheiro', 'Crédito', 'Débito', 'TED', 'Voucher']) {
     await client.query(
@@ -64,11 +34,6 @@ async function seedTenantDefaults(client, organizationId, userId) {
       [fp, userId, organizationId]
     );
   }
-
-  await client.query(
-    'INSERT INTO Conta (conta, id_cc, codigo_banco, banco, usuario_criacao, id_organizacao) VALUES ($1, $2, $3, $4, $5, $6)',
-    ['Conta Principal Loja', ccPessoal.rows[0].id_cc, '260', 'NU PAGAMENTOS S.A.', userId, organizationId]
-  );
 
   for (const ti of ['Renda Fixa', 'Renda Variável (Ações)', 'Fundos Imobiliários (FIIs)', 'Previdência Privada']) {
     await client.query(
@@ -174,17 +139,7 @@ async function seedAccounts() {
   try {
     await client.query('BEGIN');
 
-    for (const bank of DEFAULT_BANKS) {
-      await client.query(
-        `INSERT INTO Bancos (compe, ispb, nome_curto, nome_completo)
-         VALUES ($1, $2, $3, $4)
-         ON CONFLICT (compe) DO UPDATE
-         SET ispb = EXCLUDED.ispb,
-             nome_curto = EXCLUDED.nome_curto,
-             nome_completo = EXCLUDED.nome_completo`,
-        [bank.compe, bank.ispb, bank.nome_curto, bank.nome_completo]
-      );
-    }
+    await upsertCuratedBanks(client);
 
     const activeExpiry = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString();
     const pastExpiry = new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString();

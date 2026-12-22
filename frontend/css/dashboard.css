@@ -398,3 +398,306 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted); 
 }
+
+/* =========================================
+   PLANILHA HIERÁRQUICA (CC > GRUPO > CATEGORIA)
+   ========================================= */
+.hierarchy-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.hierarchy-outline-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.hierarchy-sheet {
+  border: 1px solid var(--border-color);
+  border-collapse: collapse;
+}
+
+.hierarchy-sheet th,
+.hierarchy-sheet td {
+  border: 1px solid var(--border-color);
+  padding: 0.55rem 0.75rem;
+  vertical-align: middle;
+}
+
+.hierarchy-sheet thead th {
+  background: var(--bg-color);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+}
+
+.sheet-row-cc td {
+  background: rgba(22, 132, 91, 0.09);
+  font-weight: 700;
+}
+
+.sheet-row-grupo td {
+  background: rgba(148, 163, 184, 0.08);
+  font-weight: 600;
+}
+
+.sheet-row-categoria td {
+  background: var(--surface-color);
+  font-weight: 400;
+}
+
+.sheet-row-cc:hover td,
+.sheet-row-grupo:hover td,
+.sheet-row-categoria:hover td {
+  filter: brightness(0.98);
+}
+
+.sheet-cell-tree {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 240px;
+}
+
+.sheet-indent-grupo {
+  padding-left: 1.4rem;
+}
+
+.sheet-indent-cat {
+  padding-left: 3.1rem;
+}
+
+.sheet-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--surface-color);
+  color: var(--text-color);
+  font-size: 0.72rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sheet-toggle-btn:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.sheet-tree-guide {
+  color: var(--text-muted);
+  font-family: monospace;
+  font-size: 0.9rem;
+  user-select: none;
+}
+
+.sheet-level-pill {
+  display: inline-block;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sheet-level-cc {
+  background: rgba(22, 132, 91, 0.16);
+  color: var(--primary-color);
+}
+
+.sheet-level-grupo {
+  background: rgba(59, 130, 246, 0.14);
+  color: #3b82f6;
+}
+
+.sheet-level-cat {
+  background: rgba(148, 163, 184, 0.16);
+  color: var(--text-muted);
+}
+
+.sheet-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.sheet-btn-inline {
+  padding: 0.22rem 0.55rem !important;
+  min-height: 28px !important;
+  font-size: 0.78rem !important;
+}
+
+/* =========================================
+   MODAL AMPLO & PLANILHA DE REVISÃO OCR
+   ========================================= */
+.modal-card.modal-wide {
+  max-width: 1020px;
+  width: 96vw;
+}
+
+.ocr-review-table th,
+.ocr-review-table td {
+  padding: 0.4rem 0.5rem;
+  vertical-align: middle;
+}
+
+.ocr-review-table input[type="text"],
+.ocr-review-table input[type="date"],
+.ocr-review-table input[type="number"],
+.ocr-review-table select {
+  padding: 0.32rem 0.45rem;
+  min-height: 32px;
+  font-size: 0.82rem;
+  margin: 0;
+  width: 100%;
+}
+
+.ocr-row-low-conf td {
+  background: rgba(245, 158, 11, 0.09) !important;
+}
+
+.ocr-row-excluded td {
+  opacity: 0.45;
+}
+
+/* =========================================
+   BARRA DE PERÍODO (PRESET MÊS/ANO) & PLANILHA DE ORÇAMENTO
+   ========================================= */
+.period-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.period-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.period-nav-group input[type="month"],
+.period-filter-bar select,
+.period-filter-bar input[type="search"] {
+  margin: 0;
+  min-height: 34px;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.86rem;
+  width: auto;
+}
+
+.planning-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.planning-sheet-input {
+  width: 124px;
+  min-height: 30px;
+  padding: 0.25rem 0.5rem;
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 0.86rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+.planning-sheet-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(22, 132, 91, 0.18);
+}
+
+.planning-sheet-input.is-dirty {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.exec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.exec-pill-ok {
+  background: rgba(22, 132, 91, 0.14);
+  color: var(--success-color);
+}
+
+.exec-pill-warn {
+  background: rgba(245, 158, 11, 0.16);
+  color: #d97706;
+}
+
+.exec-pill-over {
+  background: rgba(194, 65, 75, 0.15);
+  color: var(--error-color);
+}
+
+.exec-pill-neutral {
+  background: rgba(148, 163, 184, 0.15);
+  color: var(--text-muted);
+}
+
+.ocr-origin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-left: 0.4rem;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: rgba(37, 99, 235, 0.12);
+  color: #2563eb;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.mini-progress-track {
+  width: 100%;
+  height: 6px;
+  background: var(--border-color);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 0.45rem;
+}
+
+.mini-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}

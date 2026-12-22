@@ -69,36 +69,126 @@
   <!-- Template: Dashboard (Home) -->
   <template id="tpl-dashboard">
     <div class="view-header">
-      <h1>Dashboard</h1>
-      <p>Bem-vindo ao seu painel financeiro.</p>
+      <div>
+        <h1>Dashboard</h1>
+        <p class="text-muted">Visão consolidada do período em comparação com seu orçamento planejado.</p>
+      </div>
+      <div class="period-nav-group">
+        <button type="button" class="btn btn-outline sheet-btn-inline" id="dash-prev-month" title="Mês anterior">◀</button>
+        <input type="month" id="dash-period-month" title="Competência Mês/Ano">
+        <button type="button" class="btn btn-outline sheet-btn-inline" id="dash-next-month" title="Próximo mês">▶</button>
+        <a href="#/metas" class="btn btn-outline sheet-btn-inline" data-link>🎯 Planejar</a>
+      </div>
     </div>
-    <div class="dashboard-cards">
+    <div class="planning-kpi-grid">
       <div class="card card-featured">
-        <h3>Saldo Atual</h3>
+        <h3>Resultado do Período</h3>
         <p class="h2">R$ <span id="dash-saldo">0,00</span></p>
+        <small style="color: rgba(255,255,255,0.78); font-size: 0.78rem;" id="dash-receita-sub">Receitas: R$ 0,00</small>
       </div>
       <div class="card">
-        <h3 class="text-muted">Despesas (Mês)</h3>
+        <h3 class="text-muted">Despesas Executadas</h3>
         <p class="h2" style="color: var(--error-color);">R$ <span id="dash-despesas">0,00</span></p>
+        <small class="text-muted" id="dash-teto-sub">Orçado no mês: R$ 0,00</small>
+        <div class="mini-progress-track">
+          <div id="dash-plan-bar" class="mini-progress-fill" style="width: 0%; background: var(--success-color);"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="text-muted">Validação Orçamentária</h3>
+        <p class="h3" id="dash-plan-status" style="margin-top: 0.35rem;">Carregando...</p>
+        <small class="text-muted" id="dash-plan-detail">Compare o realizado com o planejamento do mês.</small>
       </div>
     </div>
     
     <div class="card mt-4">
-      <h3>Resumo de Despesas</h3>
+      <h3>Distribuição de Despesas do Período</h3>
       <div class="chart-container" style="position: relative; height:300px; width:100%">
         <canvas id="expensesChart"></canvas>
       </div>
     </div>
   </template>
 
-  <!-- Template: Orçamento Doméstico -->
+  <!-- Template: Transações (com OCR + Filtro Mês/Ano + Referência do Orçamento Planejado) -->
   <template id="tpl-orcamento">
     <div class="view-header">
-      <h1>Transações</h1>
-      <button class="btn" data-action="nova-transacao">Nova Transação</button>
+      <div>
+        <h1>Transações</h1>
+        <p class="text-muted">Lançamentos manuais e documentos assimilados via OCR confrontados com o orçamento do período.</p>
+      </div>
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end;">
+        <button type="button" class="btn btn-outline" data-action="importar-fatura" style="display: flex; align-items: center; gap: 0.45rem;">
+          <span>📄</span> Importar Documento (OCR)
+        </button>
+        <button type="button" class="btn" data-action="nova-transacao">+ Nova Transação</button>
+      </div>
+    </div>
+
+    <!-- Barra de Filtro de Período (Preset Mês/Ano Atual) -->
+    <div class="period-filter-bar mt-4">
+      <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;">
+        <strong style="font-size: 0.84rem;">Período:</strong>
+        <select id="tx-period-mode" title="Escopo do Período">
+          <option value="month" selected>Mês / Ano</option>
+          <option value="year">Ano Inteiro</option>
+          <option value="all">Todo o Histórico</option>
+        </select>
+        <div class="period-nav-group" id="tx-month-nav-wrap">
+          <button type="button" class="btn btn-outline sheet-btn-inline" id="tx-prev-month" title="Mês anterior">◀</button>
+          <input type="month" id="tx-period-month">
+          <button type="button" class="btn btn-outline sheet-btn-inline" id="tx-next-month" title="Próximo mês">▶</button>
+        </div>
+        <select id="tx-filter-cc" title="Filtrar Centro de Custo">
+          <option value="">Todos os Centros de Custo</option>
+        </select>
+        <select id="tx-filter-tipo" title="Filtrar Tipo">
+          <option value="">Receitas + Despesas</option>
+          <option value="despesa">Somente Despesas</option>
+          <option value="receita">Somente Receitas</option>
+        </select>
+        <select id="tx-filter-status" title="Filtrar Status">
+          <option value="">Todos os Status</option>
+          <option value="pago">Pago / Liquidado</option>
+          <option value="pendente">Pendente / Em Fatura</option>
+        </select>
+      </div>
+      <div style="min-width: 200px; flex: 1; max-width: 280px;">
+        <input type="search" id="tx-search-input" placeholder="🔍 Buscar descrição ou categoria..." style="width: 100%;">
+      </div>
+    </div>
+
+    <!-- Faixa de Referência do Orçamento Planejado para o Período Filtrado -->
+    <div class="planning-kpi-grid" id="tx-budget-reference-strip">
+      <div class="card" style="padding: 0.9rem 1.1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span class="text-muted" style="font-size: 0.8rem; font-weight: 600;">RECEITAS NO PERÍODO</span>
+          <span id="tx-ref-rec-badge" class="exec-pill exec-pill-neutral">0%</span>
+        </div>
+        <p style="font-size: 1.15rem; font-weight: 700; color: var(--success-color); margin: 0.3rem 0 0.1rem;" id="tx-ref-rec-exec">R$ 0,00</p>
+        <small class="text-muted" id="tx-ref-rec-plan">Planejado: R$ 0,00</small>
+      </div>
+      <div class="card" style="padding: 0.9rem 1.1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span class="text-muted" style="font-size: 0.8rem; font-weight: 600;">DESPESAS vs. TETO ORÇADO</span>
+          <span id="tx-ref-desp-badge" class="exec-pill exec-pill-neutral">Sem plano</span>
+        </div>
+        <p style="font-size: 1.15rem; font-weight: 700; color: var(--error-color); margin: 0.3rem 0 0.1rem;" id="tx-ref-desp-exec">R$ 0,00</p>
+        <small class="text-muted" id="tx-ref-desp-plan">Teto planejado: R$ 0,00</small>
+        <div class="mini-progress-track">
+          <div id="tx-ref-desp-bar" class="mini-progress-fill" style="width: 0%; background: var(--success-color);"></div>
+        </div>
+      </div>
+      <div class="card" style="padding: 0.9rem 1.1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span class="text-muted" style="font-size: 0.8rem; font-weight: 600;">SALDO &amp; VALIDAÇÃO DO PERÍODO</span>
+          <a href="#/metas" data-link style="font-size: 0.76rem; color: var(--primary-color); text-decoration: none; font-weight: 600;">Ajustar Plano →</a>
+        </div>
+        <p style="font-size: 1.15rem; font-weight: 700; margin: 0.3rem 0 0.1rem;" id="tx-ref-resultado">R$ 0,00</p>
+        <small class="text-muted" id="tx-ref-folga">Folga no orçamento: R$ 0,00</small>
+      </div>
     </div>
     
-    <div class="card mt-4">
+    <div class="card">
       <div class="table-responsive">
         <table class="data-table">
           <thead>
@@ -106,7 +196,7 @@
               <th>Data</th>
               <th>Descrição</th>
               <th>Categoria</th>
-              <th>Forma PG</th>
+              <th>Conta / Cartão</th>
               <th>Valor</th>
               <th>Ações</th>
             </tr>
@@ -119,99 +209,168 @@
     </div>
   </template>
 
-  <!-- Template: Orçamentos / Metas -->
+  <!-- Template: Orçamentos / Metas (Planilha Hierárquica + Aba de Metas) -->
   <template id="tpl-metas">
     <div class="view-header">
       <div>
         <h1>Orçamentos e Metas</h1>
-        <p class="text-muted">Planeje seus limites mensais e acompanhe seus grandes objetivos.</p>
+        <p class="text-muted">Elabore o planejamento em planilha retrátil, valide a execução por Mês/Ano e acompanhe seus objetivos.</p>
       </div>
     </div>
     
-    <div class="tabs-container" style="border-bottom: 1px solid var(--border-color); margin-bottom: var(--spacing-lg); display: flex; gap: 1rem; overflow-x: auto;">
-      <button class="btn-tab active" data-target="tab-orc-mensal" style="background: none; border: none; border-bottom: 2px solid var(--primary-color); padding: 0.5rem 1rem; color: var(--text-color); font-weight: 600; cursor: pointer; white-space: nowrap;">Orçamento Mensal</button>
-      <button class="btn-tab" data-target="tab-metas-longo" style="background: none; border: none; border-bottom: 2px solid transparent; padding: 0.5rem 1rem; color: var(--text-muted); font-weight: 500; cursor: pointer; white-space: nowrap;">Metas de Longo Prazo</button>
+    <div class="tabs-container" style="border-bottom: 1px solid var(--border-color); margin-bottom: var(--spacing-md); display: flex; gap: 1rem; overflow-x: auto;">
+      <button type="button" class="btn-tab active" data-target="tab-orc-mensal" style="background: none; border: none; border-bottom: 2px solid var(--primary-color); padding: 0.55rem 1rem; color: var(--text-color); font-weight: 600; cursor: pointer; white-space: nowrap;">📊 Planejamento &amp; Execução (Planilha)</button>
+      <button type="button" class="btn-tab" data-target="tab-metas-longo" style="background: none; border: none; border-bottom: 2px solid transparent; padding: 0.55rem 1rem; color: var(--text-muted); font-weight: 500; cursor: pointer; white-space: nowrap;">🎯 Metas e Objetivos</button>
     </div>
 
-    <!-- TAB: Orçamento Mensal -->
+    <!-- TAB 1: Planilha de Planejamento & Validação de Execução -->
     <div id="tab-orc-mensal" class="tab-pane">
-      <div class="dashboard-cards" style="margin-bottom: var(--spacing-lg);">
-        <div class="card card-featured">
-          <h3>Planejado vs Realizado</h3>
-          <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: var(--spacing-sm);">
-            <div>
-              <p class="text-muted text-meta" style="color: rgba(255,255,255,0.7) !important;">Gasto Atual</p>
-              <p class="h2">R$ <span id="orc-gasto">0,00</span></p>
-            </div>
-            <div style="text-align: right;">
-              <p class="text-muted text-meta" style="color: rgba(255,255,255,0.7) !important;">Teto Mensal</p>
-              <p class="h3" style="color: white; font-weight: normal;">R$ <span id="orc-teto">0,00</span></p>
-            </div>
+      <div class="period-filter-bar">
+        <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;">
+          <strong style="font-size: 0.84rem;">Competência:</strong>
+          <div class="period-nav-group">
+            <button type="button" class="btn btn-outline sheet-btn-inline" id="plan-prev-month" title="Mês anterior">◀</button>
+            <input type="month" id="plan-period-month">
+            <button type="button" class="btn btn-outline sheet-btn-inline" id="plan-next-month" title="Próximo mês">▶</button>
           </div>
-          <div style="width: 100%; background-color: rgba(255,255,255,0.2); height: 8px; border-radius: 4px; margin-top: 1rem; overflow: hidden;">
-            <div id="orc-progress-bar" style="width: 0%; height: 100%; background-color: var(--success-color); transition: width 0.5s ease, background-color 0.5s;"></div>
+          <select id="plan-filter-cc" title="Filtrar Centro de Custo">
+            <option value="">Todos os Centros de Custo</option>
+          </select>
+          <select id="plan-save-scope" title="Como gravar os valores editados na planilha">
+            <option value="mes">Gravar para o Mês Selecionado</option>
+            <option value="base">Gravar como Base Mensal Padrão (Recorrente)</option>
+          </select>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;">
+          <button type="button" class="btn btn-outline sheet-btn-inline" id="btn-plan-copy-prev" title="Copiar valores efetivos do mês anterior para este mês">📋 Copiar Mês Anterior</button>
+          <button type="button" class="btn" id="btn-plan-save" disabled>💾 Salvar Planejamento</button>
+        </div>
+      </div>
+
+      <!-- Cards de Validação Dupla (Planejamento + Execução do Período) -->
+      <div class="planning-kpi-grid">
+        <div class="card" style="padding: 1rem;">
+          <span class="text-muted" style="font-size: 0.78rem; font-weight: 600;">RECEITA (REALIZADO / PLANEJADO)</span>
+          <p class="h3" style="color: var(--success-color); margin: 0.35rem 0 0.15rem;" id="plan-kpi-rec-real">R$ 0,00</p>
+          <small class="text-muted" id="plan-kpi-rec-plan">Planejado: R$ 0,00 (0%)</small>
+        </div>
+        <div class="card" style="padding: 1rem;">
+          <span class="text-muted" style="font-size: 0.78rem; font-weight: 600;">DESPESA (EXECUTADO / TETO)</span>
+          <p class="h3" style="color: var(--error-color); margin: 0.35rem 0 0.15rem;" id="plan-kpi-desp-real">R$ 0,00</p>
+          <small class="text-muted" id="plan-kpi-desp-plan">Teto planejado: R$ 0,00</small>
+          <div class="mini-progress-track">
+            <div id="plan-kpi-desp-bar" class="mini-progress-fill" style="width: 0%; background: var(--success-color);"></div>
           </div>
         </div>
+        <div class="card" style="padding: 1rem;">
+          <span class="text-muted" style="font-size: 0.78rem; font-weight: 600;">1. VALIDAÇÃO DO PLANEJAMENTO</span>
+          <p style="font-size: 1.02rem; font-weight: 700; margin: 0.35rem 0 0.15rem;" id="plan-kpi-val-plan">Sem orçamento</p>
+          <small class="text-muted" id="plan-kpi-margem-plan">Margem livre prevista: R$ 0,00</small>
+        </div>
+        <div class="card" style="padding: 1rem;">
+          <span class="text-muted" style="font-size: 0.78rem; font-weight: 600;">2. VALIDAÇÃO DA EXECUÇÃO</span>
+          <p style="font-size: 1.02rem; font-weight: 700; margin: 0.35rem 0 0.15rem;" id="plan-kpi-val-exec">Aguardando dados</p>
+          <small class="text-muted" id="plan-kpi-folga-exec">Disponível no teto: R$ 0,00</small>
+        </div>
+      </div>
+
+      <div id="plan-alerts-banner" class="card mb-4" style="display: none; padding: 0.75rem 1rem; border-left: 4px solid var(--warning-color); font-size: 0.85rem;"></div>
+
+      <div class="card">
+        <div class="hierarchy-toolbar">
+          <div style="flex: 1; min-width: 220px; max-width: 360px;">
+            <input type="search" id="plan-sheet-search" placeholder="🔍 Filtrar grupo ou categoria na planilha..." style="margin: 0; width: 100%;">
+          </div>
+          <div class="hierarchy-outline-btns">
+            <span class="text-muted" id="plan-dirty-indicator" style="font-size: 0.8rem; margin-right: 0.4rem;">Digite direto na coluna Planejado</span>
+            <button type="button" class="btn btn-outline sheet-btn-inline" id="btn-plan-lvl1">1 · Centros</button>
+            <button type="button" class="btn btn-outline sheet-btn-inline" id="btn-plan-lvl2">2 · Grupos</button>
+            <button type="button" class="btn btn-outline sheet-btn-inline" id="btn-plan-lvl3">3 · Categorias</button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table hierarchy-sheet">
+            <thead>
+              <tr>
+                <th>Estrutura (Centro de Custo ▸ Grupo ▸ Categoria)</th>
+                <th style="width: 110px;">Referência</th>
+                <th style="width: 150px; text-align: right;">Planejado (R$)</th>
+                <th style="width: 155px; text-align: right;">Executado (R$)</th>
+                <th style="width: 145px; text-align: right;">Folga / Desvio</th>
+                <th style="width: 140px; text-align: center;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="plan-sheet-body">
+              <tr><td colspan="6" class="text-center text-muted">Carregando planilha de planejamento...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Metas de Longo Prazo & Caixinhas -->
+    <div id="tab-metas-longo" class="tab-pane" style="display: none;">
+      <div class="period-filter-bar">
+        <div id="metas-summary-banner" style="font-size: 0.88rem;">
+          Carregando resumo das metas e viabilidade frente à margem livre do orçamento...
+        </div>
+        <button type="button" class="btn" data-action="nova-meta">+ Nova Meta</button>
       </div>
 
       <div class="card">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-          <h3>Acompanhamento Diário (Fluxo de Caixa)</h3>
-          <select class="form-group" style="width: auto; margin: 0; padding: 0.25rem;" id="orc-mes-selector">
-            <!-- Popula com os meses -->
-          </select>
+        <div class="table-responsive">
+          <table class="data-table hierarchy-sheet">
+            <thead>
+              <tr>
+                <th>Meta / Objetivo</th>
+                <th style="width: 140px; text-align: right;">Valor Alvo</th>
+                <th style="width: 145px; text-align: right;">Saldo Acumulado</th>
+                <th style="width: 120px;">Prazo Alvo</th>
+                <th style="width: 150px; text-align: right;">Esforço Mensal</th>
+                <th style="width: 170px;">Progresso</th>
+                <th style="width: 165px; text-align: right;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="lista-metas-sheet">
+              <tr><td colspan="7" class="text-center text-muted">Carregando metas...</td></tr>
+            </tbody>
+          </table>
         </div>
-        <p class="text-muted text-meta mb-4">Clique nos dias para expandir e ver o detalhamento do caixa.</p>
-        
-        <div id="orc-calendario-accordion">
-          <!-- Renderizado via JS -->
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB: Metas de Longo Prazo -->
-    <div id="tab-metas-longo" class="tab-pane" style="display: none;">
-      <div style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
-        <button class="btn btn-outline" data-action="nova-meta">+ Nova Meta</button>
-      </div>
-      
-      <div id="lista-metas-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-lg);">
-        <!-- Renderizado via JS -->
       </div>
     </div>
   </template>
 
-  <!-- Template: Faturas (Cartões e Diversas) -->
+  <!-- Template: Faturas e Documentos Importados (OCR / OFX / CSV) -->
   <template id="tpl-faturas">
     <div class="view-header">
       <div>
-        <h1>Faturas e Extratos</h1>
-        <p class="text-muted">Gestão automatizada e revisão de faturas de cartões.</p>
+        <h1>Faturas e Documentos Importados</h1>
+        <p class="text-muted">Histórico auditável de faturas de cartão, cupons fiscais, contas de consumo, extratos e holerites importados.</p>
       </div>
       <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end;">
-        <button class="btn btn-outline" data-action="conectar-open-finance" style="display: flex; align-items: center; gap: 0.5rem; flex: 1; min-width: 160px;">
-          <span>🔗</span> Open Finance
-        </button>
-        <button class="btn" data-action="importar-fatura" style="display: flex; align-items: center; gap: 0.5rem; flex: 1; min-width: 160px;">
-          <span>📄</span> Leitura OCR (IA)
+        <button type="button" class="btn" data-action="importar-fatura" style="display: flex; align-items: center; gap: 0.5rem;">
+          <span>📄</span> Importar Documento (OCR / OFX / CSV)
         </button>
       </div>
     </div>
     
     <div class="card mt-4">
       <div class="table-responsive">
-        <table class="data-table">
+        <table class="data-table hierarchy-sheet">
           <thead>
             <tr>
-              <th>Vencimento</th>
-              <th>Cartão / Referência</th>
-              <th>Valor Total</th>
-              <th>Status</th>
-              <th style="width: 120px; text-align: center;">Ações</th>
+              <th style="width: 115px;">Vencimento</th>
+              <th>Emissor / Arquivo</th>
+              <th style="width: 210px;">Conta / Cartão Vinculado</th>
+              <th style="width: 90px; text-align: center;">Itens</th>
+              <th style="width: 140px;">Valor Importado</th>
+              <th style="width: 110px;">Status</th>
+              <th style="width: 175px; text-align: right;">Ações</th>
             </tr>
           </thead>
           <tbody id="lista-faturas">
-            <!-- Renderizado via JS -->
+            <tr><td colspan="7" class="text-center text-muted">Carregando documentos importados...</td></tr>
           </tbody>
         </table>
       </div>
@@ -231,15 +390,16 @@
     </div>
 
     <!-- Barra de Filtros -->
-    <div class="card mb-4" style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; background: var(--surface-color);">
+    <div class="card mb-4" style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; background: var(--surface-color);">
       <span class="text-muted" style="font-weight: 500;">Período:</span>
-      <select id="rel-filtro-periodo" class="form-group" style="margin: 0; width: auto; padding: 0.25rem 0.5rem; min-height: auto;">
-        <option value="30">Últimos 30 dias</option>
+      <select id="rel-filtro-periodo" class="form-group" style="margin: 0; width: auto; padding: 0.3rem 0.6rem; min-height: 34px;">
+        <option value="month" selected>Mês / Ano Selecionado (Preset)</option>
         <option value="ytd">Neste Ano (YTD)</option>
-        <option value="12m" selected>Últimos 12 meses</option>
+        <option value="12m">Últimos 12 meses</option>
         <option value="all">Todo o Histórico</option>
       </select>
-      <button class="btn btn-outline" style="padding: 0.25rem 1rem; min-height: auto;" onclick="initRelatorioView(window.location.hash.replace('#', ''))">Atualizar</button>
+      <input type="month" id="rel-filtro-mes" style="margin: 0; width: auto; min-height: 34px; padding: 0.3rem 0.6rem;">
+      <button type="button" class="btn btn-outline" style="padding: 0.3rem 1rem; min-height: 34px;" id="btn-rel-atualizar">Atualizar</button>
     </div>
 
     <!-- Área Gráfica -->
@@ -523,78 +683,123 @@
     </div>
   </template>
 
-  <!-- Template: Cadastros -> Bancos (Apenas Leitura) -->
+  <!-- Template: Cadastros -> Base de Bancos Atualizável (COMPE, ISPB, SWIFT/BIC) -->
   <template id="tpl-cadastros-bancos">
     <div class="view-header">
-      <h1>Bancos</h1>
-      <p class="text-muted">Instituições financeiras em funcionamento no país (BACEN / BrasilAPI)</p>
+      <div>
+        <h1>Base de Instituições Financeiras</h1>
+        <p class="text-muted">Catálogo atualizável de bancos e instituições de pagamento (COMPE, ISPB de 8 dígitos e SWIFT / BIC).</p>
+      </div>
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <a href="#/cadastros/contas" class="btn btn-outline" data-link>← Contas e Cartões</a>
+        <button type="button" class="btn btn-outline" id="btn-sync-bancos">🔄 Atualizar Base BACEN</button>
+        <button type="button" class="btn" data-action="novo-banco">+ Instituição</button>
+      </div>
     </div>
     <div class="card mt-4">
+      <div class="hierarchy-toolbar">
+        <div style="flex: 1; min-width: 220px; max-width: 420px;">
+          <input type="search" id="bancos-search-input" placeholder="🔍 Filtrar por instituição, COMPE, ISPB ou SWIFT..." style="margin: 0; width: 100%;">
+        </div>
+        <span class="text-muted" id="bancos-sync-status" style="font-size: 0.84rem;" role="status"></span>
+      </div>
       <div class="table-responsive">
-        <table class="data-table">
+        <table class="data-table hierarchy-sheet">
           <thead>
             <tr>
-              <th style="width: 100px;">COMPE</th>
-              <th style="width: 120px;">ISPB (Pix)</th>
-              <th>Nome Reduzido</th>
-              <th>Nome Completo</th>
+              <th style="width: 90px;">COMPE</th>
+              <th style="width: 130px;">ISPB (8 dígitos)</th>
+              <th>Instituição Financeira</th>
+              <th style="width: 240px;">Código SWIFT / BIC</th>
+              <th style="width: 90px; text-align: right;">Ações</th>
             </tr>
           </thead>
           <tbody id="lista-bancos">
+            <tr><td colspan="5" class="text-center text-muted">Carregando base de instituições...</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </template>
 
-  <!-- Template: Cadastros -> Contas -->
+  <!-- Template: Cadastros -> Planilha Retrátil de Contas e Cartões -->
   <template id="tpl-cadastros-contas">
     <div class="view-header">
-      <h1>Contas e Cartões</h1>
-      <button class="btn" data-action="nova-conta">Nova Conta</button>
+      <div>
+        <h1>Contas e Cartões</h1>
+        <p class="text-muted">Independentes de Centro de Custo. Dinheiro físico não possui cartão; um mesmo cartão múltiplo separa compras no Débito (saldo da conta) e no Crédito (fatura/limite).</p>
+      </div>
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <a href="#/config/bancos" class="btn btn-outline" data-link>🏛️ Base de Bancos</a>
+        <button type="button" class="btn" data-action="nova-conta">+ Nova Conta</button>
+      </div>
     </div>
     <div class="card mt-4">
+      <div class="hierarchy-toolbar">
+        <div style="flex: 1; min-width: 220px; max-width: 380px;">
+          <input type="search" id="accounts-sheet-search" placeholder="🔍 Filtrar conta, banco, cartão ou final..." style="margin: 0; width: 100%;">
+        </div>
+        <div class="hierarchy-outline-btns">
+          <span class="text-muted" id="accounts-sheet-summary" style="font-size: 0.82rem; margin-right: 0.4rem;"></span>
+          <button type="button" class="btn btn-outline sheet-btn-inline" id="btn-acc-lvl1" title="Mostrar apenas Contas">1 · Contas</button>
+          <button type="button" class="btn btn-outline sheet-btn-inline" id="btn-acc-lvl2" title="Expandir Cartões vinculados">2 · Cartões</button>
+          <button type="button" class="btn btn-outline sheet-btn-inline" id="btn-acc-lvl3" title="Expandir Trilhas de Saldo Débito e Crédito">3 · Saldos Débito/Crédito</button>
+        </div>
+      </div>
       <div class="table-responsive">
-        <table class="data-table">
+        <table class="data-table hierarchy-sheet">
           <thead>
             <tr>
-              <th>Nome da Conta</th>
-              <th>Banco</th>
-              <th>Ag/CC</th>
-              <th style="width: 100px; text-align: center;">Ações</th>
+              <th>Estrutura (Conta ▸ Cartão ▸ Trilhas Débito / Crédito)</th>
+              <th style="width: 190px;">Modalidade / Instituição</th>
+              <th style="width: 240px;">Saldo Conta / Limite &amp; Fatura</th>
+              <th style="width: 170px; text-align: right;">Ações</th>
             </tr>
           </thead>
-          <tbody id="lista-contas">
+          <tbody id="accounts-sheet-body">
+            <tr><td colspan="4" class="text-center text-muted">Carregando contas e cartões...</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </template>
 
-  <!-- Template: Cadastros -> Grupos e Categorias -->
+  <!-- Template: Cadastros -> Planilha Hierárquica (Centros de Custo > Grupos > Categorias) -->
   <template id="tpl-cadastros-categorias">
     <div class="view-header">
-      <h1>Grupos e Categorias</h1>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-lg);">
-      <!-- Grupos -->
-      <div class="card mt-4">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-          <h3>Grupos</h3>
-          <button class="btn btn-outline" style="padding: 0.25rem 0.5rem;" data-action="novo-grupo">+ Grupo</button>
-        </div>
-        <table class="data-table">
-          <tbody id="lista-grupos"></tbody>
-        </table>
+      <div>
+        <h1>Centros de Custo, Grupos e Categorias</h1>
+        <p class="text-muted">Estrutura hierárquica em planilha retrátil: Centros de Custo contêm Grupos, que contêm Categorias.</p>
       </div>
-      <!-- Categorias -->
-      <div class="card mt-4">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-          <h3>Categorias</h3>
-          <button class="btn btn-outline" style="padding: 0.25rem 0.5rem;" data-action="nova-categoria">+ Categoria</button>
+      <button type="button" class="btn" data-action="novo-simples" data-tipo="Centros de Custo">+ Centro de Custo</button>
+    </div>
+
+    <div class="card mt-4">
+      <div class="hierarchy-toolbar">
+        <div style="flex: 1; min-width: 220px; max-width: 380px;">
+          <input type="search" id="sheet-search-input" placeholder="🔍 Filtrar centro de custo, grupo ou categoria..." style="margin: 0; width: 100%;">
         </div>
-        <table class="data-table">
-          <tbody id="lista-categorias"></tbody>
+        <div class="hierarchy-outline-btns">
+          <span class="text-muted" id="sheet-summary-counter" style="font-size: 0.82rem; margin-right: 0.4rem;"></span>
+          <button type="button" class="btn btn-outline sheet-btn-inline" id="btn-sheet-lvl1" title="Mostrar apenas Centros de Custo">1 · Centros</button>
+          <button type="button" class="btn btn-outline sheet-btn-inline" id="btn-sheet-lvl2" title="Expandir até Grupos">2 · Grupos</button>
+          <button type="button" class="btn btn-outline sheet-btn-inline" id="btn-sheet-lvl3" title="Expandir todas as Categorias">3 · Expandir Tudo</button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="data-table hierarchy-sheet">
+          <thead>
+            <tr>
+              <th>Estrutura (Centro de Custo ▸ Grupo ▸ Categoria)</th>
+              <th style="width: 145px;">Nível</th>
+              <th style="width: 150px;">Conteúdo</th>
+              <th style="width: 175px; text-align: right;">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="hierarchy-sheet-body">
+            <tr><td colspan="4" class="text-center text-muted">Carregando estrutura orçamentária...</td></tr>
+          </tbody>
         </table>
       </div>
     </div>
@@ -605,7 +810,7 @@
     <div class="view-header">
       <h1 id="view-title-simples">Cadastros</h1>
       <p id="view-desc-simples" class="text-muted" style="display: none;"></p>
-      <button class="btn" id="btn-novo-simples">Novo</button>
+      <button type="button" class="btn" id="btn-novo-simples">Novo</button>
     </div>
     <div class="card mt-4">
       <div class="table-responsive">
@@ -628,7 +833,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <h2 id="modal-title">Nova Transação</h2>
-        <button class="btn-close" id="btn-close-modal">×</button>
+        <button type="button" class="btn-close" id="btn-close-modal">×</button>
       </div>
       <div class="modal-body" id="modal-body-content">
         <!-- O formulário será injetado aqui -->
@@ -639,36 +844,60 @@
   <!-- Formulário de Transação (Escondido) -->
   <template id="tpl-form-transacao">
     <form id="form-transacao">
-      <div class="form-group">
-        <label class="form-label">Tipo</label>
-        <select id="t-tipo" required>
-          <option value="despesa">Despesa</option>
-          <option value="receita">Receita</option>
-        </select>
+      <div style="display: flex; gap: 1rem;">
+        <div class="form-group" style="flex: 1;">
+          <label class="form-label">Tipo</label>
+          <select id="t-tipo" required>
+            <option value="despesa">Despesa</option>
+            <option value="receita">Receita</option>
+          </select>
+        </div>
+        <div class="form-group" style="flex: 1;">
+          <label class="form-label">Status</label>
+          <select id="t-status" required>
+            <option value="pago">Pago / Liquidado</option>
+            <option value="pendente">Pendente / Em Fatura</option>
+            <option value="atrasado">Atrasado</option>
+          </select>
+        </div>
       </div>
       <div class="form-group">
-        <label class="form-label">Status</label>
-        <select id="t-status" required>
-          <option value="pago">Pago</option>
-          <option value="pendente">Pendente</option>
-          <option value="atrasado">Atrasado</option>
+        <label class="form-label">Conta ou Cartão Utilizado</label>
+        <select id="t-origem-pagamento">
+          <option value="">Sem vínculo de conta/cartão</option>
         </select>
+      </div>
+      <div class="form-group" id="wrap-t-modalidade-cartao" style="display: none;">
+        <label class="form-label">Função Utilizada no Cartão</label>
+        <select id="t-modalidade-cartao">
+          <option value="debito">Débito — Movimenta imediatamente o Saldo da Conta</option>
+          <option value="credito">Crédito — Movimenta a Fatura / Limite de Crédito</option>
+        </select>
+        <small id="hint-t-modalidade-cartao" class="text-muted" style="display: block; margin-top: 0.25rem;"></small>
       </div>
       <div class="form-group">
         <label class="form-label">Descrição</label>
         <input type="text" id="t-descricao" required placeholder="Ex: Supermercado">
       </div>
       <div class="form-group">
+        <label class="form-label">Categoria Orçamentária</label>
+        <select id="t-categoria">
+          <option value="">— Selecione a categoria —</option>
+        </select>
+      </div>
+      <div class="form-group">
         <label class="form-label">Valor Total (R$)</label>
         <input type="number" id="t-valor" step="0.01" required placeholder="0.00">
       </div>
-      <div class="form-group">
-        <label class="form-label">Data de Vencimento</label>
-        <input type="date" id="t-data-venc" required>
-      </div>
-      <div class="form-group">
-        <label class="form-label text-muted">Data de Pagamento (Opcional)</label>
-        <input type="date" id="t-data-pag">
+      <div style="display: flex; gap: 1rem;">
+        <div class="form-group" style="flex: 1;">
+          <label class="form-label">Data de Vencimento</label>
+          <input type="date" id="t-data-venc" required>
+        </div>
+        <div class="form-group" style="flex: 1;">
+          <label class="form-label text-muted">Data de Pagamento</label>
+          <input type="date" id="t-data-pag">
+        </div>
       </div>
       <div class="form-group">
         <label class="form-label text-muted">Observação</label>
@@ -733,79 +962,202 @@
         <input type="text" id="input-nome-simples" required>
         <input type="hidden" id="input-tipo-simples">
       </div>
+      <div class="form-group" id="wrap-padrao-simples" style="display: none;">
+        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+          <input type="checkbox" id="input-padrao-simples" style="width: auto; margin: 0;">
+          <span>Definir como Centro de Custo padrão</span>
+        </label>
+        <small id="hint-padrao-simples" class="text-muted" style="display: block; margin-top: 0.25rem;"></small>
+      </div>
       <button type="submit" class="btn">Salvar</button>
     </form>
   </template>
 
-  <!-- Formulário de Conta -->
+  <!-- Formulário de Conta (Independente de Centro de Custo) -->
   <template id="tpl-form-conta">
     <form id="form-conta">
+      <div style="display: flex; gap: 1rem;">
+        <div class="form-group" style="flex: 2;">
+          <label class="form-label">Nome da Conta / Carteira</label>
+          <input type="text" id="c-nome" required placeholder="Ex: Conta Nubank, Conta Itaú ou Dinheiro Físico">
+        </div>
+        <div class="form-group" style="flex: 1;">
+          <label class="form-label">Tipo</label>
+          <select id="c-tipo" required>
+            <option value="corrente">Conta Corrente / Digital</option>
+            <option value="pagamento">Conta de Pagamento</option>
+            <option value="poupanca">Conta Poupança</option>
+            <option value="investimento">Conta Corretora / Invest.</option>
+            <option value="dinheiro">Dinheiro Físico (Sem cartão)</option>
+          </select>
+        </div>
+      </div>
+
       <div class="form-group">
-        <label class="form-label">Nome da Conta / Cartão / Carteira</label>
-        <input type="text" id="c-nome" required placeholder="Ex: Conta Corrente Itaú ou Carteira Física">
+        <label class="form-label">Saldo Inicial da Conta (R$)</label>
+        <input type="number" id="c-saldo-inicial" step="0.01" value="0.00" required>
       </div>
       
-      <div class="form-group" style="position: relative;">
-        <label class="form-label text-muted">Instituição Financeira (Opcional)</label>
+      <div class="form-group" id="wrap-conta-banco" style="position: relative;">
+        <label class="form-label text-muted">Instituição Financeira (COMPE / ISPB / SWIFT)</label>
         <div style="display: flex; gap: 0.5rem;">
-          <input type="text" id="c-banco-nome" placeholder="Ex: Nubank (Deixe em branco se for Dinheiro Físico)" style="flex: 1;">
+          <input type="text" id="c-banco-nome" placeholder="Digite nome, COMPE ou clique na lupa..." style="flex: 1;">
           <input type="hidden" id="c-banco-codigo">
-          <button type="button" class="btn btn-outline" id="btn-buscar-banco" style="min-height: auto; padding: 0 1rem;" title="Buscar Instituição Oficial">🔍</button>
+          <button type="button" class="btn btn-outline" id="btn-buscar-banco" style="min-height: auto; padding: 0 1rem;" title="Buscar na Base de Bancos">🔍</button>
         </div>
         
         <!-- Dropdown de Busca de Bancos (Escondido) -->
-        <div id="bancos-dropdown" style="display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--surface-color); border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-height: 200px; overflow-y: auto; z-index: 100;">
+        <div id="bancos-dropdown" style="display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--surface-color); border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: 0 4px 12px rgba(0,0,0,0.12); max-height: 220px; overflow-y: auto; z-index: 100;">
           <ul id="bancos-list" style="list-style: none; margin: 0; padding: 0;">
             <!-- Injetado via JS -->
           </ul>
         </div>
       </div>
       
-      <div style="display: flex; gap: 1rem;">
+      <div id="wrap-conta-dados" style="display: flex; gap: 1rem;">
         <div class="form-group" style="flex: 1;">
           <label class="form-label text-muted">Agência</label>
-          <input type="text" id="c-agencia">
+          <input type="text" id="c-agencia" placeholder="0001">
         </div>
         <div class="form-group" style="flex: 2;">
-          <label class="form-label text-muted">Conta</label>
+          <label class="form-label text-muted">Número da Conta</label>
           <div style="display: flex; gap: 0.5rem;">
-            <input type="text" id="c-num" style="flex: 3;">
+            <input type="text" id="c-num" style="flex: 3;" placeholder="123456">
             <span style="display: flex; align-items: center; color: var(--text-muted);">-</span>
             <input type="text" id="c-digito" style="flex: 1;" placeholder="Díg.">
           </div>
         </div>
       </div>
+
+      <div class="form-group">
+        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+          <input type="checkbox" id="c-padrao" style="width: auto; margin: 0;">
+          <span>Definir como Conta padrão</span>
+        </label>
+      </div>
       <button type="submit" class="btn">Salvar Conta</button>
     </form>
   </template>
 
-  <!-- Formulário de Importação de Fatura (Upload/OCR) -->
+  <!-- Formulário de Cartão (Vinculado a Conta Bancária, Débito / Crédito / Múltiplo) -->
+  <template id="tpl-form-cartao">
+    <form id="form-cartao">
+      <div class="form-group">
+        <label class="form-label">Conta Bancária Vinculada</label>
+        <select id="k-conta" required></select>
+        <small class="text-muted">Compras no Débito abatem o saldo desta conta; compras no Crédito acumulam na fatura do cartão.</small>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Nome / Identificação do Cartão</label>
+        <input type="text" id="k-nome" required placeholder="Ex: Nubank Mastercard, Itaú Visa Infinite, Cartão Virtual">
+      </div>
+
+      <div style="display: flex; gap: 1rem;">
+        <div class="form-group" style="flex: 2;">
+          <label class="form-label">Bandeira</label>
+          <select id="k-bandeira">
+            <option value="Mastercard">Mastercard</option>
+            <option value="Visa">Visa</option>
+            <option value="Elo">Elo</option>
+            <option value="American Express">American Express</option>
+            <option value="Hipercard">Hipercard</option>
+            <option value="Outra">Outra</option>
+          </select>
+        </div>
+        <div class="form-group" style="flex: 1;">
+          <label class="form-label text-muted">4 Últimos Dígitos</label>
+          <input type="text" id="k-digitos" maxlength="4" inputmode="numeric" placeholder="4832">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Função habilitada no Cartão</label>
+        <select id="k-modalidade" required>
+          <option value="multiplo">Múltiplo (Crédito + Débito no mesmo cartão — saldos separados)</option>
+          <option value="credito">Somente Crédito (movimenta Fatura e Limite)</option>
+          <option value="debito">Somente Débito (movimenta Saldo da Conta)</option>
+        </select>
+      </div>
+
+      <div id="wrap-cartao-credito" style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.85rem; margin-bottom: 1rem; background: var(--bg-color);">
+        <div class="form-group">
+          <label class="form-label">Limite Total de Crédito (R$)</label>
+          <input type="number" id="k-limite" step="0.01" min="0" value="0.00">
+        </div>
+        <div style="display: flex; gap: 1rem;">
+          <div class="form-group" style="flex: 1; margin-bottom: 0;">
+            <label class="form-label text-muted">Dia Fechamento</label>
+            <input type="number" id="k-fechamento" min="1" max="31" placeholder="Ex: 3">
+          </div>
+          <div class="form-group" style="flex: 1; margin-bottom: 0;">
+            <label class="form-label text-muted">Dia Vencimento</label>
+            <input type="number" id="k-vencimento" min="1" max="31" placeholder="Ex: 10">
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn">Salvar Cartão</button>
+    </form>
+  </template>
+
+  <!-- Formulário de Instituição Financeira (Base Atualizável de Bancos) -->
+  <template id="tpl-form-banco">
+    <form id="form-banco">
+      <div style="display: flex; gap: 1rem;">
+        <div class="form-group" style="flex: 1;">
+          <label class="form-label">Código COMPE</label>
+          <input type="text" id="b-compe" maxlength="10" required placeholder="Ex: 260">
+        </div>
+        <div class="form-group" style="flex: 1;">
+          <label class="form-label">ISPB (8 dígitos)</label>
+          <input type="text" id="b-ispb" maxlength="8" inputmode="numeric" required placeholder="Ex: 18236120">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Instituição Financeira (Nome Oficial)</label>
+        <input type="text" id="b-nome-completo" maxlength="255" required placeholder="Ex: Nu Pagamentos S.A. (Nubank)">
+      </div>
+      <div class="form-group">
+        <label class="form-label text-muted">Nome Curto / Apelido</label>
+        <input type="text" id="b-nome-curto" maxlength="100" placeholder="Ex: Nubank">
+      </div>
+      <div class="form-group">
+        <label class="form-label text-muted">Código SWIFT / BIC</label>
+        <input type="text" id="b-swift" maxlength="100" placeholder="Ex: NUPABRSPXXX ou Não possui próprio">
+      </div>
+      <button type="submit" class="btn">Salvar Instituição</button>
+    </form>
+  </template>
+
+  <!-- Formulário de Importação de Fatura / Documento (Upload OCR + OFX/CSV) -->
   <template id="tpl-form-import">
     <form id="form-import">
       <div class="form-group text-center mb-4">
-        <p class="text-muted text-meta">Nossa IA (Gemini Vision) fará a leitura óptica (OCR) do seu documento e extrairá todos os lançamentos para você revisar.</p>
+        <p class="text-muted text-meta">Envie PDF ou foto para leitura via <strong>Gemini Vision</strong>, ou arquivo <strong>.OFX / .CSV</strong> para leitura instantânea. Todos os itens passam pela planilha de revisão antes de gravar.</p>
       </div>
       
       <div class="form-group mb-4">
         <label class="form-label">Tipo de Documento</label>
         <select id="f-tipo-doc" required>
           <option value="cartao">Fatura de Cartão de Crédito</option>
-          <option value="consumo">Conta de Consumo (Água, Luz, Internet)</option>
-          <option value="nota_fiscal">Nota Fiscal (Supermercado, Lojas)</option>
-          <option value="extrato">Extrato Bancário (PDF/OFX)</option>
-          <option value="contracheque">Contracheque / Holerite (Salário)</option>
+          <option value="nota_fiscal">Nota / Cupom Fiscal (Supermercado, Lojas)</option>
+          <option value="consumo">Conta de Consumo (Água, Luz, Gás, Internet, Condomínio)</option>
+          <option value="extrato">Extrato Bancário (PDF, OFX ou CSV)</option>
+          <option value="contracheque">Contracheque / Holerite (Proventos e Descontos)</option>
         </select>
       </div>
 
       <div class="form-group">
-        <div class="upload-zone" id="upload-zone">
+        <div class="upload-zone" id="upload-zone" style="cursor: pointer;">
           <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📄</div>
           <span id="upload-text" style="font-weight: 500;">Clique ou arraste o arquivo aqui</span>
-          <p class="text-meta text-muted mt-4">Aceita PDF, PNG e JPG</p>
-          <input type="file" id="f-arquivo" accept=".pdf,image/png,image/jpeg" style="display:none;">
+          <p class="text-meta text-muted mt-4">Aceita PDF, JPG, PNG, WEBP, OFX e CSV (até 8 MB)</p>
+          <input type="file" id="f-arquivo" accept=".pdf,image/png,image/jpeg,image/webp,.ofx,.csv,text/csv" style="display:none;">
         </div>
       </div>
-      <button type="submit" class="btn">Processar com Inteligência Artificial</button>
+      <p id="ocr-upload-error" class="text-muted" style="color: var(--error-color); display: none; font-size: 0.86rem; margin-bottom: 0.75rem;" role="alert"></p>
+      <button type="submit" class="btn" style="width: 100%;">Extrair Lançamentos para Revisão</button>
     </form>
   </template>
 
@@ -830,19 +1182,54 @@
     </div>
   </template>
 
-  <!-- Template: Revisão Pós OCR / Open Finance -->
+  <!-- Template: Planilha Editável de Revisão Pós-OCR / OFX / CSV -->
   <template id="tpl-revisao-fatura">
     <div>
-      <div style="background: rgba(22, 132, 91, 0.1); border-left: 4px solid var(--primary-color); padding: var(--spacing-sm) var(--spacing-md); margin-bottom: var(--spacing-lg);">
-        <strong>Sucesso!</strong> Foram encontrados <strong><span id="ocr-count">0</span> lançamentos</strong>. Revise-os antes de gravar no seu Orçamento.
+      <div id="ocr-reconciliation-banner" style="background: rgba(22, 132, 91, 0.1); border-left: 4px solid var(--primary-color); padding: var(--spacing-sm) var(--spacing-md); margin-bottom: var(--spacing-md); font-size: 0.88rem;">
+        Foram identificados <strong><span id="ocr-count">0</span> lançamentos</strong>. Revise ou ajuste antes de gravar no banco de dados.
       </div>
-      <div style="max-height: 350px; overflow-y: auto; margin-bottom: var(--spacing-lg); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
-        <table class="data-table" style="font-size: var(--text-meta);">
+
+      <!-- Cabeçalho de Destino do Lote -->
+      <div id="ocr-header-controls" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; padding: 0.85rem; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+        <div class="form-group" style="margin: 0;">
+          <label class="form-label" style="font-size: 0.78rem;">Emissor / Referência</label>
+          <input type="text" id="ocr-doc-emissor" style="min-height: 34px; padding: 0.35rem 0.5rem;">
+        </div>
+        <div class="form-group" style="margin: 0;">
+          <label class="form-label" style="font-size: 0.78rem;">Vencimento / Data Base</label>
+          <input type="date" id="ocr-doc-vencimento" style="min-height: 34px; padding: 0.35rem 0.5rem;">
+        </div>
+        <div class="form-group" style="margin: 0;">
+          <label class="form-label" style="font-size: 0.78rem;">Conta ou Cartão Destino</label>
+          <select id="ocr-doc-origem" style="min-height: 34px; padding: 0.35rem 0.5rem;"></select>
+        </div>
+        <div class="form-group" id="wrap-ocr-doc-mod" style="margin: 0; display: none;">
+          <label class="form-label" style="font-size: 0.78rem;">Função do Cartão</label>
+          <select id="ocr-doc-modalidade" style="min-height: 34px; padding: 0.35rem 0.5rem;">
+            <option value="credito">Crédito (Fatura / Limite)</option>
+            <option value="debito">Débito (Saldo da Conta)</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin: 0;">
+          <label class="form-label" style="font-size: 0.78rem;">Status ao Gravar</label>
+          <select id="ocr-doc-status" style="min-height: 34px; padding: 0.35rem 0.5rem;">
+            <option value="pendente">Pendente / Em Fatura</option>
+            <option value="pago">Pago / Liquidado</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="max-height: 380px; overflow-y: auto; margin-bottom: var(--spacing-md); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+        <table class="data-table hierarchy-sheet ocr-review-table">
           <thead>
             <tr>
-              <th>Data</th>
-              <th>Descrição Extraída</th>
-              <th>Valor (R$)</th>
+              <th style="width: 38px; text-align: center;"><input type="checkbox" id="ocr-check-all" checked title="Marcar / Desmarcar todos"></th>
+              <th style="width: 132px;">Data</th>
+              <th>Descrição</th>
+              <th style="width: 112px;">Tipo</th>
+              <th style="width: 230px;">Categoria</th>
+              <th style="width: 120px;">Valor (R$)</th>
+              <th style="width: 75px; text-align: center;">Leitura</th>
             </tr>
           </thead>
           <tbody id="lista-revisao-ocr">
@@ -850,9 +1237,15 @@
           </tbody>
         </table>
       </div>
-      <div style="display: flex; gap: 1rem; align-items: center; justify-content: space-between;">
-        <span class="h3" style="margin:0;">Total: R$ <span id="ocr-total" style="color: var(--error-color);">0,00</span></span>
-        <button type="button" class="btn" id="btn-confirmar-fatura">Salvar no Orçamento</button>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;">
+        <div id="ocr-summary-totals" style="font-size: 0.9rem;">
+          <strong>Total Selecionado: R$ <span id="ocr-total">0,00</span></strong>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+          <button type="button" class="btn btn-outline" id="btn-cancelar-revisao-ocr">Fechar</button>
+          <button type="button" class="btn" id="btn-confirmar-fatura">Confirmar e Gravar no Orçamento</button>
+        </div>
       </div>
     </div>
   </template>
@@ -1115,6 +1508,72 @@
       </div>
 
       <button type="submit" class="btn mt-4">Salvar Investimento</button>
+    </form>
+  </template>
+
+  <!-- Formulário de Nova / Editar Meta -->
+  <template id="tpl-form-meta">
+    <form id="form-meta">
+      <div class="form-group">
+        <label class="form-label">Nome da Meta / Objetivo</label>
+        <input type="text" id="m-nome" maxlength="100" required placeholder="Ex: Reserva de Emergência, Viagem em Família, Troca de Carro">
+      </div>
+      <div style="display: flex; gap: 1rem;">
+        <div class="form-group" style="flex: 1;">
+          <label class="form-label">Valor Alvo (R$)</label>
+          <input type="number" id="m-valor-alvo" step="0.01" min="0.01" required placeholder="15000.00">
+        </div>
+        <div class="form-group" style="flex: 1;">
+          <label class="form-label">Saldo Acumulado Atual (R$)</label>
+          <input type="number" id="m-saldo-atual" step="0.01" min="0" value="0.00" required>
+        </div>
+      </div>
+      <div style="display: flex; gap: 1rem;">
+        <div class="form-group" style="flex: 1;">
+          <label class="form-label text-muted">Prazo Alvo (Opcional)</label>
+          <input type="date" id="m-data-alvo">
+        </div>
+        <div class="form-group" style="flex: 1;">
+          <label class="form-label">Status</label>
+          <select id="m-status">
+            <option value="em_andamento">Em andamento</option>
+            <option value="pausada">Pausada</option>
+            <option value="concluida">Concluída</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label text-muted">Categoria Vinculada no Orçamento (Opcional)</label>
+        <select id="m-categoria">
+          <option value="">— Sem vínculo de categoria —</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label text-muted">Observação</label>
+        <input type="text" id="m-obs" maxlength="255" placeholder="Ex: Aplicado no Tesouro Selic / Caixinha CDB 100% CDI">
+      </div>
+      <button type="submit" class="btn mt-2">Salvar Meta</button>
+    </form>
+  </template>
+
+  <!-- Formulário Rápido de Aporte / Resgate em Meta -->
+  <template id="tpl-form-aporte-meta">
+    <form id="form-aporte-meta">
+      <p class="text-muted mb-4" id="aporte-meta-resumo">Registre um novo aporte ou ajuste no saldo acumulado desta meta.</p>
+      <div style="display: flex; gap: 1rem;">
+        <div class="form-group" style="flex: 1;">
+          <label class="form-label">Operação</label>
+          <select id="am-operacao">
+            <option value="aporte">+ Aporte (Somar ao saldo)</option>
+            <option value="resgate">- Resgate (Subtrair do saldo)</option>
+          </select>
+        </div>
+        <div class="form-group" style="flex: 1;">
+          <label class="form-label">Valor (R$)</label>
+          <input type="number" id="am-valor-delta" step="0.01" min="0.01" required placeholder="500.00">
+        </div>
+      </div>
+      <button type="submit" class="btn mt-2">Confirmar Movimentação</button>
     </form>
   </template>
   <!-- Template: Configurações -> Perfil do Titular -->

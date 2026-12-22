@@ -29,7 +29,7 @@ app.use(cors({
   optionsSuccessStatus: 204,
   maxAge: 600
 }));
-app.use(express.json()); // Parseia body em JSON
+app.use(express.json({ limit: '15mb' })); // Parseia body em JSON (suporta upload OCR base64 até 8MB binário)
 
 // Rotas Base
 app.get('/api/health', async (req, res) => {
